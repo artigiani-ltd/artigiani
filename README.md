@@ -47,8 +47,24 @@ Merges into `development` automatically deploy to Vercel, where lint, types, and
 the production build must pass. See [Development deployments](docs/deployment.md)
 for branch restrictions, staging configuration, and separation from AWS production.
 
-Deploy with a Next.js-compatible runtime so responsive image optimization remains
-available. The production URL defaults to `https://artigiani.design`; set
+The standard build uses a Next.js-compatible runtime for responsive image
+optimization. For AWS S3 + CloudFront, use the opt-in static build at deployment:
+
+```sh
+SITE_URL=https://artigiani.design SITE_INDEXABLE=true pnpm build:static
+```
+
+This produces `out/` and generates responsive WebP derivatives at quality 85,
+up to 3840 pixels without enlarging sources. It verifies that the responsive image
+URLs in exported HTML exist. Imported images retain content-hashed URLs for long
+CDN caching. Static mode disables Cache Components and partial prefetching and
+uses CloudFront for response headers. The normal Vercel build stays available.
+See the [infrastructure deployment guide](https://github.com/artigiani-ltd/artigiani-infra)
+for certificate validation, external DNS, cache policies, uploads and launch checks.
+Verify both build modes before deployment; static exports cannot run server APIs
+or the default runtime image optimizer.
+
+The production URL defaults to `https://artigiani.design`; set
 `SITE_URL` before building only when overriding that origin.
 
 For preview and staging deployments, set `SITE_INDEXABLE=false` **before building**.

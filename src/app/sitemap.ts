@@ -3,6 +3,11 @@ import { isIndexable } from "./constants/indexing";
 import { siteUrl } from "./constants/site-url";
 import { designs } from "./constants/designs";
 
+// Enable static export without legacy config that conflicts with Cache Components.
+export function generateStaticParams() {
+  return [{}];
+}
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return isIndexable
     ? [
