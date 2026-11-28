@@ -94,8 +94,11 @@ mobile navigation, hero playback, scroll effects, and the installation carousel.
 
 ## Current product limitations
 
-Project inquiries open the visitor's email application. They do not deliver
-messages through a backend. Confirm the published contact details, product claims,
-and image rights before launch.
+The contact form uses the separate `artigiani-email` Resend API when
+`NEXT_PUBLIC_ENQUIRY_API_URL` is set before building. Without that variable it
+remains disabled and visitors can email or call directly. Deploy and configure
+the email service before enabling submissions. Product inquiry links open the
+visitor's email application. Confirm the published contact details, product
+claims, and image rights before launch.
 The hero preserves its intentional one-second opening fade, which can delay
 perceived loading and Largest Contentful Paint on slower devices.
