@@ -1,5 +1,5 @@
 import Image from "next/image";
-import waveInstallation from "../../../public/images/wave-gallery.webp";
+import waveInstallation from "../../../public/images/wave no bg.png";
 
 export function CollectionIntro() {
   return (
@@ -28,8 +28,8 @@ export function CollectionIntro() {
         <Image
           src={waveInstallation}
           alt="A flowing composition of carved wood modules above a curved brass reception desk."
-          sizes="(min-width: 768px) 41vw, calc(100vw - 48px)"
-          className="h-auto w-full"
+          sizes="(min-width: 768px) 57vw, calc(138vw - 66px)"
+          className="h-auto w-full scale-[1.38]"
         />
       </div>
     </section>
