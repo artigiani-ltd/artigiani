@@ -50,6 +50,7 @@ export default async function DesignPage({
   params,
 }: PageProps<"/designs/[slug]">) {
   const design = getDesign((await params).slug);
+  const isLivingRoom = design.slug === "living-room";
   const inquiryHref = `mailto:info@artigiani.design?subject=${encodeURIComponent(`Architectural commission — ${design.pageTitle}`)}`;
 
   return (
@@ -57,7 +58,7 @@ export default async function DesignPage({
       <ScrollReveal>
         <main
           id="main-content"
-          className="mx-auto max-w-400 px-6 pt-[calc(var(--navbar-height)+4rem)] pb-16 md:px-[6.1%] md:pt-[calc(var(--navbar-height)+11.5vw)] md:pb-24"
+          className={`mx-auto px-6 pt-[calc(var(--navbar-height)+4rem)] pb-16 md:pb-24 ${isLivingRoom ? "max-w-450 md:px-[7.4%] md:pt-[calc(var(--navbar-height)+8vw)]" : "max-w-400 md:px-[6.1%] md:pt-[calc(var(--navbar-height)+11.5vw)]"}`}
         >
           <article aria-labelledby="design-title">
             <header
@@ -100,28 +101,43 @@ export default async function DesignPage({
               <h2 className="collection-heading max-w-[18ch] text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.08]">
                 {design.storyTitle}
               </h2>
-              <p className="max-w-sm text-sm leading-relaxed">
+              <p
+                className={`max-w-sm text-sm leading-relaxed ${isLivingRoom ? "md:max-w-none" : ""}`}
+              >
                 {design.summary}
               </p>
             </div>
 
             <div className="mt-10 grid items-start gap-8 md:mt-[6vw] md:grid-cols-[1.55fr_0.95fr] md:gap-[6%]">
-              <ArtworkImage
-                src={design.perspectiveImage}
-                alt={design.perspectiveAlt}
-                sizes="(min-width: 1600px) 820px, (min-width: 768px) 51vw, calc(100vw - 48px)"
-                className="aspect-3/2"
-              />
+              <figure>
+                <ArtworkImage
+                  src={design.conceptImage ?? design.perspectiveImage}
+                  alt={design.conceptAlt ?? design.perspectiveAlt}
+                  sizes="(min-width: 1600px) 820px, (min-width: 768px) 51vw, calc(100vw - 48px)"
+                  className={isLivingRoom ? "aspect-[1.4/1]" : "aspect-3/2"}
+                />
+                {design.conceptImage && (
+                  <figcaption className="mt-4 text-[10px] uppercase">
+                    Fig. 01 —{" "}
+                    {isLivingRoom
+                      ? "Original architectural concept sketch"
+                      : "Architectural concept sketch"}
+                  </figcaption>
+                )}
+              </figure>
               <div
                 data-reveal
-                className="space-y-7 text-sm leading-[1.8] md:pt-3 md:text-base"
+                className={`space-y-7 text-sm md:pt-3 ${isLivingRoom ? "leading-[1.65] md:space-y-[3vw] md:text-[clamp(1rem,1.6vw,1.75rem)]" : "leading-[1.8] md:text-base"}`}
               >
                 {design.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
-            <p data-reveal className="mt-10 text-sm leading-[1.8] md:mt-12">
+            <p
+              data-reveal
+              className={`mt-10 text-sm leading-[1.8] md:mt-12 ${isLivingRoom ? "md:text-[clamp(1rem,1.5vw,1.625rem)]" : ""}`}
+            >
               {design.closing}
             </p>
 
@@ -131,32 +147,49 @@ export default async function DesignPage({
               imageAlt={design.imageAlt}
               perspectiveImage={design.perspectiveImage}
               perspectiveAlt={design.perspectiveAlt}
+              views={design.views}
+              description={design.detailsDescription}
             />
           </article>
 
           <section
             data-reveal
             aria-labelledby="commission-title"
-            className="mt-14 grid gap-7 border-t border-foreground/30 pt-9 md:mt-16 md:grid-cols-[1fr_auto] md:items-center md:gap-12"
+            className={`mt-14 grid gap-7 border-t border-foreground/30 pt-9 md:mt-16 md:grid-cols-[1fr_auto] md:items-center md:gap-12 ${isLivingRoom ? "md:pt-[5vw]" : ""}`}
           >
             <div>
               <h2
                 id="commission-title"
-                className="collection-heading text-3xl md:text-4xl"
+                className={`collection-heading text-3xl ${isLivingRoom ? "md:text-[clamp(2rem,3vw,3rem)]" : "md:text-4xl"}`}
               >
                 Bespoke Architectural Commissions
               </h2>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-linen">
-                Every interior offers a new conversation between art and space.
-                <br className="hidden md:block" /> Discuss your project with us
-                and explore a composition of your own.
+              <p
+                className={`mt-4 max-w-xl text-sm leading-relaxed text-linen ${isLivingRoom ? "md:text-[clamp(0.875rem,1.25vw,1.25rem)]" : ""}`}
+              >
+                {isLivingRoom ? (
+                  <>
+                    Every <em>Artissimo 100</em> installation is custom-scaled
+                    to your architectural drawings, wall proportions, and
+                    preferred wood finish.
+                  </>
+                ) : (
+                  <>
+                    Every interior offers a new conversation between art and
+                    space.
+                    <br className="hidden md:block" /> Discuss your project with
+                    us and explore a composition of your own.
+                  </>
+                )}
               </p>
             </div>
             <a
               href={inquiryHref}
               className="inline-flex min-h-11 w-fit items-center justify-center border border-foreground px-5 py-3 text-xs tracking-widest uppercase transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              Inquire about your project
+              {isLivingRoom
+                ? "Inquire about this space"
+                : "Inquire about your project"}
             </a>
           </section>
         </main>

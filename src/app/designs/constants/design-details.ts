@@ -3,8 +3,22 @@ import type { designs } from "../../constants/designs";
 import livingRoomPerspective from "../../../../public/images/residence.webp";
 import bedroomPerspective from "../../../../public/images/bedroom-side.webp";
 import receptionPerspective from "../../../../public/images/wave-gallery.webp";
+import livingRoomSketch from "../../../../public/images/living-room-sketch.png";
+import livingRoomCrest from "../../../../public/images/living-room-crest.webp";
+import livingRoomPartition from "../../../../public/images/living-room-partition.webp";
+import livingRoomRelief from "../../../../public/images/living-room-relief.webp";
+import livingRoomDialogue from "../../../../public/images/living-room-dialogue.webp";
+import bedroomSketch from "../../../../public/images/master-bedroom-sketch-watercolor.png";
 
 type DesignSlug = (typeof designs)[number]["slug"];
+
+export type ArchitecturalView = {
+  image: StaticImageData;
+  alt: string;
+  caption: string;
+  wide: boolean;
+  position?: string;
+};
 
 type DesignDetail = {
   pageTitle: string;
@@ -16,9 +30,13 @@ type DesignDetail = {
   closing: string;
   perspectiveImage: StaticImageData;
   perspectiveAlt: string;
+  conceptImage?: StaticImageData;
+  conceptAlt?: string;
+  detailsDescription?: string;
+  views?: readonly ArchitecturalView[];
 };
 
-export const designDetails = {
+export const designDetails: Record<DesignSlug, DesignDetail> = {
   "living-room": {
     pageTitle: "Living Room",
     category: "Residential — Living & dining spaces",
@@ -31,7 +49,39 @@ export const designDetails = {
       "To divide the room without sacrificing its airy spaciousness, a low partition wall is clad in custom Artissimo 100 panels. Left bare, a low divider could feel abrupt or utilitarian; framed in sculpted mahogany motifs, it becomes a warm, rhythmic focal point that anchors the seating area while allowing light and sightlines to travel freely across the room.",
     ],
     closing:
-      "The carved forms continue across the adjacent dining space. Natural timber, light marble, and soft upholstery come together in a continuous composition, giving each area its own identity while preserving the openness of the room.",
+      'The second intervention elevates the adjacent dining space. Mounted directly on a luminous light marble wall, a large sculptural crest—conceived as a contemporary "coat of arms"—introduces a subtle, semi-noble presence that enriches the natural stone without overwhelming the room’s serene proportions.',
+    conceptImage: livingRoomSketch,
+    conceptAlt:
+      "Pencil and watercolor concept sketch of the living room, showing the sculptural partition, sofa, and adjoining dining space.",
+    detailsDescription:
+      "Close studies of hand-carved mahogany grain, relief depth, and the spatial relationship between living and dining zones.",
+    views: [
+      {
+        // Screenshot crop preserves the reference angle until the original render is supplied.
+        image: livingRoomCrest,
+        alt: "Angled view of the sculptural mahogany crest above the dining table on the marble wall.",
+        caption: 'Fig. 02 — Sculptural crest ("Stemma")',
+        wide: false,
+      },
+      {
+        image: livingRoomPartition,
+        alt: "Four hand-sculpted mahogany panels in the low partition above the sofa.",
+        caption: "Fig. 03 — Low partition elevation in hand-sculpted mahogany",
+        wide: true,
+      },
+      {
+        image: livingRoomRelief,
+        alt: "Angled detail of the flowing mahogany relief and timber grain.",
+        caption: "Fig. 04 — Relief texture & timber grain detail",
+        wide: true,
+      },
+      {
+        image: livingRoomDialogue,
+        alt: "Living room seating beside the adjoining marble dining space.",
+        caption: "Fig. 05 — Living & dining spatial dialogue",
+        wide: false,
+      },
+    ],
     perspectiveImage: livingRoomPerspective,
     perspectiveAlt:
       "An angled view of the living room’s sculptural mahogany panels.",
@@ -40,6 +90,9 @@ export const designDetails = {
     pageTitle: "Master Bedroom",
     category: "Residential — Private master suite",
     materials: "Hand-Sculpted Canaletto Walnut Wood",
+    conceptImage: bedroomSketch,
+    conceptAlt:
+      "Loose pencil and watercolor concept sketch of the master bedroom and its flowing walnut wall sculptures.",
     storyTitle: "Ascending Forms in Canaletto Walnut",
     summary:
       "Fluid forms rise above the bed, transforming a private retreat with sculptural warmth.",
@@ -70,4 +123,4 @@ export const designDetails = {
     perspectiveAlt:
       "A sculptural wave installation on marble above a gold reception desk.",
   },
-} as const satisfies Record<DesignSlug, DesignDetail>;
+};
