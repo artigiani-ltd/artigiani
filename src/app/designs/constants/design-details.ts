@@ -9,6 +9,8 @@ import livingRoomPartition from "../../../../public/images/living-room-partition
 import livingRoomRelief from "../../../../public/images/living-room-relief.webp";
 import livingRoomDialogue from "../../../../public/images/living-room-dialogue.webp";
 import bedroomSketch from "../../../../public/images/master-bedroom-sketch-watercolor.png";
+import bedroomFront from "../../../../public/images/bedroom-front.webp";
+import bedroomMirrorCrown from "../../../../public/images/master-bedroom-mirror-crown.jpg";
 
 type DesignSlug = (typeof designs)[number]["slug"];
 
@@ -93,6 +95,35 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
     conceptImage: bedroomSketch,
     conceptAlt:
       "Loose pencil and watercolor concept sketch of the master bedroom and its flowing walnut wall sculptures.",
+    detailsDescription:
+      "Close studies of carved Canaletto walnut grain, upward flame movement, and bespoke mirror framing.",
+    views: [
+      {
+        image: bedroomMirrorCrown,
+        alt: "Angled view of the sculpted walnut mirror crown on a green wall above a matching armchair.",
+        caption: "Fig. 02 — Sculpted mirror crown",
+        wide: false,
+      },
+      {
+        image: bedroomPerspective,
+        alt: "Master suite perspective showing the ascending walnut headboard relief and sculpted mirror crown.",
+        caption: "Fig. 03 — Suite perspective: headboard relief & mirror crown",
+        wide: true,
+      },
+      {
+        image: bedroomFront,
+        alt: "Front elevation of the flowing Canaletto walnut relief above the bed and bedside lamps.",
+        caption: "Fig. 04 — Ascending headboard relief",
+        wide: true,
+      },
+      {
+        image: bedroomPerspective,
+        alt: "Cropped suite view showing the walnut mirror crown beside the bed and green seating.",
+        caption: "Fig. 05 — Mirror crown & architectural suite dialogue",
+        wide: false,
+        position: "[&_img]:object-[35%_center]",
+      },
+    ],
     storyTitle: "Ascending Forms in Canaletto Walnut",
     summary:
       "Fluid forms rise above the bed, transforming a private retreat with sculptural warmth.",
