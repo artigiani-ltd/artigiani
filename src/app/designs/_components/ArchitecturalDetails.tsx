@@ -88,6 +88,7 @@ export function ArchitecturalDetails({
             <ArtworkImage
               src={view.image}
               alt={view.alt}
+              zoomOnHover={view.zoomOnHover}
               className={`${suppliedViews && !view.wide ? "aspect-[0.7/1]" : "aspect-4/3"} sm:aspect-auto ${suppliedViews ? "sm:h-[38vw] sm:max-h-176" : "sm:h-[clamp(16rem,28vw,28rem)]"} ${view.position ?? ""}`}
               sizes={
                 view.wide

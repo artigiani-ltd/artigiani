@@ -3,6 +3,9 @@ import type { designs } from "../../constants/designs";
 import livingRoomPerspective from "../../../../public/images/residence.webp";
 import bedroomPerspective from "../../../../public/images/bedroom-side.webp";
 import receptionPerspective from "../../../../public/images/wave-gallery.webp";
+import receptionFront from "../../../../public/images/hotel-reception-front.webp";
+import receptionSide from "../../../../public/images/hotel-reception-side.webp";
+import receptionSketch from "../../../../public/images/hotel-reception-sketch-watercolor.png";
 import livingRoomSketch from "../../../../public/images/living-room-sketch.png";
 import livingRoomCrest from "../../../../public/images/living-room-crest.webp";
 import livingRoomPartition from "../../../../public/images/living-room-partition.webp";
@@ -20,6 +23,7 @@ export type ArchitecturalView = {
   caption: string;
   wide: boolean;
   position?: string;
+  zoomOnHover?: boolean;
 };
 
 type DesignDetail = {
@@ -139,18 +143,52 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
   },
   "hotel-reception": {
     pageTitle: "Hotel Reception",
-    category: "Hospitality — Public & reception spaces",
-    materials: "Light Oak Wood, White Marble & Brushed Brass",
+    conceptImage: receptionSketch,
+    conceptAlt:
+      "Pencil and watercolor architectural concept sketch of the hotel reception, with a vertical ash wood relief, white marble walls, and golden brass counter.",
+    category: "Hospitality — Public & commercial spaces",
+    materials: "Light Ash Wood, White Marble & Brushed Golden Brass",
     storyTitle: "Vertical Grandeur for Hospitality",
     summary:
-      "A sculptural focal point brings rhythm and natural warmth to the reception space.",
+      "A commanding light ash wood composition set against white marble and golden brass in a New York residence hotel.",
     paragraphs: [
-      "The elegant versatility of Artissimo 100 creates a welcoming focal point within this hotel reception. Repeated wooden forms rise across the marble wall, introducing movement and a tactile counterpoint to the stone.",
-      "Behind the curved, golden reception desk, the installation establishes a clear visual centre. Its flowing lines and pale timber tones bring warmth to the architectural setting, while light and shadow reveal the depth of each sculpted form.",
+      "The elegant versatility of Artissimo 100 extends seamlessly from private residences into grand public interiors. Conceived for the main reception hall of a luxury residence hotel in New York, this installation transforms an expansive feature wall into an unforgettable architectural landmark.",
+      "Behind a sculptural golden brass reception counter, the luminous expanse of white marble provides a crisp, gallery-like backdrop for a soaring vertical composition in light ash wood.",
     ],
     closing:
-      "Rising above the reception desk, the flowing composition turns the wall into an invitation to pause, bringing a natural rhythm to the experience of arrival.",
-    perspectiveImage: receptionPerspective,
+      "Rising dramatically toward the ceiling, the flowing, unconventional lines of the timber relief soften the formality of stone and metal—welcoming guests with an atmosphere that is both avant-garde and timelessly elegant.",
+    detailsDescription:
+      "Closer studies of sculpted light ash wood, vertical rhythm, and the interplay between white marble and golden brass.",
+    views: [
+      {
+        image: receptionSide,
+        alt: "Side elevation of the light ash relief above a sculptural golden brass reception counter.",
+        caption: "Fig. 02 — Reception elevation",
+        wide: false,
+      },
+      {
+        image: receptionFront,
+        alt: "Hotel hall and lounge with a monumental ash wood composition on white marble behind the golden reception counter.",
+        caption: "Fig. 03 — Hotel hall & lounge perspective",
+        position: "[&_img]:object-bottom",
+        wide: true,
+      },
+      {
+        image: receptionFront,
+        alt: "Closer view of the monumental vertical light ash wood composition and veined white marble.",
+        caption: "Fig. 04 — Monumental vertical composition in light ash wood",
+        position: "[&_img]:object-top [&_img]:scale-150",
+        zoomOnHover: false,
+        wide: true,
+      },
+      {
+        image: receptionPerspective,
+        alt: "Detail of flowing sculpted ash timber, its relief shadows, and the brass counter below.",
+        caption: "Fig. 05 — Sculptural timber detail",
+        wide: false,
+      },
+    ],
+    perspectiveImage: receptionFront,
     perspectiveAlt:
       "A sculptural wave installation on marble above a gold reception desk.",
   },

@@ -51,6 +51,8 @@ export default async function DesignPage({
 }: PageProps<"/designs/[slug]">) {
   const design = getDesign((await params).slug);
   const isLivingRoom = design.slug === "living-room";
+  const isHotelReception = design.slug === "hotel-reception";
+  const hasEditorialLayout = isLivingRoom || isHotelReception;
   const inquiryHref = `mailto:info@artigiani.design?subject=${encodeURIComponent(`Architectural commission — ${design.pageTitle}`)}`;
 
   return (
@@ -58,7 +60,7 @@ export default async function DesignPage({
       <ScrollReveal>
         <main
           id="main-content"
-          className={`mx-auto px-6 pt-[calc(var(--navbar-height)+4rem)] pb-16 md:pb-24 ${isLivingRoom ? "max-w-450 md:px-[7.4%] md:pt-[calc(var(--navbar-height)+8vw)]" : "max-w-400 md:px-[6.1%] md:pt-[calc(var(--navbar-height)+11.5vw)]"}`}
+          className={`mx-auto px-6 pt-[calc(var(--navbar-height)+4rem)] pb-16 md:pb-24 ${isLivingRoom ? "max-w-450 md:px-[7.4%] md:pt-[calc(var(--navbar-height)+8vw)]" : isHotelReception ? "max-w-450 md:px-[6.8%] md:pt-[calc(var(--navbar-height)+10.5vw)]" : "max-w-400 md:px-[6.1%] md:pt-[calc(var(--navbar-height)+11.5vw)]"}`}
         >
           <article aria-labelledby="design-title">
             <header
@@ -91,18 +93,20 @@ export default async function DesignPage({
               alt={design.imageAlt}
               preload
               sizes="(min-width: 1600px) 1405px, (min-width: 768px) 88vw, calc(100vw - 48px)"
-              className="aspect-[1.98/1]"
+              className={`aspect-[1.98/1] ${isHotelReception ? "[&_img]:object-[center_30%]" : ""}`}
             />
 
             <div
               data-reveal
               className="grid gap-6 border-b border-foreground/30 py-7 md:grid-cols-[1.55fr_1fr] md:items-center md:gap-[6%] md:py-10"
             >
-              <h2 className="collection-heading max-w-[18ch] text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.08]">
+              <h2
+                className={`collection-heading text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.08] ${isHotelReception ? "max-w-[15ch]" : "max-w-[18ch]"}`}
+              >
                 {design.storyTitle}
               </h2>
               <p
-                className={`max-w-sm text-sm leading-relaxed ${isLivingRoom ? "md:max-w-none" : ""}`}
+                className={`max-w-sm text-sm leading-relaxed ${hasEditorialLayout ? "md:max-w-none" : ""}`}
               >
                 {design.summary}
               </p>
@@ -114,12 +118,14 @@ export default async function DesignPage({
                   src={design.conceptImage ?? design.perspectiveImage}
                   alt={design.conceptAlt ?? design.perspectiveAlt}
                   sizes="(min-width: 1600px) 820px, (min-width: 768px) 51vw, calc(100vw - 48px)"
-                  className={isLivingRoom ? "aspect-[1.4/1]" : "aspect-3/2"}
+                  className={
+                    hasEditorialLayout ? "aspect-[1.4/1]" : "aspect-3/2"
+                  }
                 />
                 {design.conceptImage && (
                   <figcaption className="mt-4 text-[10px] uppercase">
                     Fig. 01 —{" "}
-                    {isLivingRoom
+                    {hasEditorialLayout
                       ? "Original architectural concept sketch"
                       : "Architectural concept sketch"}
                   </figcaption>
@@ -127,7 +133,7 @@ export default async function DesignPage({
               </figure>
               <div
                 data-reveal
-                className={`space-y-7 text-sm md:pt-3 ${isLivingRoom ? "leading-[1.65] md:space-y-[3vw] md:text-[clamp(1rem,1.6vw,1.75rem)]" : "leading-[1.8] md:text-base"}`}
+                className={`space-y-7 text-sm md:pt-3 ${hasEditorialLayout ? "leading-[1.65] md:space-y-[3vw] md:text-[clamp(1rem,1.6vw,1.75rem)]" : "leading-[1.8] md:text-base"}`}
               >
                 {design.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
@@ -136,7 +142,7 @@ export default async function DesignPage({
             </div>
             <p
               data-reveal
-              className={`mt-10 text-sm leading-[1.8] md:mt-12 ${isLivingRoom ? "md:text-[clamp(1rem,1.5vw,1.625rem)]" : ""}`}
+              className={`mt-10 text-sm leading-[1.8] md:mt-12 ${hasEditorialLayout ? "md:text-[clamp(1rem,1.5vw,1.625rem)]" : ""}`}
             >
               {design.closing}
             </p>
@@ -155,19 +161,19 @@ export default async function DesignPage({
           <section
             data-reveal
             aria-labelledby="commission-title"
-            className={`mt-14 grid gap-7 border-t border-foreground/30 pt-9 md:mt-16 md:grid-cols-[1fr_auto] md:items-center md:gap-12 ${isLivingRoom ? "md:pt-[5vw]" : ""}`}
+            className={`mt-14 grid gap-7 border-t border-foreground/30 pt-9 md:mt-16 md:grid-cols-[1fr_auto] md:items-center md:gap-12 ${hasEditorialLayout ? "md:pt-[5vw]" : ""}`}
           >
             <div>
               <h2
                 id="commission-title"
-                className={`collection-heading text-3xl ${isLivingRoom ? "md:text-[clamp(2rem,3vw,3rem)]" : "md:text-4xl"}`}
+                className={`collection-heading text-3xl ${hasEditorialLayout ? "md:text-[clamp(2rem,3vw,3rem)]" : "md:text-4xl"}`}
               >
                 Bespoke Architectural Commissions
               </h2>
               <p
-                className={`mt-4 max-w-xl text-sm leading-relaxed text-linen ${isLivingRoom ? "md:text-[clamp(0.875rem,1.25vw,1.25rem)]" : ""}`}
+                className={`mt-4 max-w-xl text-sm leading-relaxed text-linen ${hasEditorialLayout ? "md:text-[clamp(0.875rem,1.25vw,1.25rem)]" : ""}`}
               >
-                {isLivingRoom ? (
+                {hasEditorialLayout ? (
                   <>
                     Every <em>Artissimo 100</em> installation is custom-scaled
                     to your architectural drawings, wall proportions, and
@@ -187,7 +193,7 @@ export default async function DesignPage({
               href={inquiryHref}
               className="inline-flex min-h-11 w-fit items-center justify-center border border-foreground px-5 py-3 text-xs tracking-widest uppercase transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              {isLivingRoom
+              {hasEditorialLayout
                 ? "Inquire about this space"
                 : "Inquire about your project"}
             </a>
@@ -200,7 +206,16 @@ export default async function DesignPage({
           >
             ← Back to our designs
           </Link>
-          <p>© 2026 Artigiani Limited.</p>
+          {isHotelReception ? (
+            <Link
+              href="/designs/living-room"
+              className="inline-flex min-h-11 items-center uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
+            >
+              Living room →
+            </Link>
+          ) : (
+            <p>© 2026 Artigiani Limited.</p>
+          )}
         </footer>
       </ScrollReveal>
     </div>
