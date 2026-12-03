@@ -1,24 +1,17 @@
-import masterSuite from "../../../public/images/bedroom-side.webp";
-import bedroom from "../../../public/images/bedroom-front.webp";
-import residence from "../../../public/images/residence.webp";
+import shanashilDetail from "../../../public/images/samad-dubai-detail.webp";
+import samadInterior from "../../../public/images/samad-jeddah-interior.webp";
 
 export const installations = [
   {
-    image: masterSuite,
-    title: "Private Residence — Master Suite",
-    description: "Custom walnut Artissimo 100 installation — Milan",
-    alt: "A private master suite with sculptural walnut panels and a flower mirror.",
+    image: shanashilDetail,
+    title: "Shanashil Restaurant — Dubai",
+    description: "Decorative relief panels and stained-glass woodwork.",
+    alt: "Decorative relief panels and stained-glass woodwork above the staircase at Shanashil Restaurant in Dubai.",
   },
   {
-    image: bedroom,
-    title: "Private Residence — Sculptural Headboard",
-    description: "A bespoke composition of flowing walnut panels.",
-    alt: "Symmetrical walnut wave panels above a bed in a private residence.",
-  },
-  {
-    image: residence,
-    title: "Private Residence — Living Space",
-    description: "Modular wall art integrated into a residential interior.",
-    alt: "A light-filled living space with sculptural timber wall art.",
+    image: samadInterior,
+    title: "Samad Restaurant — Jeddah",
+    description: "Ornate brass lanterns above an arched brick dining hall.",
+    alt: "Ornate brass lanterns and carved wooden screens in the dining hall at Samad Restaurant in Jeddah.",
   },
 ] as const;

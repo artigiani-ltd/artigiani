@@ -18,7 +18,7 @@ export function ProjectsGallery() {
           id="projects-title"
           className="collection-heading text-section-title text-gold"
         >
-          Projects
+          Top 3 Executed Projects
         </h2>
         <p className="text-sm leading-relaxed text-linen">
           Among his significant achievements are the acclaimed Samad Restaurants
