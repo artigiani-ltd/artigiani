@@ -1,11 +1,19 @@
-import sand from "../../../public/images/sand-image.png";
-import water from "../../../public/images/water-image.png";
+import sand from "../../../public/images/sand-inspiration.jpg";
+import water from "../../../public/images/water-inspiration.jpg";
 import raindrops from "../../../public/images/raindrops-inspiration.webp";
 import flowers from "../../../public/images/flower-inspiration.webp";
 
 export const collectionInspirations = [
-  { name: "Sand", image: sand, alt: "Undulating layers in warm sand tones." },
-  { name: "Water", image: water, alt: "Flowing layers in deep ocean blues." },
+  {
+    name: "Sand",
+    image: sand,
+    alt: "Wind-sculpted ripples across desert sand dunes.",
+  },
+  {
+    name: "Water",
+    image: water,
+    alt: "An aerial view of ocean waves washing onto a sandy shore.",
+  },
   {
     name: "Raindrops",
     image: raindrops,
