@@ -57,12 +57,6 @@ figure:nth-child(3n) > [data-reveal][data-motion] {
   }
 }
 
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .artwork-image:hover img {
-    scale: 1.025;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-reveal][data-motion],
   [data-reveal="image"] img {

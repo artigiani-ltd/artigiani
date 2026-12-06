@@ -1,6 +1,6 @@
 import Image from "next/image";
-import water from "../../../public/images/water-image.png";
-import sand from "../../../public/images/sand-image.png";
+import water from "../../../public/images/water-inspiration.jpg";
+import sand from "../../../public/images/sand-inspiration.jpg";
 import timberDetail from "../../../public/images/nature-timber-detail.webp";
 import { editorial } from "../constants/fonts";
 import { ArtworkImage } from "./ArtworkImage";

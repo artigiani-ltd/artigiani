@@ -18,31 +18,31 @@ export function ProjectsGallery() {
           id="projects-title"
           className="collection-heading text-section-title text-gold"
         >
-          Projects
+          Top 3 Executed Projects
         </h2>
         <p className="text-sm leading-relaxed text-linen">
           Among his significant achievements are the acclaimed Samad Restaurants
-          in Dubai and Jeddah, and particularly Shanasheel Restaurant in Dubai,
-          a landmark project that celebrates the richness of Iraqi architectural
+          in Dubai and Jeddah, and particularly Shanashil Restaurant in Dubai, a
+          landmark project that celebrates the richness of Iraqi architectural
           heritage through a sophisticated contemporary interpretation.
         </p>
       </div>
       <div className="mt-10 space-y-14 md:mt-20 md:space-y-20">
         <ProjectCard
-          name="Samad Restaurant"
+          name="Shanashil Restaurant"
           location="Dubai"
           images={[
             {
               src: dubaiDetail,
-              alt: "Decorative relief panels and stained-glass woodwork above the staircase at Samad Restaurant in Dubai",
+              alt: "Decorative relief panels and stained-glass woodwork above the staircase at Shanashil Restaurant in Dubai",
             },
             {
               src: dubaiDining,
-              alt: "Dining room with brick arches, carved wooden balconies, and blue patterned seating at Samad Restaurant in Dubai",
+              alt: "Dining room with brick arches, carved wooden balconies, and blue patterned seating at Shanashil Restaurant in Dubai",
             },
             {
               src: dubaiEntrance,
-              alt: "Carved wooden entrance and reception desk beneath brick arches at Samad Restaurant in Dubai",
+              alt: "Carved wooden entrance and reception desk beneath brick arches at Shanashil Restaurant in Dubai",
             },
           ]}
         />
