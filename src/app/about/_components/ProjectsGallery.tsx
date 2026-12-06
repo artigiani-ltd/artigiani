@@ -1,111 +1,106 @@
-import Image, { type StaticImageData } from "next/image";
-import dubaiDetail from "../../../../public/images/samad-dubai-detail.webp";
-import dubaiDining from "../../../../public/images/samad-dubai-dining.webp";
-import dubaiEntrance from "../../../../public/images/samad-dubai-entrance.webp";
-import jeddahInterior from "../../../../public/images/samad-jeddah-interior.webp";
-import jeddahDining from "../../../../public/images/samad-jeddah-dining.webp";
-import jeddahLanterns from "../../../../public/images/samad-jeddah-lanterns.webp";
-import { collectionHeading, editorial } from "../../constants/fonts";
+import Image from "next/image";
+import { editorial } from "../../constants/fonts";
+import { executedProjects } from "../constants/executed-projects";
+
+const galleryColumns = {
+  featured: "grid-cols-2",
+  vip: "grid-cols-2 md:grid-cols-[3fr_1fr_1fr]",
+  restaurant: "md:grid-cols-3",
+  "mixed-restaurant": "md:grid-cols-[6fr_5fr]",
+};
 
 export function ProjectsGallery() {
   return (
     <section aria-labelledby="projects-title" className="mt-20 md:mt-32">
-      <div
+      <h2
+        id="projects-title"
         data-reveal
-        className="grid items-center gap-6 md:grid-cols-[1fr_2.5fr] md:gap-12"
+        className="collection-heading text-section-title text-gold"
       >
-        <h2
-          id="projects-title"
-          className="collection-heading text-section-title text-gold"
-        >
-          Top 3 Executed Projects
-        </h2>
-        <p className="text-sm leading-relaxed text-linen">
-          Among his significant achievements are the acclaimed Samad Restaurants
-          in Dubai and Jeddah, and particularly Shanashil Restaurant in Dubai, a
-          landmark project that celebrates the richness of Iraqi architectural
-          heritage through a sophisticated contemporary interpretation.
-        </p>
-      </div>
-      <div className="mt-10 space-y-14 md:mt-20 md:space-y-20">
-        <ProjectCard
-          name="Shanashil Restaurant"
-          location="Dubai"
-          images={[
-            {
-              src: dubaiDetail,
-              alt: "Decorative relief panels and stained-glass woodwork above the staircase at Shanashil Restaurant in Dubai",
-            },
-            {
-              src: dubaiDining,
-              alt: "Dining room with brick arches, carved wooden balconies, and blue patterned seating at Shanashil Restaurant in Dubai",
-            },
-            {
-              src: dubaiEntrance,
-              alt: "Carved wooden entrance and reception desk beneath brick arches at Shanashil Restaurant in Dubai",
-            },
-          ]}
-        />
-        <ProjectCard
-          name="Samad Restaurant"
-          location="Jeddah"
-          images={[
-            {
-              src: jeddahInterior,
-              alt: "Ornate brass lanterns above the arched brick dining hall at Samad Restaurant in Jeddah",
-            },
-            {
-              src: jeddahDining,
-              alt: "Set dining tables beneath brick arches and green pendant lights at Samad Restaurant in Jeddah",
-            },
-            {
-              src: jeddahLanterns,
-              alt: "Pierced brass lanterns lining a brick-vaulted corridor at Samad Restaurant in Jeddah",
-            },
-          ]}
-        />
-      </div>
-    </section>
-  );
-}
+        Top Executed Projects
+      </h2>
 
-function ProjectCard({
-  name,
-  location,
-  images,
-}: {
-  name: string;
-  location: string;
-  images: { src: StaticImageData; alt: string }[];
-}) {
-  return (
-    <figure>
-      <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-[2.1fr_1fr_1fr] md:gap-8">
-        {images.map(({ src, alt }, index) => (
-          <div
-            key={src.src}
-            data-reveal
-            className={index === 0 ? "sm:col-span-2 md:col-span-1" : undefined}
+      <div className="mt-10 space-y-12 md:mt-14 md:space-y-16">
+        {executedProjects.map(({ name, location, layout, photos }) => (
+          <section
+            key={`${name}-${location}`}
+            className="border-t border-gold/35 pt-6"
           >
-            <Image
-              src={src}
-              alt={alt}
-              className="h-auto w-full object-cover sm:h-72 lg:h-96"
-              sizes={
-                index === 0
-                  ? "(min-width: 1280px) 574px, (min-width: 768px) 50vw, calc(100vw - 48px)"
-                  : "(min-width: 1280px) 273px, (min-width: 768px) 25vw, (min-width: 640px) 50vw, calc(100vw - 48px)"
-              }
-            />
-          </div>
+            <header data-reveal className="mb-5 md:mb-6">
+              <h3 className="collection-heading text-2xl md:text-3xl">
+                {name}
+              </h3>
+              <p
+                className={`${editorial.className} mt-1 text-lg text-linen md:text-xl`}
+              >
+                {location}
+              </p>
+            </header>
+
+            <div className={`grid gap-3 md:gap-4 ${galleryColumns[layout]}`}>
+              {photos.map(({ src, alt }, index) => {
+                const isBasra = layout === "featured" || layout === "vip";
+                const isLead = isBasra && index === 0;
+                const isVipLandscape = layout === "vip" && index === 1;
+                const isPortrait = layout === "vip" && index > 1;
+                const isMixedRestaurant = layout === "mixed-restaurant";
+                const isRestaurantPortrait =
+                  isMixedRestaurant && src.height > src.width;
+                const placement = isLead
+                  ? "col-span-full"
+                  : isVipLandscape
+                    ? "col-span-full md:col-span-1"
+                    : isRestaurantPortrait
+                      ? "md:col-start-2 md:row-span-2 md:row-start-1 md:flex md:flex-col"
+                      : "";
+                const aspect = isPortrait
+                  ? "aspect-[3/5] md:aspect-[16/27]"
+                  : isBasra
+                    ? "aspect-video"
+                    : isMixedRestaurant
+                      ? isRestaurantPortrait
+                        ? "aspect-[3/4] md:aspect-auto md:flex-1"
+                        : "aspect-[3/2]"
+                      : "aspect-[4/5]";
+                const sizes = isLead
+                  ? "(min-width: 1280px) 1184px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
+                  : isVipLandscape
+                    ? "(min-width: 1280px) 692px, (min-width: 768px) 60vw, calc(100vw - 48px)"
+                    : isPortrait
+                      ? "(min-width: 1280px) 231px, (min-width: 768px) 20vw, 50vw"
+                      : isBasra
+                        ? "(min-width: 1280px) 584px, 50vw"
+                        : isMixedRestaurant
+                          ? isRestaurantPortrait
+                            ? "(min-width: 1280px) 531px, (min-width: 768px) 45vw, calc(100vw - 48px)"
+                            : "(min-width: 1280px) 637px, (min-width: 768px) 55vw, calc(100vw - 48px)"
+                          : "(min-width: 1280px) 384px, (min-width: 768px) 33vw, calc(100vw - 48px)";
+
+                return (
+                  <figure
+                    key={src.src}
+                    data-reveal
+                    className={`min-w-0 ${placement}`}
+                  >
+                    <div className={`relative ${aspect}`}>
+                      <Image
+                        src={src}
+                        alt=""
+                        fill
+                        className="object-cover"
+                        sizes={sizes}
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-sm text-linen">
+                      {alt}.
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
         ))}
       </div>
-      <figcaption data-reveal className="mt-4">
-        <h3 className={`${collectionHeading.className} text-xl`}>{name}</h3>
-        <p className={`${editorial.className} mt-2 text-base text-linen`}>
-          {location}
-        </p>
-      </figcaption>
-    </figure>
+    </section>
   );
 }
