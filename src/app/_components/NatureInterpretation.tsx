@@ -70,7 +70,6 @@ export function NatureInterpretation() {
                     alt=""
                     className="aspect-square"
                     sizes="(min-width: 768px) 13vw, calc(50vw - 30px)"
-                    fit="contain"
                     zoomOnHover={false}
                   />
                   <figcaption
