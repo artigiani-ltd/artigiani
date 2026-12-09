@@ -10,7 +10,7 @@ export function DesignGallery() {
     >
       <div
         data-reveal
-        className="mb-10 grid gap-7 md:mb-[6vw] md:grid-cols-[0.8fr_1fr] md:items-center md:gap-[5vw]"
+        className="mx-auto mb-10 grid max-w-xl gap-5 border-b border-antique-gold/25 pb-8 text-center md:mx-[4%] md:mb-[6vw] md:max-w-none md:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] md:items-center md:gap-[5%] md:pb-[4.5vw] md:text-left"
       >
         <h2
           id="designs-title"
@@ -18,7 +18,7 @@ export function DesignGallery() {
         >
           Our Designs
         </h2>
-        <p className="max-w-2xl font-[Arial,sans-serif] text-sm leading-[1.6] text-[#606060]">
+        <p className="font-[Arial,sans-serif] text-sm leading-[1.6] text-[#606060] md:text-[clamp(0.75rem,1.4vw,1rem)]">
           We invite you to be inspired by the endless compositions offered by
           “Artissimo 100” and to let your imagination explore the vast
           possibilities of creating a luxurious representation of nature,
