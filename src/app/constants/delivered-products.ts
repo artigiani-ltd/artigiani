@@ -5,31 +5,29 @@ function productPhotos(
 ) {
   const base = `/images/${folder}/${filename}`;
 
-  return [
-    {
+  return {
+    closeUp: {
       src: `${base}-closeup.jpg`,
       view: "close-up",
       caption: closeUp,
-      portrait: false,
     },
-    {
+    overall: {
       src: `${base}-overall.jpg`,
       view: "overall view",
       caption: overall,
-      portrait: false,
     },
-    {
+    side: {
       src: `${base}-side.jpg`,
       view: "side view",
       caption: side,
-      portrait: true,
     },
-  ];
+  };
 }
 
 export const deliveredProducts = [
   {
     name: "Squares",
+    featured: true,
     photos: productPhotos("Squares", "square", [
       "Sweeping ridges in close-up.",
       "Twin squares above a vase.",
@@ -38,6 +36,7 @@ export const deliveredProducts = [
   },
   {
     name: "Rectangle",
+    featured: false,
     photos: productPhotos("Rectangles", "rectangle", [
       "Flowing grooves in close-up.",
       "Three panels against dark slats.",
@@ -46,6 +45,7 @@ export const deliveredProducts = [
   },
   {
     name: "Wave",
+    featured: false,
     photos: productPhotos("Wave%203rd", "wave", [
       "Curves frame circular details.",
       "The full wave above a low console.",
