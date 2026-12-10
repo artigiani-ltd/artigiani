@@ -65,6 +65,7 @@ export function ArtissimoCollection() {
               {family.pieces.map((piece) => (
                 <figure key={piece.number} className="min-w-0">
                   <ArtworkImage
+                    zoomOnHover={false}
                     src={piece.image}
                     alt={`${family.name} composition ${piece.number.toUpperCase()} — catalogue drawing`}
                     className="aspect-square border border-[#7c5f2d] bg-white [&_img]:p-[8%]"
