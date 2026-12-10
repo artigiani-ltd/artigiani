@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@layer base {
+  p,
+  figcaption {
+    text-align: justify;
+  }
+}
+
 .collection-heading {
   font-family: var(--font-collection), Georgia, serif;
   font-weight: 400;

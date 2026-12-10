@@ -45,7 +45,7 @@ export function NatureInterpretation() {
             <p
               data-nature-copy
               data-reveal-step
-              className="text-body leading-relaxed md:text-right"
+              className="text-body leading-relaxed"
             >
               Nature continues to inspire humanity with an infinite variety of
               forms and colours, and so does “Artissimo 100”. Inspired by the
