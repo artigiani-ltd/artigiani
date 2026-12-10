@@ -1,18 +1,9 @@
-"use client";
-
 import { CatalogueLink } from "../../_components/CatalogueLink";
-import { useState } from "react";
 import { ArtworkImage } from "../../_components/ArtworkImage";
 import { compositionFamilies } from "../../constants/compositions";
-import {
-  ProductDetailDialog,
-  type ProductSelection,
-} from "./ProductDetailDialog";
+import { ProductDetailButton } from "./ProductDetailButton";
 
 export function ProductCompositions() {
-  const [selectedProduct, setSelectedProduct] =
-    useState<ProductSelection | null>(null);
-
   return (
     <section
       id="compositions"
@@ -84,12 +75,13 @@ export function ProductCompositions() {
                         {piece.millimeters} mm / {piece.inches} in
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      aria-label={`View ${title} details`}
-                      aria-haspopup="dialog"
-                      onClick={() => setSelectedProduct({ family, piece })}
-                      className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5f2d]"
+                    <ProductDetailButton
+                      family={{
+                        name: family.name,
+                        inspiration: family.inspiration,
+                        cataloguePage: family.cataloguePage,
+                      }}
+                      piece={piece}
                     />
                   </article>
                 );
@@ -98,12 +90,6 @@ export function ProductCompositions() {
           </section>
         ))}
       </div>
-      {selectedProduct && (
-        <ProductDetailDialog
-          product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
-        />
-      )}
     </section>
   );
 }

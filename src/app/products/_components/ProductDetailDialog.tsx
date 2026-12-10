@@ -1,5 +1,3 @@
-"use client";
-
 import { CatalogueLink } from "../../_components/CatalogueLink";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
@@ -8,7 +6,7 @@ import type { compositionFamilies } from "../../constants/compositions";
 type CompositionFamily = (typeof compositionFamilies)[number];
 
 export type ProductSelection = {
-  family: CompositionFamily;
+  family: Pick<CompositionFamily, "name" | "inspiration" | "cataloguePage">;
   piece: CompositionFamily["pieces"][number];
 };
 
