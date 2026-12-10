@@ -10,7 +10,6 @@ import basraGovernorateReceptionno23 from "../../../../public/images/Basra Gover
 import basraGovernorateVipReception1 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-1.jpeg";
 import basraGovernorateVipReception2 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-2.jpeg";
 import basraGovernorateVipReception3 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-3.jpeg";
-import basraGovernorateVipReception4 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-4.jpeg";
 import samadDubai1 from "../../../../public/images/Samad Restaurant Dubai/samad-dubai-1.jpeg";
 import samadDubai2 from "../../../../public/images/Samad Restaurant Dubai/samad-dubai-2.jpeg";
 import samadDubai3 from "../../../../public/images/Samad Restaurant Dubai/samad-dubai-3.jpeg";
@@ -25,26 +24,24 @@ export const executedProjects = [
   {
     name: "Basra Governorate Main Lobby",
     location: "Basra, Iraq",
-    layout: "featured",
     photos: [
       {
-        src: basraGovernorateMainlobby1,
-        alt: "Tall lobby with arched doors and projecting wooden screens",
+        src: basraGovernorateMainlobby3,
+        alt: "Wooden balconies flanking the lobby’s central arch",
       },
       {
         src: basraGovernorateMainlobby2,
         alt: "Central lobby with hanging lanterns and an upper balcony",
       },
       {
-        src: basraGovernorateMainlobby3,
-        alt: "Wooden balconies flanking the lobby’s central arch",
+        src: basraGovernorateMainlobby1,
+        alt: "Tall arched doorway in the main lobby",
       },
     ],
   },
   {
     name: "Basra Governorate Official Reception Room",
     location: "Basra, Iraq",
-    layout: "featured",
     photos: [
       {
         src: basraGovernorateOfficialReception1,
@@ -63,7 +60,6 @@ export const executedProjects = [
   {
     name: "Basra Governorate Reception Room 2",
     location: "Basra, Iraq",
-    layout: "featured",
     photos: [
       {
         src: basraGovernorateReceptionno21,
@@ -82,15 +78,10 @@ export const executedProjects = [
   {
     name: "Basra Governorate VIP Reception Room",
     location: "Basra, Iraq",
-    layout: "vip",
     photos: [
       {
         src: basraGovernorateVipReception1,
         alt: "Seating area with patterned walls and an illuminated ceiling medallion",
-      },
-      {
-        src: basraGovernorateVipReception4,
-        alt: "Armchairs arranged around a central seat beside the Iraqi flag",
       },
       {
         src: basraGovernorateVipReception2,
@@ -105,7 +96,6 @@ export const executedProjects = [
   {
     name: "Samad Restaurant",
     location: "Jeddah, Saudi Arabia",
-    layout: "mixed-restaurant",
     photos: [
       { src: samadJeddah1, alt: "A brick arch frames the dining courtyard" },
       {
@@ -121,8 +111,11 @@ export const executedProjects = [
   {
     name: "Samad Restaurant",
     location: "Dubai, United Arab Emirates",
-    layout: "restaurant",
     photos: [
+      {
+        src: samadDubai3,
+        alt: "Timber balconies overlooking the dining room",
+      },
       {
         src: samadDubai1,
         alt: "Brick arch and hanging lantern behind a brass vessel",
@@ -131,20 +124,15 @@ export const executedProjects = [
         src: samadDubai2,
         alt: "Arched entry beside a tiled wall and carved wooden screen",
       },
-      {
-        src: samadDubai3,
-        alt: "Dining room framed by a brick arch and timber balconies",
-      },
     ],
   },
   {
     name: "Shanasheel Restaurant",
     location: "Dubai, United Arab Emirates",
-    layout: "restaurant",
     photos: [
       {
         src: shanasheel1,
-        alt: "Ornate arched entrance beneath a hanging lantern",
+        alt: "Ornate arched entrance with patterned glass",
       },
       {
         src: shanasheel2,
