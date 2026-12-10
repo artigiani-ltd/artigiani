@@ -1,5 +1,6 @@
 "use client";
 
+import { CatalogueLink } from "../../_components/CatalogueLink";
 import { useState } from "react";
 import { ArtworkImage } from "../../_components/ArtworkImage";
 import { compositionFamilies } from "../../constants/compositions";
@@ -28,15 +29,12 @@ export function ProductCompositions() {
         >
           Selected compositions
         </h2>
-        <a
-          href="/artissimo-compositions.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View the composition catalogue (PDF, opens in a new tab)"
+        <CatalogueLink
+          label="View the composition catalogue"
           className="inline-flex min-h-11 items-center gap-4 text-xs tracking-[0.08em] text-[#7c5f2d] uppercase underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Catalogue (PDF) <span aria-hidden="true">↗</span>
-        </a>
+        </CatalogueLink>
       </div>
       <div className="grid gap-12 md:gap-16">
         {compositionFamilies.map((family) => (
