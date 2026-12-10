@@ -40,16 +40,21 @@ export function NatureScroll({ children }: { children: ReactNode }) {
       if (frame === null) frame = window.requestAnimationFrame(updatePosition);
     }
 
+    function resetScroll() {
+      if (!track || !panel || !copy) return;
+      window.removeEventListener("scroll", scheduleUpdate);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      frame = null;
+      track.style.height = "";
+      panel.style.position = "";
+      panel.style.top = "";
+      copy.style.transform = "";
+    }
+
     function configureScroll() {
       if (!track || !panel || !grid || !copy) return;
       if (!motion.matches) {
-        window.removeEventListener("scroll", scheduleUpdate);
-        if (frame !== null) window.cancelAnimationFrame(frame);
-        frame = null;
-        track.style.height = "";
-        panel.style.position = "";
-        panel.style.top = "";
-        copy.style.transform = "";
+        resetScroll();
         return;
       }
 
@@ -76,15 +81,10 @@ export function NatureScroll({ children }: { children: ReactNode }) {
     motion.addEventListener("change", configureScroll);
 
     return () => {
-      if (frame !== null) window.cancelAnimationFrame(frame);
       observer.disconnect();
-      window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", configureScroll);
       motion.removeEventListener("change", configureScroll);
-      track.style.height = "";
-      panel.style.position = "";
-      panel.style.top = "";
-      copy.style.transform = "";
+      resetScroll();
     };
   }, []);
 
