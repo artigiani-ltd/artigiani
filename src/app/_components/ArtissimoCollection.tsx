@@ -1,3 +1,4 @@
+import { CatalogueLink } from "./CatalogueLink";
 import { compositionFamilies } from "../constants/compositions";
 import { editorial } from "../constants/fonts";
 import { ArtworkImage } from "./ArtworkImage";
@@ -27,15 +28,12 @@ export function ArtissimoCollection() {
           Modular configurations available in standard dimensions or
           commissioned to your exact architectural specifications.
         </p>
-        <a
-          href="/artissimo-compositions.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="View all compositions in the catalogue (PDF, opens in a new tab)"
+        <CatalogueLink
+          label="View all compositions in the catalogue"
           className="mt-7 inline-flex min-h-11 items-center justify-center border border-[#7c5f2d] px-5 text-[10px] tracking-[0.1em] text-[#7c5f2d] uppercase transition-colors hover:bg-[#7c5f2d] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
         >
           View all compositions
-        </a>
+        </CatalogueLink>
       </div>
       <div>
         {compositionFamilies.map((family, index) => (
@@ -55,20 +53,19 @@ export function ArtissimoCollection() {
               <p className={`${editorial.className} mt-3 text-xl`}>
                 {family.inspiration}
               </p>
-              <a
-                href={`/artissimo-compositions.pdf#page=${family.cataloguePage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View all ${family.count} ${family.name} compositions (PDF, opens in a new tab)`}
+              <CatalogueLink
+                page={family.cataloguePage}
+                label={`View all ${family.count} ${family.name} compositions`}
                 className={`mt-5 md:mt-[3.5vw] ${catalogueLinkClassName}`}
               >
                 View all {family.count} {family.name} compositions&nbsp;→
-              </a>
+              </CatalogueLink>
             </div>
             <div className="grid grid-cols-1 gap-x-5 gap-y-8 min-[480px]:grid-cols-3 md:gap-x-[2vw]">
               {family.pieces.map((piece) => (
                 <figure key={piece.number} className="min-w-0">
                   <ArtworkImage
+                    zoomOnHover={false}
                     src={piece.image}
                     alt={`${family.name} composition ${piece.number.toUpperCase()} — catalogue drawing`}
                     className="aspect-square border border-[#7c5f2d] bg-white [&_img]:p-[8%]"

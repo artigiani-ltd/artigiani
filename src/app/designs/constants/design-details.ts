@@ -11,7 +11,7 @@ import livingRoomCrest from "../../../../public/images/living-room-crest.webp";
 import livingRoomPartition from "../../../../public/images/living-room-partition.webp";
 import livingRoomRelief from "../../../../public/images/living-room-relief.webp";
 import livingRoomDialogue from "../../../../public/images/living-room-dialogue.webp";
-import bedroomSketch from "../../../../public/images/master-bedroom-sketch-watercolor.png";
+import bedroomSketch from "../../../../public/images/master-bedroom-sketch.jpg";
 import bedroomFront from "../../../../public/images/bedroom-front.webp";
 import bedroomMirrorCrown from "../../../../public/images/master-bedroom-mirror-crown.jpg";
 

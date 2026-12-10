@@ -1,6 +1,10 @@
 import flower1a from "../../../public/images/flower-composition-1.png";
 import flower1b from "../../../public/images/flower-composition-2.png";
 import flower2 from "../../../public/images/flower-composition-3.png";
+import flowerGallery from "../../../public/images/composition-flower-wenge.webp";
+import waveGallery from "../../../public/images/wave-gallery.webp";
+import clusterGallery from "../../../public/images/wave-cluster-gallery.webp";
+import rainDropsGallery from "../../../public/images/rain-drops-gallery.webp";
 import wave1a from "../../../public/images/wave-composition-1.png";
 import wave1b from "../../../public/images/wave-composition-2.png";
 import wave1c from "../../../public/images/wave-composition-3.png";
@@ -14,6 +18,8 @@ import rainDrops3 from "../../../public/images/rain-drops-composition-3.png";
 export const compositionFamilies = [
   {
     name: "Flower",
+    slug: "flower",
+    showcaseImage: flowerGallery,
     inspiration: "Inspired by the water lily",
     count: 12,
     cataloguePage: 1,
@@ -40,6 +46,8 @@ export const compositionFamilies = [
   },
   {
     name: "Wave",
+    slug: "wave",
+    showcaseImage: waveGallery,
     inspiration: "Inspired by sand and sea",
     count: 18,
     cataloguePage: 3,
@@ -66,6 +74,8 @@ export const compositionFamilies = [
   },
   {
     name: "Wave Cluster",
+    slug: "wave-cluster",
+    showcaseImage: clusterGallery,
     inspiration: "Inspired by unfurling leaves",
     count: 12,
     cataloguePage: 5,
@@ -92,6 +102,8 @@ export const compositionFamilies = [
   },
   {
     name: "Rain Drops",
+    slug: "rain-drops",
+    showcaseImage: rainDropsGallery,
     inspiration: "Inspired by dew on petals",
     count: 4,
     cataloguePage: 2,

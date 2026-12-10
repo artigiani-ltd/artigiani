@@ -20,6 +20,7 @@ Before the relevant work, read and follow the matching files below. These files 
 | Plan checks, review changes, or verify completed edits | [.agents/rules/verification.md](.agents/rules/verification.md) |
 | User invokes `@commit` or requests splitting changes into commits | [.agents/skills/commit/SKILL.md](.agents/skills/commit/SKILL.md) |
 | User invokes `@ui-design` or requests interface design or polish | [.agents/skills/ui-design/SKILL.md](.agents/skills/ui-design/SKILL.md) |
+| User invokes `@ux-design` or requests usability, accessibility, or visitor flow improvements | [.agents/skills/ux-design/SKILL.md](.agents/skills/ux-design/SKILL.md) |
 | User invokes `@performance` or requests performance optimization | [.agents/skills/performance/SKILL.md](.agents/skills/performance/SKILL.md) |
 | User invokes `@review` or requests a code or regression review | [.agents/skills/review/SKILL.md](.agents/skills/review/SKILL.md) |
 | Delegate work or coordinate agents | [.agents/team.md](.agents/team.md), then only assigned role files |

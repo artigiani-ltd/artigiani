@@ -6,10 +6,11 @@ import { AtelierFooter } from "../_components/AtelierFooter";
 import { ScrollReveal } from "../_components/ScrollReveal";
 import { collectionHeading } from "../constants/fonts";
 import { ProductCompositions } from "./_components/ProductCompositions";
+import { ProductDesignShowcase } from "./_components/ProductDesignShowcase";
 
 const title = "Products | Artigiani";
 const description =
-  "Explore Artissimo 100 sculptural wall art: modular Flower, Rain drops, and Wave compositions for residential and architectural interiors.";
+  "Explore Artissimo 100 sculptural wall art: Flower, Wave, Wave Cluster, and Rain Drops compositions for residential and architectural interiors.";
 
 export const metadata: Metadata = {
   title,
@@ -64,10 +65,10 @@ export default function ProductsPage() {
                   part of your architecture.
                 </p>
                 <a
-                  href="#compositions"
+                  href="#product-designs"
                   className="mt-4 inline-flex min-h-11 items-center gap-4 text-xs tracking-[0.12em] text-[#7c5f2d] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
                 >
-                  Explore compositions <span aria-hidden="true">↓</span>
+                  Explore the designs <span aria-hidden="true">↓</span>
                 </a>
               </div>
             </div>
@@ -88,6 +89,7 @@ export default function ProductsPage() {
               </figcaption>
             </figure>
           </section>
+          <ProductDesignShowcase />
           <ProductCompositions />
           <section
             aria-labelledby="commission-title"

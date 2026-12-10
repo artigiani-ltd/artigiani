@@ -1,5 +1,4 @@
-"use client";
-
+import { CatalogueLink } from "../../_components/CatalogueLink";
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import type { compositionFamilies } from "../../constants/compositions";
@@ -7,7 +6,7 @@ import type { compositionFamilies } from "../../constants/compositions";
 type CompositionFamily = (typeof compositionFamilies)[number];
 
 export type ProductSelection = {
-  family: CompositionFamily;
+  family: Pick<CompositionFamily, "name" | "inspiration" | "cataloguePage">;
   piece: CompositionFamily["pieces"][number];
 };
 
@@ -123,15 +122,13 @@ export function ProductDetailDialog({
               >
                 Email about this design
               </a>
-              <a
-                href={`/artissimo-compositions.pdf#page=${family.cataloguePage}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`View ${family.name} catalogue (PDF, opens in a new tab)`}
+              <CatalogueLink
+                page={family.cataloguePage}
+                label={`View ${family.name} catalogue`}
                 className="inline-flex min-h-11 items-center gap-3 text-[0.625rem] tracking-[0.08em] text-[#7c5f2d] uppercase underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
                 View {family.name} catalogue <span aria-hidden="true">↗</span>
-              </a>
+              </CatalogueLink>
             </div>
           </div>
         </div>
