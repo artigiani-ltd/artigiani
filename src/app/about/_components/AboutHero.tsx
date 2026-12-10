@@ -1,11 +1,11 @@
-import type { CSSProperties } from "react";
+import { AnimatedWords } from "../../_components/AnimatedWords";
 import Image from "next/image";
 import jananPortrait from "../../../../public/images/about-us-janan-wide.jpg";
 import { editorial } from "../../constants/fonts";
 import "./AboutHero.css";
 
 export function AboutHero() {
-  let letterIndex = 0;
+  const artist = "Janan Khammo";
 
   return (
     <>
@@ -14,26 +14,12 @@ export function AboutHero() {
           The Artist
         </p>
         <h1 className="collection-heading text-page-title leading-none">
-          <span className="sr-only">Janan Khammo</span>
+          <span className="sr-only">{artist}</span>
           <span aria-hidden="true">
-            {"Janan Khammo".split(" ").map((word, wordIndex) => (
-              <span key={word}>
-                {wordIndex > 0 ? " " : null}
-                <span className="hero-caption-word">
-                  {Array.from(word).map((letter, characterIndex) => (
-                    <span
-                      key={characterIndex}
-                      className="about-opening-letter inline-block"
-                      style={
-                        { "--letter-index": letterIndex++ } as CSSProperties
-                      }
-                    >
-                      {letter}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            ))}
+            <AnimatedWords
+              lines={[artist]}
+              letterClassName="about-opening-letter inline-block"
+            />
           </span>
         </h1>
         <p
