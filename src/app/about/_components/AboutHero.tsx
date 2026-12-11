@@ -33,7 +33,7 @@ export function AboutHero() {
           src={jananPortrait}
           alt="Janan Khammo standing with folded arms in front of his sculptural wooden wave panels"
           preload
-          className="aspect-square w-full object-cover sm:aspect-[2/1]"
+          className="aspect-square w-full object-cover sm:aspect-2/1"
           sizes="(min-width: 1280px) 1184px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
         />
       </div>
