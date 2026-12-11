@@ -71,7 +71,8 @@ export default function ContactPage() {
                 <LoadingImage
                   src={waveDesign}
                   alt="Sculptural wooden wave panels displayed in a residential interior"
-                  preload
+                  loading="eager"
+                  fetchPriority="high"
                   className="aspect-4/3 w-full object-cover"
                   sizes="(min-width: 1500px) 561px, (min-width: 1024px) 39vw, calc(100vw - 48px)"
                 />

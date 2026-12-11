@@ -100,7 +100,11 @@ export async function generateImages() {
   );
   await writeFile(
     path.join(output, "_headers"),
-    "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n/_images/images/*\n  Cache-Control: public, max-age=0, must-revalidate\n/_images/_next/static/media/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+    "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n" +
+      (process.env.SITE_INDEXABLE === "false"
+        ? "  X-Robots-Tag: noindex\n"
+        : "") +
+      "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n/_images/images/*\n  Cache-Control: public, max-age=0, must-revalidate\n/_images/_next/static/media/*\n  Cache-Control: public, max-age=31536000, immutable\n",
   );
   console.info(
     `Generated ${generated} lossless responsive images from ${sources.length} sources; HD originals preserved.`,

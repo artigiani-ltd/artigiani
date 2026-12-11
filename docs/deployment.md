@@ -14,8 +14,10 @@ directly to `development`.
 > Production now targets Cloudflare Pages; see [Pages and Resend setup](cloudflare-pages.md).
 > The Vercel setup below remains the independent development deployment.
 
-Configure Cloudflare's `artigiani` Git integration to deploy `development` to
-staging and `main` to production, with automatic feature-branch previews disabled.
+Configure Cloudflare's `artigiani` Git integration to use `development` as its
+production branch, serving staging at `https://artigiani.pages.dev`, with automatic
+preview deployments disabled. Before launch, use a separate Pages project tracking
+`main` for `artigiani.design` so staging and production remain independent.
 Connect it to `artigiani-ltd/artigiani` as described in the Pages setup guide.
 The existing Vercel integration remains independent.
 

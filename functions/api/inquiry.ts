@@ -1,9 +1,11 @@
 import { renderInquiryEmail } from "../_lib/inquiry-email";
+import { verifyInquiryChallenge } from "../_lib/verify-inquiry-challenge";
 
 interface Env {
   RESEND_API_KEY: string;
   EMAIL_FROM: string;
   EMAIL_TO: string;
+  TURNSTILE_SECRET_KEY: string;
 }
 
 const limits = {
@@ -105,11 +107,36 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(fields.email)) {
     return reply(400, "Please enter a valid email address.");
   }
-  if (!env.RESEND_API_KEY || !env.EMAIL_FROM || !env.EMAIL_TO) {
+  if (
+    !env.RESEND_API_KEY ||
+    !env.EMAIL_FROM ||
+    !env.EMAIL_TO ||
+    !env.TURNSTILE_SECRET_KEY
+  ) {
     console.error("inquiry_configuration_missing");
     return reply(
       503,
       "The inquiry service is unavailable. Please email or call us directly.",
+    );
+  }
+  if (
+    typeof input.challengeToken !== "string" ||
+    !input.challengeToken ||
+    input.challengeToken.length > 2048
+  ) {
+    return reply(400, "Please complete the verification and try again.");
+  }
+  const verification = await verifyInquiryChallenge(
+    request,
+    input.challengeToken,
+    env.TURNSTILE_SECRET_KEY,
+  );
+  if (verification !== "verified") {
+    return reply(
+      verification === "invalid" ? 403 : 503,
+      verification === "invalid"
+        ? "Please complete a new verification and try again."
+        : "Verification is temporarily unavailable. Please try again shortly.",
     );
   }
   const started = Date.now();

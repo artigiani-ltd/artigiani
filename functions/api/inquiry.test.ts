@@ -1,10 +1,16 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { onRequest } from "./inquiry";
+import { verifyInquiryChallenge } from "../_lib/verify-inquiry-challenge";
+
+vi.mock("../_lib/verify-inquiry-challenge", () => ({
+  verifyInquiryChallenge: vi.fn(),
+}));
 
 const env = {
   RESEND_API_KEY: "re_test",
   EMAIL_FROM: "Artigiani <onboarding@resend.dev>",
   EMAIL_TO: "artigiani.tech@gmail.com",
+  TURNSTILE_SECRET_KEY: "test-secret",
 };
 const fields = {
   name: "Test Visitor",
@@ -14,6 +20,7 @@ const fields = {
   description: "An inquiry about a large artwork.",
   website: "",
   submissionId: "b6992c7e-5a96-467c-9e69-691426e986dd",
+  challengeToken: "test-token",
 };
 
 function submit(
@@ -38,6 +45,7 @@ function submit(
 describe("inquiry endpoint", () => {
   const provider = vi.fn<typeof fetch>();
   beforeEach(() => {
+    vi.mocked(verifyInquiryChallenge).mockResolvedValue("verified");
     vi.stubGlobal("fetch", provider);
     vi.spyOn(console, "info").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
@@ -136,6 +144,32 @@ describe("inquiry endpoint", () => {
   it("reports missing configuration", async () => {
     expect(
       (await submit(fields, {}, { ...env, RESEND_API_KEY: "" })).status,
+    ).toBe(503);
+    expect(provider).not.toHaveBeenCalled();
+  });
+
+  it.each([undefined, "", "x".repeat(2049)])(
+    "rejects missing or oversized challenge tokens",
+    async (challengeToken) => {
+      expect((await submit({ ...fields, challengeToken })).status).toBe(400);
+      expect(provider).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each(["invalid", "unavailable"] as const)(
+    "does not send email when verification is %s",
+    async (verification) => {
+      vi.mocked(verifyInquiryChallenge).mockResolvedValueOnce(verification);
+      expect((await submit()).status).toBe(
+        verification === "invalid" ? 403 : 503,
+      );
+      expect(provider).not.toHaveBeenCalled();
+    },
+  );
+
+  it("fails closed when the verification secret is missing", async () => {
+    expect(
+      (await submit(fields, {}, { ...env, TURNSTILE_SECRET_KEY: "" })).status,
     ).toBe(503);
     expect(provider).not.toHaveBeenCalled();
   });

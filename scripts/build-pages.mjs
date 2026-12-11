@@ -1,6 +1,7 @@
 import { spawnSync } from "node:child_process";
-import { copyFile, readdir } from "node:fs/promises";
+import { copyFile, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
+import { parseEnv } from "node:util";
 import { generateImages } from "./generate-pages-images.mjs";
 
 async function flattenSegments(directory, destination, prefix) {
@@ -25,6 +26,19 @@ async function normalizeSegmentPaths(directory) {
     } else {
       await normalizeSegmentPaths(filename);
     }
+  }
+}
+
+if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+  try {
+    // Share only the public key with Next.js; runtime secrets stay in Wrangler's .dev.vars.
+    const localEnv = parseEnv(await readFile(".dev.vars", "utf8"));
+    if (localEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
+      process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY =
+        localEnv.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+    }
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
   }
 }
 

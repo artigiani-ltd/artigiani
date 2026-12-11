@@ -78,7 +78,8 @@ export default function ProductsPage() {
                   src={livingRoom}
                   alt="Framed sculptural wood wave panels above a sofa in a light-filled living room."
                   fill
-                  preload
+                  loading="eager"
+                  fetchPriority="high"
                   sizes="(min-width: 768px) 90vw, calc(100vw - 48px)"
                   className="object-cover object-[50%_45%]"
                 />

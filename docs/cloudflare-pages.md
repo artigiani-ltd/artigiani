@@ -8,26 +8,26 @@ The existing `pnpm build` and Vercel staging configuration remain available.
 
 Create an `artigiani` Pages project in the Cloudflare account registered
 with `artigiani.tech@gmail.com` and connect it to `artigiani-ltd/artigiani`.
-Configure automatic builds for these deployment branches:
+The `artigiani` project is staging, even though Cloudflare calls its stable
+deployment environment **Production**:
 
-- `development` is staging, available after a successful build at
-  `https://development.artigiani.pages.dev`, with search indexing disabled.
-- `main` is production, available after a successful build at
-  `https://artigiani.pages.dev`. Its canonical site URL is
-  `https://artigiani.design`; attaching that custom domain is a separate launch step.
-- Automatic previews for feature branches are disabled. Work and test on feature
+- Set its production branch to `development`, served at
+  `https://artigiani.pages.dev`, with search indexing disabled.
+- Automatic previews are disabled. Work and test on feature
   branches, merge into `development` for staging, then promote reviewed changes
-  to `main` for production.
+  to `main` for production in a separate Pages project before launch.
+- Reserve `artigiani.design` for that separate production project tracking `main`.
+  Attaching it to the staging project would expose staging updates to visitors.
 
-Configure `RESEND_API_KEY`, `EMAIL_FROM`, and `EMAIL_TO` separately for Preview
-and Production. Store the API key as an encrypted secret and verify an Artigiani
+Configure `RESEND_API_KEY`, `EMAIL_FROM`, and `EMAIL_TO` in staging's Cloudflare
+Production environment. Store the API key as an encrypted secret and verify an Artigiani
 sender before launch. Never upload `.dev.vars` as a static asset.
 
 Cloudflare runs `pnpm check:pages` at the repository root and publishes `out`
 only after formatting, lint, both typechecks, endpoint tests, and the Pages build
 succeed.
 Both environments use Node.js 22 and pnpm 11.24.0. Staging sets
-`SITE_URL=https://development.artigiani.pages.dev` and `SITE_INDEXABLE=false`;
+`SITE_URL=https://artigiani.pages.dev` and `SITE_INDEXABLE=false`;
 production sets `SITE_URL=https://artigiani.design` and `SITE_INDEXABLE=true`.
 
 For an explicitly requested manual staging deployment, build with staging's
@@ -45,7 +45,7 @@ does not create the remote Pages project or connect its Git repository.
 1. Create and verify a Resend account using `artigiani.tech@gmail.com`.
 2. Create a **sending access** API key in Resend. Keep the key server-side.
 3. Configure these runtime variables in Cloudflare Pages under Settings →
-   Variables and Secrets, separately for Production and Preview:
+   Variables and Secrets, in the staging project's Production environment:
 
    | Variable         | Initial testing value                          |
    | ---------------- | ---------------------------------------------- |
@@ -69,18 +69,18 @@ these variables with `NEXT_PUBLIC_` or place keys in the Wrangler configuration.
    `artigiani-ltd` organization, selecting only this repository. The Cloudflare
    account remains registered with `artigiani.tech@gmail.com`; the login emails
    do not need to match.
-2. Set the production branch to `main`. Under preview branch controls, choose
-   Custom branches and include only `development`, leaving exclusions empty.
-   This makes `development` staging and `main` production, without automatic
-   feature-branch previews. Continue working on feature branches and merge through
+2. Set the production branch to `development` and disable preview deployments.
+   This serves staging at `artigiani.pages.dev`. Set up a separate project tracking
+   `main` for `artigiani.design` before launch. Continue working on feature branches and merge through
    review instead of pushing directly to `development`.
 3. Use framework preset **None**, build command `pnpm check:pages`, repository root
    as the root directory, and output directory `out`. Install with
    `pnpm install --frozen-lockfile`, using Node.js 22 and the pnpm version in
    `package.json`. Enable Corepack in the build environment if needed.
-4. Set build variables `SITE_URL=https://artigiani.design` and
-   `SITE_INDEXABLE=true` for production. Use the preview origin and
-   `SITE_INDEXABLE=false` for previews. These values are baked into metadata
+4. Set build variables `SITE_URL=https://artigiani.pages.dev` and
+   `SITE_INDEXABLE=false` in the staging project's Production environment.
+   The future production project uses `https://artigiani.design` and `true`.
+   These values are baked into metadata
    during the build; runtime changes do not regenerate static metadata.
 5. Set the runtime email variables above and redeploy after changing bindings.
    `wrangler.jsonc` defines the Pages output and runtime compatibility date.
@@ -99,7 +99,7 @@ review and merge flow before those branches can build this export. A configured
 Git connection does not mean the current local changes have been published.
 
 Pages Git integration includes the root `functions/` directory. For CLI
-deployment, authenticate Wrangler and use `pnpm deploy:pages` after building;
+deployment, authenticate Wrangler and use the explicit staging command above after building;
 if your Pages project name differs, pass `--project-name=<name>`. Avoid the
 dashboard's drag-and-drop static upload: it does not deploy this Function.
 
@@ -139,7 +139,8 @@ from runtime configuration. It returns success only when Resend supplies a
 message ID. It does not send an acknowledgment to the visitor.
 
 Resend requests have a 10-second deadline. The browser stops waiting after
-15 seconds. Neither layer retries automatically. After an uncertain failure,
+20 seconds, allowing for Turnstile's separate 5-second validation deadline.
+Neither layer retries automatically. After an uncertain failure,
 retrying unchanged fields in the same mounted form uses the same submission UUID;
 Resend deduplicates matching requests for 24 hours. Editing fields creates a
 new submission. Refreshing the page also creates a new submission, so retry
@@ -153,6 +154,48 @@ successful response nor a timeout proves inbox delivery. Receiving servers can
 defer or reject email; no provider can guarantee immediate inbox placement.
 Check spam folders, domain verification, sending limits, and recipient health
 if delivery is slow. See [Resend delivery troubleshooting](https://resend.com/guides/email/users-never-got-login-code).
+
+## Inquiry protection and performance monitoring
+
+Create a managed Turnstile widget allowing `artigiani.pages.dev` (including its
+deployment subdomains) and `artigiani.design`. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
+before building and `TURNSTILE_SECRET_KEY` as an encrypted runtime secret. The
+public site key is safe for browsers; the secret must never use `NEXT_PUBLIC_`.
+The contact form loads the widget only when the form approaches the viewport,
+reserves its height to avoid a layout jump, requires verification,
+and gets a fresh token after every submission attempt. The Function validates
+the token, hostname, and `inquiry` action before sending email. Failed or
+unavailable verification never sends an email. Missing configuration disables
+submission; provision both keys before deploying this code.
+
+Keep local keys in ignored `.dev.vars`. `pnpm build:pages` reads only
+`NEXT_PUBLIC_TURNSTILE_SITE_KEY` from that file when the build environment has not
+already supplied it; the other values remain runtime secrets used by Wrangler.
+An actual widget must allow your local hostname to work in a local browser.
+`pnpm dev` does not load `.dev.vars` or run Pages Functions; use the Pages build
+and preview commands for local form checks. Endpoint tests mock verification
+and Resend without sending mail, including strict hostname and action checks.
+
+Enable free Web Analytics through the Pages project's `build_config`
+`web_analytics_tag` and `web_analytics_token`; redeploy to inject the beacon.
+Use visitor performance data before buying infrastructure upgrades. Review the
+beacon in deployed HTML rather than assuming configuration alone enables collection.
+
+Zone-level WAF rules do not protect Cloudflare-owned `pages.dev` hostnames. At
+production launch, add the Free plan's rate-limit rule for `/api/inquiry` and
+`/api/inquiry/` on the active custom domain; Turnstile also protects submissions
+made directly to Pages URLs. Keep normal static browsing outside the rule.
+
+`artigiani.design` being **Pending Nameserver Update** does not affect staging.
+The zone's proxy/security configuration only becomes effective after activation.
+A Free zone that remains pending for 28 days can be automatically deleted. Keep
+the existing authoritative DNS and website working until the planned launch;
+then verify all existing DNS and email records before changing nameservers.
+
+References: [Turnstile](https://developers.cloudflare.com/turnstile/),
+[Web Analytics on Pages](https://developers.cloudflare.com/pages/how-to/web-analytics/),
+[rate limiting](https://developers.cloudflare.com/waf/rate-limiting-rules/), and
+[zone status](https://developers.cloudflare.com/dns/zone-setups/reference/domain-status/).
 
 ## Move artigiani.design to this app
 
@@ -182,8 +225,8 @@ production are ready.
    parameters; record any such URLs for an explicit zone Redirect Rule.
 4. **Make production ready before changing website DNS.** Follow the feature
    branch review, `development` staging, and `main` production merge flow. At
-   the setup review, `artigiani.pages.dev/` returned 404; a successful production
-   Pages deployment and a working homepage are launch prerequisites. Check
+   launch, create the separate production Pages project tracking `main`; a
+   successful production deployment and a working homepage are prerequisites. Check
    direct entry and navigation across all exported pages. Confirm production
    `SITE_URL=https://artigiani.design`, `SITE_INDEXABLE=true`, canonical metadata,
    sitemap URLs, and working 404 responses. Configure and test production
@@ -211,7 +254,7 @@ production are ready.
    Wait for the zone to become active and check resolution using independent
    resolvers. Existing website records can continue serving the old site until
    the Pages cutover; preserve those records until ready to replace them.
-8. **Attach apex and www through Pages.** In Workers & Pages > artigiani >
+8. **Attach apex and www through Pages.** In Workers & Pages > the production project >
    Custom domains, set up `artigiani.design` and `www.artigiani.design`. Resolve
    conflicting website A/AAAA/CNAME records when replacing them with the Pages
    targets; leave email records intact. Do not only create a CNAME without
@@ -290,6 +333,20 @@ See [Pages caching](https://developers.cloudflare.com/pages/configuration/servin
 [build caching](https://developers.cloudflare.com/pages/configuration/build-caching/),
 [Early Hints](https://developers.cloudflare.com/pages/configuration/early-hints/),
 and [Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/).
+
+### Performance TODO: evaluate display-image compression
+
+- [ ] Trial high-quality compressed display variants while preserving all original
+      HD files for magnification and downloads. This is deferred; the current
+      pipeline remains strictly lossless. Compare wood grain, textures, fine
+      edges, and transparency at mobile and desktop sizes before deciding.
+      High-quality compression can look very similar but is not pixel-identical.
+      An initial 750px sample of `about-us-wave-design.jpg` measured 445,298 bytes
+      as lossless WebP versus 73,710 bytes at WebP quality 90. This is a size
+      experiment, not an approved visual change or a production performance gain.
+      Remeasure all pages under the same Lighthouse settings if adopted, and
+      version derivative URLs and the build cache so existing immutable assets
+      cannot serve an older encoding at the same URL.
 
 ### Check cache behavior
 
