@@ -5,6 +5,7 @@ Artigiani uses Next.js App Router, React, TypeScript, and Tailwind CSS. Use `pnp
 ## Always apply
 
 - Keep changes focused; preserve existing architecture, conventions, and unrelated work.
+- Work and test on a feature branch; never push changes directly to `development`.
 - Prefer readable names, focused functions, and strict types. Avoid `any`, duplication, and unnecessary abstraction. Comment only on non-obvious reasoning or constraints.
 - Confirm product requirements before adding pages, data models, services, or dependencies unless already established by the request. Ask only when material requirements cannot be inferred.
 - Report changes, checks, material tradeoffs, and remaining limitations.
