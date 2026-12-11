@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { CatalogueLink } from "../../_components/CatalogueLink";
 import { compositionFamilies } from "../../constants/compositions";
 import { CompositionFriezeTrack } from "./CompositionFriezeTrack";
@@ -40,7 +40,7 @@ export function CompositionFrieze() {
       </CatalogueLink>
       <CompositionFriezeTrack>
         {friezePieces.map(({ slug, piece }) => (
-          <Image
+          <LoadingImage
             key={`${slug}-${piece.number}`}
             src={piece.image}
             alt=""
