@@ -104,7 +104,7 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
                   >
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <span className="font-[family-name:var(--font-editorial)] text-[clamp(1.5rem,2.8vw,2.75rem)] leading-none italic">
+                  <span className="font-(family-name:--font-editorial) text-[clamp(1.5rem,2.8vw,2.75rem)] leading-none italic">
                     {designName} Design
                   </span>
                   <span
@@ -124,7 +124,7 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
                 className="grid grid-rows-[0fr] opacity-0 data-[active=true]:grid-rows-[1fr] data-[active=true]:opacity-100 motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300"
               >
                 <div className="min-h-0 overflow-hidden pl-6.5 text-[#634632] md:pl-8.5">
-                  <p className="mt-1.5 text-left font-[family-name:var(--font-editorial)] text-lg leading-tight italic">
+                  <p className="mt-1.5 text-left font-(family-name:--font-editorial) text-lg leading-tight italic">
                     {family.inspiration}
                   </p>
                   <p className="mt-3 max-w-md text-left text-sm leading-relaxed">
