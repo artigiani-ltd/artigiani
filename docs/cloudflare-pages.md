@@ -252,8 +252,63 @@ variant; existing magnification continues using the HD original. Resizing for
 smaller screens changes resolution, while lossless encoding adds no compression
 loss. Lossless variants cost more storage and build time than lossy encoding.
 Generated images are served as static files; no image service account is needed.
-Content-addressed intermediates in ignored `.cache/pages-images/` avoid encoding
-duplicate source files again. They can be cached between CI builds.
+Content-addressed intermediates in ignored `.next/cache/pages-images/` avoid
+encoding duplicate source files again. Keep Pages build caching enabled so its
+Next.js `.next/cache` restore also reuses these intermediates on later builds.
+The first build after moving the cache encodes images again; subsequent builds
+report how many unique variants were reused or encoded. Source-content hashes
+prevent reuse after image changes. Bump the encoder-version namespace whenever
+changing encoding settings or the Sharp version so existing cached variants are
+not reused with a different encoder.
+
+### Caching without paid services
+
+The generated `_headers` file gives content-hashed Next.js assets under
+`/_next/static/*` and image derivatives under `/_images/_next/static/media/*`
+`Cache-Control: public, max-age=31536000, immutable`. Browsers can reuse these
+files without revalidation; changed content gets a different URL. Public image
+derivatives under `/_images/images/*` keep `max-age=0, must-revalidate` because
+their URLs do not contain a content hash. HTML retains Pages' revalidation
+defaults so repeat visits can receive new deployments.
+
+Keep Pages' built-in edge caching rather than adding a blanket Cache Everything
+rule or overriding HTML browser TTLs. Additional zone caching can serve stale
+content after deployment or interfere with redirects and Functions. Pages enables
+Early Hints automatically, independently of the zone-level toggle. HTTP/2,
+HTTP/3, Brotli, and TLS 1.3 were already enabled in the pending domain's zone
+during the setup review; sample deployed Pages CSS also used Brotli. Zone
+settings do not configure the project's `pages.dev` hostname.
+
+Only `/api/inquiry` and `/api/inquiry/` invoke a Function; static pages and assets
+remain outside Function routing. Inquiry responses remain `no-store`. Static
+requests that do not invoke Functions are free on Pages. No paid image service,
+additional Worker, or subscription is required for these changes. The zone's
+Free plan does not establish the account's total bill; billing access was not
+available during the review.
+
+See [Pages caching](https://developers.cloudflare.com/pages/configuration/serving-pages/),
+[build caching](https://developers.cloudflare.com/pages/configuration/build-caching/),
+[Early Hints](https://developers.cloudflare.com/pages/configuration/early-hints/),
+and [Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/).
+
+### Check cache behavior
+
+1. Run the production and Pages builds below sequentially. Record the Pages
+   build duration and its image-cache reuse/encoding counts, then repeat the
+   Pages build with unchanged images. Confirm the second build reuses variants.
+   Repeat this comparison on staging to confirm Cloudflare actually restores
+   `.next/cache`; local reuse alone does not verify remote restoration.
+2. In Wrangler preview, inspect CSS, JavaScript, fonts, and hashed image
+   derivatives for the one-year immutable header. Confirm HTML and unversioned
+   images revalidate and `/api/inquiry` responses have `no-store`.
+3. In a browser with caching enabled, compare first and repeat visits under the
+   same network and device conditions. Record transferred bytes, network
+   requests, and timings; immutable assets should be reused from browser cache.
+   Do not interpret browser revalidation headers as an edge-cache miss.
+4. Check every exported page by direct entry and internal navigation, including
+   valid design URLs. Check images, downloads, the 404 page, sitemap, and robots.
+   After deployment, repeat the header and navigation checks on staging and
+   verify that changing content produces fresh HTML and changed hashed URLs.
 
 Run `pnpm check` for formatting, lint, both typechecks, endpoint tests, and both
 builds. In Wrangler preview, verify direct visits to `/contact` and design pages,

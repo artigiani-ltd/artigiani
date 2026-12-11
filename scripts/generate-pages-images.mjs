@@ -31,6 +31,8 @@ async function imageSources(directory) {
 export async function generateImages() {
   const sources = await imageSources(output);
   let generated = 0;
+  let cacheHits = 0;
+  let encoded = 0;
   const pending = new Map();
   // Cache by content so imported images and their public originals are only encoded once.
   let nextSource = 0;
@@ -46,7 +48,10 @@ export async function generateImages() {
       const hash = createHash("sha256")
         .update(await readFile(source))
         .digest("hex");
-      const cache = path.resolve(".cache/pages-images/lossless-webp-v2", hash);
+      const cache = path.resolve(
+        ".next/cache/pages-images/lossless-webp-v2",
+        hash,
+      );
       await mkdir(cache, { recursive: true });
       for (const requested of new Set([...widths, width])) {
         const actual = Math.min(requested, width);
@@ -57,6 +62,7 @@ export async function generateImages() {
             (async () => {
               try {
                 await stat(cached);
+                cacheHits++;
               } catch (error) {
                 if (error.code !== "ENOENT") throw error;
                 const temporary = `${cached}.${randomUUID()}.tmp`;
@@ -66,6 +72,7 @@ export async function generateImages() {
                   .webp({ lossless: true, effort: 1 })
                   .toFile(temporary);
                 await rename(temporary, cached);
+                encoded++;
               }
             })(),
           );
@@ -93,9 +100,10 @@ export async function generateImages() {
   );
   await writeFile(
     path.join(output, "_headers"),
-    "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/_images/*\n  Cache-Control: public, max-age=0, must-revalidate\n",
+    "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n/_images/images/*\n  Cache-Control: public, max-age=0, must-revalidate\n/_images/_next/static/media/*\n  Cache-Control: public, max-age=31536000, immutable\n",
   );
   console.info(
     `Generated ${generated} lossless responsive images from ${sources.length} sources; HD originals preserved.`,
   );
+  console.info(`Image cache: ${cacheHits} reused, ${encoded} encoded.`);
 }
