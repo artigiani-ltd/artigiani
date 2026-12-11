@@ -8,7 +8,7 @@ export function ProductCompositions() {
     <section
       id="compositions"
       aria-labelledby="compositions-title"
-      className="scroll-mt-(--navbar-height) px-6 pt-12 pb-12 md:px-[5%] md:pt-16 md:pb-16"
+      className="scroll-mt-(--navbar-height) px-(--page-gutter) pt-12 pb-12 md:pt-16 md:pb-16"
     >
       <div
         data-reveal
@@ -57,7 +57,7 @@ export function ProductCompositions() {
                       className="aspect-[489/413] bg-white!"
                       fit="contain"
                       zoomOnHover={false}
-                      sizes="(min-width: 768px) calc(30vw - 16px), (min-width: 480px) calc(33.33vw - 27px), calc(100vw - 48px)"
+                      sizes="(min-width: 768px) calc(29.1vw - 16px), (min-width: 480px) calc(33.33vw - 27px), calc(100vw - 48px)"
                     />
                     <div
                       data-reveal

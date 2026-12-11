@@ -2,9 +2,15 @@ import Image from "next/image";
 import { editorial } from "../../constants/fonts";
 import { executedProjects } from "../constants/executed-projects";
 
+const galleryWidth =
+  "(min-width: 64rem) min(calc(87.3vw - 6rem), 70rem), (min-width: 48rem) calc(87.3vw - 4rem), calc(100vw - 5rem)";
+
 export function ProjectsGallery() {
   return (
-    <section aria-labelledby="projects-title" className="mt-20 md:mt-32">
+    <section
+      aria-labelledby="projects-title"
+      className="mx-auto mt-20 max-w-[76rem] px-4 md:mt-32 md:px-8 lg:px-12"
+    >
       <h2
         id="projects-title"
         data-reveal
@@ -16,14 +22,14 @@ export function ProjectsGallery() {
       <div className="mt-10 space-y-12 md:mt-14 md:space-y-16">
         {executedProjects.map((project) => {
           const { name, location, photos } = project;
-          const isBasraProject = location === "Basra, Iraq";
+          const isDubaiProject = location === "Dubai, United Arab Emirates";
           const hasPortraitPair =
             "layout" in project && project.layout === "landscape-and-portraits";
-          const gridLayout = hasPortraitPair
-            ? "gap-x-8 gap-y-10 md:grid-cols-[minmax(0,3.1fr)_repeat(2,minmax(0,1fr))] md:gap-10 lg:gap-14"
-            : isBasraProject
-              ? "gap-x-6 gap-y-8 md:gap-12"
-              : "gap-5 md:gap-8";
+          const gridColumns = isDubaiProject
+            ? "grid-cols-3 gap-4"
+            : hasPortraitPair
+              ? "grid-cols-2 gap-8 md:grid-cols-[minmax(0,3.1fr)_repeat(2,minmax(0,1fr))]"
+              : "grid-cols-2 gap-8";
 
           return (
             <section
@@ -41,17 +47,22 @@ export function ProjectsGallery() {
                 </p>
               </header>
 
-              <div className={`grid grid-cols-2 ${gridLayout}`}>
-                {photos.map(({ src, alt }, index) => {
-                  const isLead = index === 0;
+              <div className={`grid ${gridColumns} md:gap-14 lg:gap-16`}>
+                {photos.map((photo, index) => {
+                  const { src, alt } = photo;
+                  const frameAspectRatio =
+                    "frameAspectRatio" in photo
+                      ? photo.frameAspectRatio
+                      : undefined;
+                  const isLead = !isDubaiProject && index === 0;
                   const isSecondaryLandscape = hasPortraitPair && index === 1;
                   const isPortrait = hasPortraitPair && index > 1;
-                  // A 160:279 portrait matches the height of a 16:9 image in a 3.1× wider column.
-                  const imageAspect = isPortrait
-                    ? "h-auto md:aspect-[160/279]"
-                    : isLead || isBasraProject
-                      ? "aspect-video"
-                      : "aspect-[4/5]";
+                  const imageAspect =
+                    isLead || src.width >= src.height
+                      ? "h-auto"
+                      : isPortrait
+                        ? "h-auto object-cover md:aspect-[160/279]"
+                        : "aspect-[4/5] object-cover";
 
                   return (
                     <figure
@@ -68,23 +79,15 @@ export function ProjectsGallery() {
                       <Image
                         src={src}
                         alt=""
-                        className={`w-full object-cover ${imageAspect}`}
-                        sizes={
-                          isSecondaryLandscape
-                            ? "(min-width: 1280px) 652px, (min-width: 1024px) calc(61vw - 127px), (min-width: 768px) calc(61vw - 107px), calc(100vw - 48px)"
-                            : isPortrait
-                              ? "(min-width: 1280px) 211px, (min-width: 1024px) calc(20vw - 41px), (min-width: 768px) calc(20vw - 35px), calc(50vw - 40px)"
-                              : isLead ||
-                                  (!isBasraProject && src.width > src.height)
-                                ? "(min-width: 1280px) 1184px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
-                                : isBasraProject
-                                  ? "(min-width: 1280px) 568px, (min-width: 768px) calc(50vw - 72px), calc(50vw - 36px)"
-                                  : "(min-width: 1280px) 576px, (min-width: 768px) calc(50vw - 64px), calc(50vw - 34px)"
+                        className={`w-full ${frameAspectRatio ? "h-auto object-cover" : imageAspect}`}
+                        style={
+                          frameAspectRatio
+                            ? { aspectRatio: frameAspectRatio }
+                            : undefined
                         }
+                        sizes={isLead ? galleryWidth : `auto, ${galleryWidth}`}
                       />
-                      <figcaption
-                        className={`mt-2 text-sm text-linen ${hasPortraitPair ? "text-left" : ""}`}
-                      >
+                      <figcaption className="mt-2 text-left text-base leading-relaxed text-linen md:text-lg">
                         {alt}.
                       </figcaption>
                     </figure>

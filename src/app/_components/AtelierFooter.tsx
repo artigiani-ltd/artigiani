@@ -6,7 +6,7 @@ export function AtelierFooter({ light = false }: { light?: boolean }) {
     <footer
       id="contact"
       data-light={light || undefined}
-      className={`px-6 pt-16 pb-6 md:px-[2.5%] md:pt-[7vw] md:pb-[2vw] data-light:[&_a:hover]:underline ${light ? "bg-foreground text-background [--footer-muted:var(--color-background)] [--footer-accent:var(--color-background)]" : "bg-background text-foreground [--footer-muted:var(--color-linen)] [--footer-accent:var(--color-gold)]"}`}
+      className={`px-(--page-gutter) pt-16 pb-6 md:pt-[7vw] md:pb-[2vw] data-light:[&_a:hover]:underline ${light ? "bg-foreground text-background [--footer-muted:var(--color-background)] [--footer-accent:var(--color-background)]" : "bg-background text-foreground [--footer-muted:var(--color-linen)] [--footer-accent:var(--color-gold)]"}`}
     >
       <div className="grid gap-12 pb-16 md:grid-cols-[1.5fr_0.4fr_1fr] md:gap-[4vw] md:pb-[6vw]">
         <div data-reveal>

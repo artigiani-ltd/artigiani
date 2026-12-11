@@ -12,7 +12,7 @@ export function NatureInterpretation() {
     <section
       aria-labelledby="nature-interpretation-title"
       data-reveal="sequence"
-      className="bg-background px-6 py-20 text-foreground md:px-[6.35%] md:pt-[8vw] md:pb-[13vw]"
+      className="bg-background px-(--page-gutter) py-20 text-foreground md:pt-[8vw] md:pb-[13vw]"
     >
       <NatureScroll>
         <h2

@@ -77,11 +77,18 @@ figure:nth-child(3n) > [data-reveal][data-motion] {
   --background: #101010;
   --foreground: #f2ebdd;
   --navbar-height: 4rem;
+  --page-gutter: 1.5rem;
 }
 
 @media (min-width: 40rem) {
   :root {
     --navbar-height: 3.875rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 6.35%;
   }
 }
 

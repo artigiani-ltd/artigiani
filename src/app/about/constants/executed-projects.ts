@@ -55,6 +55,7 @@ export const executedProjects = [
       {
         src: basraGovernorateOfficialReception3,
         alt: "Curved sofa framed by patterned columns and lit niches",
+        frameAspectRatio: `${basraGovernorateOfficialReception2.width} / ${basraGovernorateOfficialReception2.height}`,
       },
     ],
   },
@@ -103,11 +104,11 @@ export const executedProjects = [
     name: "Samad Restaurant",
     location: "Jeddah, Saudi Arabia",
     photos: [
-      { src: samadJeddah1, alt: "A brick arch frames the dining courtyard" },
       {
         src: samadJeddah3,
         alt: "Patterned chairs beneath timber balconies",
       },
+      { src: samadJeddah1, alt: "A brick arch frames the dining courtyard" },
       {
         src: samadJeddah2,
         alt: "The courtyard fountain from above",

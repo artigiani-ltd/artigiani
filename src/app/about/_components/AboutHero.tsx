@@ -9,7 +9,7 @@ export function AboutHero() {
 
   return (
     <>
-      <header className="mx-auto max-w-7xl px-6 pt-16 pb-10 text-center md:px-12 md:pt-28 md:pb-12">
+      <header className="pt-16 pb-10 text-center md:pt-28 md:pb-12">
         <p className="about-opening-fade mb-8 text-xs text-center font-semibold tracking-[0.2em] uppercase [--opening-duration:0.9s]">
           The Artist
         </p>
@@ -28,13 +28,13 @@ export function AboutHero() {
           From Architecture to Art
         </p>
       </header>
-      <div className="about-opening-fade mx-auto max-w-7xl px-6 [--opening-delay:2.4s] [--opening-duration:1.2s] md:px-12">
+      <div className="about-opening-fade mx-auto max-w-[74rem] [--opening-delay:2.4s] [--opening-duration:1.2s]">
         <Image
           src={jananPortrait}
           alt="Janan Khammo standing with folded arms in front of his sculptural wooden wave panels"
           preload
           className="aspect-square w-full object-cover sm:aspect-2/1"
-          sizes="(min-width: 1280px) 1184px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
+          sizes="(min-width: 48rem) min(87.3vw, 74rem), calc(100vw - 3rem)"
         />
       </div>
     </>

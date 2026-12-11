@@ -18,26 +18,26 @@ export function DesignGallery() {
   return (
     <section
       aria-labelledby="designs-title"
-      className="px-6 pt-20 pb-16 md:px-[4.5%] md:pt-[9vw] md:pb-[6vw]"
+      className="px-(--page-gutter) pt-20 pb-16 md:pt-[9vw] md:pb-[6vw]"
     >
       <div
         data-reveal
-        className="mx-auto mb-10 grid max-w-xl gap-5 border-b border-antique-gold/25 pb-8 text-center md:mx-[4%] md:mb-[6vw] md:max-w-none md:grid-cols-[minmax(0,0.72fr)_minmax(0,1fr)] md:items-center md:gap-[5%] md:pb-[4.5vw] md:text-left"
+        className="mx-auto mb-14 border-b border-antique-gold/25 pb-8 text-center md:mb-[6vw] md:pb-[4.5vw]"
       >
         <h2
           id="designs-title"
-          className="collection-heading text-[clamp(2.25rem,5.7vw,3.625rem)] leading-none tracking-normal!"
+          className="collection-heading mx-auto max-w-3xl text-section-title leading-tight"
         >
           Our Designs
         </h2>
-        <p className="font-[Arial,sans-serif] text-sm leading-[1.6] text-[#606060] md:text-[clamp(0.75rem,1.4vw,1rem)]">
+        <p className="mx-auto mt-7 max-w-xl text-center text-sm leading-relaxed text-[#606060]">
           We invite you to be inspired by the endless compositions offered by
           “Artissimo 100” and to let your imagination explore the vast
           possibilities of creating a luxurious representation of nature,
           reflected in your own interiors.
         </p>
       </div>
-      <div className="grid gap-20 md:gap-[13vw] md:px-[6.5%]">
+      <div className="grid gap-20 md:gap-[13vw]">
         {designs.map((design) => (
           <figure
             key={design.number}
@@ -48,7 +48,7 @@ export function DesignGallery() {
                 src={design.image}
                 alt={design.imageAlt}
                 className="aspect-4/3 w-[85.5%]"
-                sizes={coverSizes(design.image, 4 / 3, "43vw", "85.5vw - 41px")}
+                sizes={coverSizes(design.image, 4 / 3, "47vw", "85.5vw - 41px")}
                 quality={85}
               />
               <p className="mt-2.5 max-w-[58%] text-[10px] leading-relaxed text-[#7c5f2d] uppercase md:text-[clamp(0.625rem,1.06vw,0.875rem)]">
@@ -62,7 +62,7 @@ export function DesignGallery() {
                   sizes={coverSizes(
                     design.detailImage,
                     3 / 4,
-                    "20vw",
+                    "22vw",
                     "41.3vw - 24px",
                   )}
                   quality={85}

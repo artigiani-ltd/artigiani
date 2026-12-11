@@ -60,7 +60,7 @@ export default async function DesignPage({
       <ScrollReveal>
         <main
           id="main-content"
-          className={`mx-auto px-6 pt-[calc(var(--navbar-height)+4rem)] pb-16 md:pb-24 ${isLivingRoom ? "max-w-450 md:px-[7.4%] md:pt-[calc(var(--navbar-height)+8vw)]" : isHotelReception ? "max-w-450 md:px-[6.8%] md:pt-[calc(var(--navbar-height)+10.5vw)]" : "max-w-400 md:px-[6.1%] md:pt-[calc(var(--navbar-height)+11.5vw)]"}`}
+          className={`px-(--page-gutter) pt-[calc(var(--navbar-height)+4rem)] pb-16 md:pb-24 ${isLivingRoom ? "md:pt-[calc(var(--navbar-height)+8vw)]" : isHotelReception ? "md:pt-[calc(var(--navbar-height)+10.5vw)]" : "md:pt-[calc(var(--navbar-height)+11.5vw)]"}`}
         >
           <article aria-labelledby="design-title">
             <header
@@ -92,7 +92,7 @@ export default async function DesignPage({
               src={design.image}
               alt={design.imageAlt}
               preload
-              sizes="(min-width: 1600px) 1405px, (min-width: 768px) 88vw, calc(100vw - 48px)"
+              sizes="(min-width: 768px) 87.3vw, calc(100vw - 48px)"
               className={`aspect-[1.98/1] ${isHotelReception ? "[&_img]:object-[center_30%]" : ""}`}
             />
 
@@ -117,7 +117,7 @@ export default async function DesignPage({
                 <ArtworkImage
                   src={design.conceptImage ?? design.perspectiveImage}
                   alt={design.conceptAlt ?? design.perspectiveAlt}
-                  sizes="(min-width: 1600px) 820px, (min-width: 768px) 51vw, calc(100vw - 48px)"
+                  sizes="(min-width: 768px) 51vw, calc(100vw - 48px)"
                   className={
                     hasEditorialLayout ? "aspect-[1.4/1]" : "aspect-3/2"
                   }
@@ -199,7 +199,7 @@ export default async function DesignPage({
             </a>
           </section>
         </main>
-        <footer className="flex flex-col gap-5 border-t border-foreground/15 px-6 py-7 text-xs text-linen sm:flex-row sm:items-center sm:justify-between md:px-[6.1%]">
+        <footer className="flex flex-col gap-5 border-t border-foreground/15 px-(--page-gutter) py-7 text-xs text-linen sm:flex-row sm:items-center sm:justify-between">
           <Link
             href="/#gallery"
             className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"

@@ -5,7 +5,7 @@ export function SpatialApplications() {
   return (
     <section
       aria-labelledby="places-title"
-      className="px-6 pt-10 pb-24 md:px-[4%] md:pt-14 md:pb-[20vw]"
+      className="px-(--page-gutter) pt-10 pb-24 md:pt-14 md:pb-[20vw]"
     >
       <div className="mb-8 grid gap-3 md:mb-12 md:grid-cols-2 md:gap-[3vw]">
         <h2
@@ -30,7 +30,7 @@ export function SpatialApplications() {
 
           return (
             <section key={name} aria-label={name}>
-              <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:gap-12">
+              <div className="grid grid-cols-2 gap-x-10 gap-y-14 md:gap-20">
                 {[overall, closeUp, side].map((photo, index) => {
                   const isLead = index === 0;
                   // Account for the source width hidden by object-cover when selecting resolution.
@@ -41,8 +41,8 @@ export function SpatialApplications() {
                       (isLead ? 16 / 9 : 4 / 5),
                   );
                   const sizes = isLead
-                    ? `(min-width: 768px) calc(92vw * ${widthScale}), calc((100vw - 48px) * ${widthScale})`
-                    : `(min-width: 768px) calc((46vw - 24px) * ${widthScale}), calc((50vw - 36px) * ${widthScale})`;
+                    ? `(min-width: 768px) calc(87.3vw * ${widthScale}), calc((100vw - 48px) * ${widthScale})`
+                    : `(min-width: 768px) calc((43.65vw - 40px) * ${widthScale}), calc((50vw - 44px) * ${widthScale})`;
 
                   return (
                     <figure
