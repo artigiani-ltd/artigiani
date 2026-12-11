@@ -1,4 +1,5 @@
 .agents/
+.github/modernize/.runtime/
 .pnpm-store/
 AGENTS.md
 pnpm-lock.yaml

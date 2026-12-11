@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     ".pnpm-store/**",
     ".vercel/**",
+    ".github/modernize/.runtime/**",
   ]),
 ]);
 
