@@ -1,5 +1,5 @@
 import { AnimatedWords } from "../../_components/AnimatedWords";
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import jananPortrait from "../../../../public/images/about-us-janan-wide.jpg";
 import { editorial } from "../../constants/fonts";
 import "./AboutHero.css";
@@ -29,10 +29,11 @@ export function AboutHero() {
         </p>
       </header>
       <div className="about-opening-fade mx-auto max-w-7xl px-6 [--opening-delay:2.4s] [--opening-duration:1.2s] md:px-12">
-        <Image
+        <LoadingImage
           src={jananPortrait}
           alt="Janan Khammo standing with folded arms in front of his sculptural wooden wave panels"
-          preload
+          loading="eager"
+          fetchPriority="high"
           className="aspect-square w-full object-cover sm:aspect-[2/1]"
           sizes="(min-width: 1280px) 1184px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)"
         />

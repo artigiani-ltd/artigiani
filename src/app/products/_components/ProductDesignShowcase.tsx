@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { compositionFamilies } from "../../constants/compositions";
 
 export function ProductDesignShowcase() {
@@ -22,7 +22,7 @@ export function ProductDesignShowcase() {
               className="group block border-b border-gold/40 pb-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               <div className="relative aspect-[4/5] overflow-hidden bg-foreground/10">
-                <Image
+                <LoadingImage
                   src={family.showcaseImage}
                   alt=""
                   fill

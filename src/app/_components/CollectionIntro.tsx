@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import Link from "next/link";
 import { collectionInspirations } from "../constants/collection-inspirations";
 import { collectionHeading, editorial } from "../constants/fonts";
@@ -36,7 +36,7 @@ export function CollectionIntro() {
         {collectionInspirations.map(({ name, image, alt }) => (
           <figure key={name} data-reveal>
             <div className="relative aspect-square overflow-hidden">
-              <Image
+              <LoadingImage
                 src={image}
                 alt={alt}
                 fill

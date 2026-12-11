@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { editorial } from "../../constants/fonts";
 import { executedProjects } from "../constants/executed-projects";
 
@@ -40,7 +40,7 @@ export function ProjectsGallery() {
                     data-reveal
                     className={isLead ? "col-span-full" : undefined}
                   >
-                    <Image
+                    <LoadingImage
                       src={src}
                       alt=""
                       className={`w-full object-cover ${isLead ? "aspect-video" : "aspect-[4/5]"}`}

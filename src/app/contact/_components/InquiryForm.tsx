@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type FormEvent } from "react";
+import { InquiryChallenge } from "./InquiryChallenge";
 
 const fieldClassName =
   "mt-2 w-full rounded-none border-b border-background/30 bg-transparent px-0 py-4 text-base text-background placeholder:text-background/55 disabled:cursor-not-allowed disabled:opacity-100";
@@ -10,14 +11,25 @@ export function InquiryForm() {
     "idle" | "sending" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+  const [challengeToken, setChallengeToken] = useState("");
+  const [challengeAttempt, setChallengeAttempt] = useState(0);
   const attempt = useRef<{ fingerprint: string; id: string } | null>(null);
   const sending = useRef(false);
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
+    if (!challengeToken) {
+      setStatus("error");
+      setMessage(
+        "Please complete the verification before sending your inquiry.",
+      );
+      return;
+    }
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form));
+    // Challenge tokens change on retry; the email idempotency key follows only the inquiry fields.
+    delete fields["cf-turnstile-response"];
     const fingerprint = JSON.stringify(fields);
     if (attempt.current?.fingerprint !== fingerprint) {
       attempt.current = { fingerprint, id: crypto.randomUUID() };
@@ -29,8 +41,12 @@ export function InquiryForm() {
       const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, submissionId: attempt.current.id }),
-        signal: AbortSignal.timeout(15_000),
+        body: JSON.stringify({
+          ...fields,
+          submissionId: attempt.current.id,
+          challengeToken,
+        }),
+        signal: AbortSignal.timeout(20_000),
       });
       const result: unknown = await response.json();
       if (!response.ok) {
@@ -69,6 +85,8 @@ export function InquiryForm() {
       );
     } finally {
       sending.current = false;
+      setChallengeToken("");
+      setChallengeAttempt((value) => value + 1);
     }
   }
 
@@ -192,9 +210,14 @@ export function InquiryForm() {
               className={`${fieldClassName} resize-none`}
             />
           </div>
+          <InquiryChallenge
+            onTokenChange={setChallengeToken}
+            attempt={challengeAttempt}
+          />
           <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
             <button
               type="submit"
+              disabled={!challengeToken}
               className="inline-flex min-h-12 items-center justify-center gap-8 bg-[#7c5f2d] px-6 text-xs tracking-[0.12em] text-foreground uppercase disabled:cursor-not-allowed disabled:opacity-50"
             >
               {status === "sending" ? "Sending…" : "Send inquiry"}{" "}

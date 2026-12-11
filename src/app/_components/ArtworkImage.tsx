@@ -1,6 +1,7 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { useRef, type PointerEvent } from "react";
 
 type ArtworkImageProps = {
@@ -52,7 +53,7 @@ export function ArtworkImage({
       onPointerMove={zoomOnHover ? updateMagnifier : undefined}
       className={`${zoomOnHover ? "group/artwork cursor-zoom-in " : ""}relative overflow-hidden bg-background ${className}`}
     >
-      <Image
+      <LoadingImage
         src={src}
         alt={alt}
         fill
