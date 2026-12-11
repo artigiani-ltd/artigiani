@@ -2,7 +2,7 @@
 
 Pages hosts a static Next.js export. A Pages Function at `/api/inquiry` sends
 contact inquiries directly to Resend, without a scheduled job or application queue.
-The existing `pnpm build` and Vercel staging configuration remain available.
+The standard `pnpm build` remains available for local production checks.
 
 ## Git-connected project
 
@@ -108,8 +108,8 @@ pnpm build:pages
 pnpm preview:pages
 ```
 
-Visit the local URL printed by Wrangler. `pnpm dev` and the existing Vercel
-staging build do not run Pages Functions; use the Pages preview for submitting
+Visit the local URL printed by Wrangler. `pnpm dev` and `pnpm start`
+do not run Pages Functions; use the Pages preview for submitting
 inquiries. Without credentials, the endpoint returns a clear unavailable error.
 
 ## Verify an Artigiani sender before launch
