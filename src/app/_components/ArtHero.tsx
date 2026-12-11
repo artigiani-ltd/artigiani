@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { scenes } from "../constants/hero-scenes";
 import { HeroCaption } from "./HeroCaption";
 import { HeroPlayback } from "./HeroPlayback";
@@ -26,7 +26,7 @@ export function ArtHero() {
       <div className="hero-artwork" aria-hidden="true">
         {scenes.map(({ id, image }) => (
           <div key={id} className="hero-art-scene" data-scene={id}>
-            <Image
+            <LoadingImage
               className="hero-panel"
               src={image}
               alt=""

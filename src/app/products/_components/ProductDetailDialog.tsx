@@ -1,5 +1,5 @@
 import { CatalogueLink } from "../../_components/CatalogueLink";
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { useEffect, useRef } from "react";
 import type { compositionFamilies } from "../../constants/compositions";
 
@@ -68,7 +68,7 @@ export function ProductDetailDialog({
         </button>
         <div className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10 lg:gap-14">
           <div className="relative aspect-[489/413] bg-white">
-            <Image
+            <LoadingImage
               src={piece.image}
               alt={`${title} composition`}
               fill

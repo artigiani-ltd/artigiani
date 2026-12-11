@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import water from "../../../public/images/water-inspiration.jpg";
 import sand from "../../../public/images/sand-inspiration.jpg";
 import timberDetail from "../../../public/images/nature-timber-detail.webp";
@@ -32,7 +32,7 @@ export function NatureInterpretation() {
             className="relative mx-auto w-full max-w-100 self-start [--reveal-delay:2.5s] [--reveal-duration:3.6s] md:col-start-2 md:row-start-1 md:max-w-none"
           >
             <ScrollParallax className="aspect-4/5 md:aspect-auto md:h-[44vw]">
-              <Image
+              <LoadingImage
                 src={timberDetail}
                 alt="Sculpted waves of warm Italian timber with deep blue inlays."
                 fill

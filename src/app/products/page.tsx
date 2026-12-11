@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import Link from "next/link";
 import livingRoom from "../../../public/images/living-room.webp";
 import { AtelierFooter } from "../_components/AtelierFooter";
@@ -74,7 +74,7 @@ export default function ProductsPage() {
             </div>
             <figure className="mt-8 md:mt-10">
               <div className="relative aspect-[4/3] overflow-hidden md:aspect-[2.4/1]">
-                <Image
+                <LoadingImage
                   src={livingRoom}
                   alt="Framed sculptural wood wave panels above a sofa in a light-filled living room."
                   fill
