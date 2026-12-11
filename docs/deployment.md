@@ -8,6 +8,17 @@ Merging a pull request into `development` triggers an automatic deployment.
 Direct pushes to `development` also deploy. Use a GitHub branch ruleset if merges
 must be the only way to update the branch.
 
+Work and test on a feature branch, then merge through review. Do not push changes
+directly to `development`.
+
+> Production now targets Cloudflare Pages; see [Pages and Resend setup](cloudflare-pages.md).
+> The Vercel setup below remains the independent development deployment.
+
+Configure Cloudflare's `artigiani` Git integration to deploy `development` to
+staging and `main` to production, with automatic feature-branch previews disabled.
+Connect it to `artigiani-ltd/artigiani` as described in the Pages setup guide.
+The existing Vercel integration remains independent.
+
 ## Quality checks and branch restrictions
 
 GitHub Actions runs `pnpm check` on pushes, pull requests, and merge groups.
@@ -34,8 +45,8 @@ Vercel interprets exit code zero as skipping the build and exit code one as
 continuing it. Keep this setting even when branches do not yet contain
 `vercel.json`.
 
-The `main` branch is reserved for AWS production. This configuration does not
-create or change the AWS deployment pipeline. Vercel calls its stable deployment
+The production branch is configured in Cloudflare Pages. This Vercel configuration
+does not create or change the Cloudflare deployment pipeline. Vercel calls its stable deployment
 **Production**, but this project is the application's staging environment.
 
 ## Runtime and performance
@@ -53,7 +64,7 @@ not guarantee field performance.
 
 Set these variables in the Vercel project before building:
 
-| Variable         | Vercel staging                      | AWS production             |
+| Variable         | Vercel staging                      | Cloudflare production      |
 | ---------------- | ----------------------------------- | -------------------------- |
 | `SITE_URL`       | `https://artigiani-pink.vercel.app` | `https://artigiani.design` |
 | `SITE_INDEXABLE` | `false`                             | `true`                     |
@@ -63,7 +74,7 @@ Vercel's Development scope refers to local development, not a Git branch.
 
 The native GitHub integration does not require a Vercel deployment token in
 GitHub Actions. Store future staging application secrets in this Vercel project
-and production secrets separately in the chosen AWS service's secret store.
+and production secrets separately in the Cloudflare Pages runtime bindings.
 Use different credentials and resources for each environment while keeping
 variable names consistent in code.
 

@@ -5,12 +5,19 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:pages": "node scripts/build-pages.mjs",
+    "preview:pages": "wrangler pages dev out",
+    "deploy:pages": "wrangler pages deploy out",
+    "types:pages": "wrangler types functions/worker-configuration.d.ts",
+    "typecheck:pages": "pnpm types:pages && tsc -p functions/tsconfig.json",
+    "test": "vitest run",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm build",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:pages && pnpm test && pnpm build && pnpm build:pages",
+    "check:pages": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:pages && pnpm test && pnpm build:pages",
     "prepare": "husky"
   },
   "dependencies": {
@@ -30,8 +37,11 @@
     "husky": "9.1.7",
     "lint-staged": "16.4.0",
     "prettier": "3.10.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.172.1"
   },
   "packageManager": "pnpm@11.24.0"
 }
