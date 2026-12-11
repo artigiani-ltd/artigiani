@@ -10,6 +10,7 @@ import basraGovernorateReceptionno23 from "../../../../public/images/Basra Gover
 import basraGovernorateVipReception1 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-1.jpeg";
 import basraGovernorateVipReception2 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-2.jpeg";
 import basraGovernorateVipReception3 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-3.jpeg";
+import basraGovernorateVipReception4 from "../../../../public/images/Basra Governorate VIP Reception Room/bsara-governorate-vip-reception-4.jpeg";
 import samadDubai1 from "../../../../public/images/Samad Restaurant Dubai/samad-dubai-1.jpeg";
 import samadDubai2 from "../../../../public/images/Samad Restaurant Dubai/samad-dubai-2.jpeg";
 import samadDubai3 from "../../../../public/images/Samad Restaurant Dubai/samad-dubai-3.jpeg";
@@ -78,10 +79,15 @@ export const executedProjects = [
   {
     name: "Basra Governorate VIP Reception Room",
     location: "Basra, Iraq",
+    layout: "landscape-and-portraits",
     photos: [
       {
         src: basraGovernorateVipReception1,
         alt: "Seating area with patterned walls and an illuminated ceiling medallion",
+      },
+      {
+        src: basraGovernorateVipReception4,
+        alt: "Leather seating and an Iraqi flag beneath the ceiling medallion",
       },
       {
         src: basraGovernorateVipReception2,

@@ -79,7 +79,7 @@ export function DesignGallery() {
               <h3 className="collection-heading text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.05] tracking-normal!">
                 {design.title}
               </h3>
-              <p className="mt-4 max-w-xs text-sm leading-[1.5] text-[#4f4b45] md:mt-5 md:text-[clamp(0.6875rem,1.17vw,1rem)]">
+              <p className="mt-4 max-w-xs text-sm leading-normal text-[#4f4b45] md:mt-5 md:text-[clamp(0.6875rem,1.17vw,1rem)]">
                 {design.description}
               </p>
               <Link

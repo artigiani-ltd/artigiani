@@ -24,13 +24,13 @@ export function SpatialApplications() {
           the carved surfaces and side views that show their depth.
         </p>
       </div>
-      <div className="mx-auto grid max-w-6xl gap-16 md:gap-24">
+      <div className="grid gap-20 md:gap-32">
         {deliveredProducts.map(({ name, photos }) => {
           const { overall, closeUp, side } = photos;
 
           return (
             <section key={name} aria-label={name}>
-              <div className="grid grid-cols-2 gap-5 md:gap-8">
+              <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:gap-12">
                 {[overall, closeUp, side].map((photo, index) => {
                   const isLead = index === 0;
                   // Account for the source width hidden by object-cover when selecting resolution.
@@ -41,8 +41,8 @@ export function SpatialApplications() {
                       (isLead ? 16 / 9 : 4 / 5),
                   );
                   const sizes = isLead
-                    ? `(min-width: 768px) calc(min(92vw, 1152px) * ${widthScale}), calc((100vw - 48px) * ${widthScale})`
-                    : `(min-width: 768px) calc(min(46vw - 16px, 560px) * ${widthScale}), calc((50vw - 34px) * ${widthScale})`;
+                    ? `(min-width: 768px) calc(92vw * ${widthScale}), calc((100vw - 48px) * ${widthScale})`
+                    : `(min-width: 768px) calc((46vw - 24px) * ${widthScale}), calc((50vw - 36px) * ${widthScale})`;
 
                   return (
                     <figure
@@ -50,7 +50,7 @@ export function SpatialApplications() {
                       className={isLead ? "col-span-full" : undefined}
                     >
                       <div
-                        className={`relative overflow-hidden bg-surface ${isLead ? "aspect-video" : "aspect-[4/5]"}`}
+                        className={`relative overflow-hidden bg-surface ${isLead ? "aspect-video" : "aspect-4/5"}`}
                       >
                         <Image
                           src={photo.src}
@@ -64,7 +64,7 @@ export function SpatialApplications() {
                           }
                         />
                       </div>
-                      <figcaption className="collection-heading mt-2 text-lg leading-snug text-background/80 italic md:text-xl">
+                      <figcaption className="collection-heading mt-2 text-left text-xl leading-snug text-background/80 italic md:text-2xl">
                         {photo.caption}
                       </figcaption>
                     </figure>
