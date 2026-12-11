@@ -41,14 +41,18 @@ for the default branch: require a pull request and the `Quality checks` status
 check before merging. Local hooks can be bypassed, so required CI checks enforce
 the merge gate. This repository configuration does not enable that GitHub setting.
 
-These checks do not include automated browser or unit tests yet.
+These checks include automated email-endpoint tests and both deployment builds.
+Browser checks remain manual.
 
 Merges into `development` automatically deploy to Vercel, where lint, types, and
 the production build must pass. See [Development deployments](docs/deployment.md)
-for branch restrictions, staging configuration, and separation from AWS production.
+for branch restrictions and staging configuration. Cloudflare production setup is documented in
+[Pages and Resend setup](docs/cloudflare-pages.md).
 
-Deploy with a Next.js-compatible runtime so responsive image optimization remains
-available. The production URL defaults to `https://artigiani.design`; set
+For Cloudflare Pages production, use `pnpm build:pages` and follow
+[Pages and Resend setup](docs/cloudflare-pages.md). This export generates lossless
+responsive images at build time. The standard Next.js build retains runtime image
+optimization for Vercel staging. The production URL defaults to `https://artigiani.design`; set
 `SITE_URL` before building only when overriding that origin.
 
 For preview and staging deployments, set `SITE_INDEXABLE=false` **before building**.
@@ -78,8 +82,9 @@ mobile navigation, hero playback, scroll effects, and the installation carousel.
 
 ## Current product limitations
 
-Project inquiries open the visitor's email application. They do not deliver
-messages through a backend. Confirm the published contact details, product claims,
+The contact form sends inquiries through a Cloudflare Pages Function and Resend.
+Configure its runtime credentials before using it; `pnpm dev` and Vercel staging
+do not run Pages Functions. Product-specific email links still open an email app. Confirm the published contact details, product claims,
 and image rights before launch.
 The hero preserves its intentional one-second opening fade, which can delay
 perceived loading and Largest Contentful Paint on slower devices.

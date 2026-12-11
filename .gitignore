@@ -40,3 +40,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Cloudflare Pages
+/.wrangler/
+.dev.vars*
+!.dev.vars.example
+/functions/worker-configuration.d.ts
+/.cache/
