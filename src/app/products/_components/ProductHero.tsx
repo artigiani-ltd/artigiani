@@ -151,7 +151,8 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
             src={family.heroImage}
             alt=""
             fill
-            preload={index === 0}
+            loading={index === 0 ? "eager" : "lazy"}
+            fetchPriority={index === 0 ? "high" : "low"}
             data-active={family.slug === activeSlug}
             sizes="(min-width: 1883px) 640px, (min-width: 1130px) 34vw, (min-width: 768px) min(46vw, 384px), calc(100vw - 48px)"
             className="object-cover opacity-0 data-[active=true]:opacity-100 motion-safe:transition-opacity motion-safe:duration-300"
