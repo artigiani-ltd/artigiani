@@ -28,12 +28,15 @@ export default function AboutPage() {
   return (
     <div className={collectionHeading.variable}>
       <ScrollReveal>
-        <main id="main-content" className="pt-(--navbar-height)">
+        <main
+          id="main-content"
+          className="px-(--page-gutter) pt-(--navbar-height)"
+        >
           <AboutHero />
-          <article className="mx-auto max-w-7xl px-6 py-14 md:px-12 md:pt-24 md:pb-28">
+          <article className="py-14 md:pt-24 md:pb-28">
             <p
               data-reveal
-              className="collection-heading mx-auto max-w-5xl border-l-4 border-gold pl-6 text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.3] tracking-[-0.015em] md:pl-[10%]"
+              className="collection-heading mx-auto max-w-3xl border-l-4 border-gold pl-6 text-[clamp(1.5rem,2.5vw,2rem)] leading-[1.3] tracking-[-0.015em] md:pl-10"
             >
               Architect and designer Janan Khammo brings together over four
               decades of architectural experience, artistic creativity, and a
@@ -42,7 +45,7 @@ export default function AboutPage() {
               influenced by two rich artistic and architectural traditions,
               shaping his unique approach to design.
             </p>
-            <div className="mt-14 grid gap-10 text-sm leading-relaxed text-linen md:mt-20 md:grid-cols-3 md:gap-[6%]">
+            <div className="mx-auto mt-14 grid max-w-5xl gap-10 text-sm leading-relaxed text-linen md:mt-20 md:grid-cols-3 md:gap-[6%]">
               <section data-reveal aria-labelledby="education-title">
                 <h2
                   id="education-title"

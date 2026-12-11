@@ -70,7 +70,7 @@ desktop widths, with normal and reduced motion.
 
 ## Standard Next.js production reference
 
-This reference checks that the retained Vercel/Next.js build still works. It does
+This reference checks that the standard Next.js build still works. It does
 not describe the Cloudflare image pipeline. Contact third-party challenge
 transfers vary, and initial widget configuration differed as noted above.
 

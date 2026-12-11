@@ -9,6 +9,7 @@ type ArtworkImageProps = {
   alt: string;
   className: string;
   sizes: string;
+  quality?: number;
   fit?: "cover" | "contain";
   zoomOnHover?: boolean;
   preload?: boolean;
@@ -19,6 +20,7 @@ export function ArtworkImage({
   alt,
   className,
   sizes,
+  quality,
   fit = "cover",
   zoomOnHover = true,
   preload = false,
@@ -58,6 +60,7 @@ export function ArtworkImage({
         alt={alt}
         fill
         sizes={sizes}
+        quality={quality}
         preload={preload}
         className={fit === "contain" ? "object-contain" : "object-cover"}
       />

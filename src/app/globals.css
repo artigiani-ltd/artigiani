@@ -42,12 +42,52 @@ img[data-image-loading].object-contain {
   figcaption {
     text-align: justify;
   }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:has(#compositions) {
+      scroll-behavior: smooth;
+    }
+  }
 }
 
 .collection-heading {
   font-family: var(--font-collection), Georgia, serif;
   font-weight: 400;
   letter-spacing: -0.035em;
+}
+
+.product-detail-dialog {
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.985);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-detail-dialog[data-state="open"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.product-detail-dialog[data-state="closing"] {
+  opacity: 0;
+  transform: translateY(0.5rem) scale(0.995);
+}
+
+.product-detail-dialog::backdrop {
+  opacity: 0;
+  transition: opacity 360ms ease;
+}
+
+.product-detail-dialog[data-state="open"]::backdrop {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-detail-dialog,
+  .product-detail-dialog::backdrop {
+    transition-duration: 1ms;
+  }
 }
 
 [data-reveal]:not([data-reveal="sequence"])[data-motion] {
@@ -114,11 +154,18 @@ figure:nth-child(3n) > [data-reveal][data-motion] {
   --background: #101010;
   --foreground: #f2ebdd;
   --navbar-height: 4rem;
+  --page-gutter: 1.5rem;
 }
 
 @media (min-width: 40rem) {
   :root {
     --navbar-height: 3.875rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-gutter: 6.35%;
   }
 }
 
@@ -554,5 +601,20 @@ body {
 
   .art-hero .hero-scene-number {
     opacity: max(0.55, var(--static-scene-opacity));
+  }
+}
+
+button,
+a[href] {
+  transition-property:
+    color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 300ms;
+  transition-timing-function: ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a[href] {
+    transition-duration: 1ms;
   }
 }

@@ -38,9 +38,9 @@ export default function ContactPage() {
       <ScrollReveal>
         <main
           id="main-content"
-          className="px-6 pt-[calc(var(--navbar-height)+3.5rem)] pb-20 md:px-[6%] md:pt-[calc(var(--navbar-height)+5rem)] md:pb-28"
+          className="px-(--page-gutter) pt-[calc(var(--navbar-height)+3.5rem)] pb-20 md:pt-[calc(var(--navbar-height)+5rem)] md:pb-28"
         >
-          <header className="mx-auto grid max-w-7xl gap-8 border-b border-background/20 pb-10 md:grid-cols-2 md:items-end md:gap-[10%] md:pb-14">
+          <header className="grid gap-8 border-b border-background/20 pb-10 md:grid-cols-2 md:items-end md:gap-[10%] md:pb-14">
             <div>
               <p className="mb-5 text-xs tracking-[0.18em] uppercase">
                 Get in touch
@@ -65,7 +65,7 @@ export default function ContactPage() {
               </a>
             </div>
           </header>
-          <div className="mx-auto mt-10 grid max-w-7xl items-start gap-12 md:mt-14 lg:grid-cols-[0.95fr_1fr] lg:gap-[10%]">
+          <div className="mt-10 grid items-start gap-12 md:mt-14 lg:grid-cols-[0.95fr_1fr] lg:gap-[10%]">
             <div>
               <figure>
                 <LoadingImage
@@ -74,7 +74,7 @@ export default function ContactPage() {
                   loading="eager"
                   fetchPriority="high"
                   className="aspect-4/3 w-full object-cover"
-                  sizes="(min-width: 1500px) 561px, (min-width: 1024px) 39vw, calc(100vw - 48px)"
+                  sizes="(min-width: 1024px) 38.3vw, (min-width: 768px) 87.3vw, calc(100vw - 48px)"
                 />
                 <figcaption className="mt-4 flex justify-between gap-4 text-[0.625rem] tracking-[0.14em] uppercase">
                   <span>Artissimo 100</span>

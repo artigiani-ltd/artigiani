@@ -44,15 +44,14 @@ the merge gate. This repository configuration does not enable that GitHub settin
 These checks include automated email-endpoint tests and both deployment builds.
 Browser checks remain manual.
 
-Merges into `development` automatically deploy to Vercel, where lint, types, and
-the production build must pass. See [Development deployments](docs/deployment.md)
-for branch restrictions and staging configuration. Cloudflare production setup is documented in
-[Pages and Resend setup](docs/cloudflare-pages.md).
+Merges into `development` deploy to Cloudflare Pages staging. See
+[Deployments](docs/deployment.md) for branch restrictions and staging configuration,
+and [Pages and Resend setup](docs/cloudflare-pages.md) for hosting and email setup.
 
 For Cloudflare Pages production, use `pnpm build:pages` and follow
 [Pages and Resend setup](docs/cloudflare-pages.md). This export generates lossless
 responsive images at build time. The standard Next.js build retains runtime image
-optimization for Vercel staging. The production URL defaults to `https://artigiani.design`; set
+optimization for local production checks. The production URL defaults to `https://artigiani.design`; set
 `SITE_URL` before building only when overriding that origin.
 
 For preview and staging deployments, set `SITE_INDEXABLE=false` **before building**.
@@ -83,7 +82,7 @@ mobile navigation, hero playback, scroll effects, and the installation carousel.
 ## Current product limitations
 
 The contact form sends inquiries through a Cloudflare Pages Function and Resend.
-Configure its runtime credentials before using it; `pnpm dev` and Vercel staging
+Configure its runtime credentials before using it; `pnpm dev` and `pnpm start`
 do not run Pages Functions. Product-specific email links still open an email app. Confirm the published contact details, product claims,
 and image rights before launch.
 The hero preserves its intentional one-second opening fade, which can delay

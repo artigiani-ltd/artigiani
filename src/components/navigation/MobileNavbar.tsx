@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { NavbarLink } from "./types/navbar";
+import { useActiveNavigation } from "./useActiveNavigation";
 
 type MobileNavbarProps = {
   brand: string;
@@ -13,6 +14,7 @@ export function MobileNavbar({ brand, links }: MobileNavbarProps) {
   const navigationRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { isActive, handleNavigation } = useActiveNavigation();
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -96,17 +98,30 @@ export function MobileNavbar({ brand, links }: MobileNavbarProps) {
         inert={!isMenuOpen}
         className={`absolute inset-x-0 top-full m-0 flex h-[calc(100dvh-var(--navbar-height))] list-none flex-col gap-6 overflow-y-auto bg-background px-5 pt-11 pb-12 transition-opacity duration-[260ms] ease-[cubic-bezier(0,0,0.58,1)] motion-reduce:transition-none ${isMenuOpen ? "opacity-100" : "pointer-events-none opacity-0"}`}
       >
-        {links.map(({ label, href }) => (
-          <li key={`${label}-${href}`}>
-            <Link
-              className="inline-flex min-h-12 items-center font-serif text-[clamp(2rem,9vw,2.75rem)] leading-none text-foreground uppercase no-underline transition-colors duration-150 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4"
-              href={href}
-              onClick={() => setIsMenuOpen(false)}
-            >
-              {label}
-            </Link>
-          </li>
-        ))}
+        {links.map(({ label, href }) => {
+          const active = isActive(href);
+          return (
+            <li key={`${label}-${href}`}>
+              <Link
+                aria-current={
+                  active
+                    ? href.includes("#")
+                      ? "location"
+                      : "page"
+                    : undefined
+                }
+                className="inline-flex min-h-12 items-center font-serif text-[clamp(2rem,9vw,2.75rem)] leading-none text-foreground uppercase no-underline transition-colors duration-150 hover:text-gold aria-[current=page]:text-gold aria-[current=location]:text-gold focus-visible:outline-2 focus-visible:outline-offset-4"
+                href={href}
+                onClick={() => {
+                  handleNavigation(href);
+                  setIsMenuOpen(false);
+                }}
+              >
+                {label}
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </nav>
   );

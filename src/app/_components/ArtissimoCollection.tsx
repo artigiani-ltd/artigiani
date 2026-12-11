@@ -11,26 +11,26 @@ export function ArtissimoCollection() {
     <section
       id="products"
       aria-labelledby="compositions-title"
-      className="scroll-mt-24 px-6 pt-20 pb-8 text-[#7c5f2d] md:px-[4%] md:pt-[14vw] md:pb-[4vw]"
+      className="scroll-mt-24 px-(--page-gutter) pt-20 pb-8 text-[#7c5f2d] md:pt-[14vw] md:pb-[4vw]"
     >
       <div
         data-reveal
         className="mx-auto mb-14 max-w-3xl text-center md:mb-[6vw]"
       >
-        <p className="text-xs uppercase">Various compositions</p>
+        <p className="text-xs uppercase text-center">Various compositions</p>
         <h2
           id="compositions-title"
           className="collection-heading mt-8 text-section-title leading-tight text-background"
         >
           The Artissimo 100 Collection
         </h2>
-        <p className="mx-auto mt-7 max-w-xl text-sm leading-relaxed">
+        <p className="mx-auto mt-7 max-w-xl text-center text-sm leading-relaxed">
           Modular configurations available in standard dimensions or
           commissioned to your exact architectural specifications.
         </p>
         <CatalogueLink
           label="View all compositions in the catalogue"
-          className="mt-7 inline-flex min-h-11 items-center justify-center border border-[#7c5f2d] px-5 text-[10px] tracking-[0.1em] text-[#7c5f2d] uppercase transition-colors hover:bg-[#7c5f2d] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
+          className="mt-7 inline-flex min-h-11 items-center border border-[#7c5f2d] px-5 text-[10px] tracking-widest text-[#7c5f2d] uppercase transition-colors hover:bg-[#7c5f2d] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
         >
           View all compositions
         </CatalogueLink>
