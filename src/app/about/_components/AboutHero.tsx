@@ -28,7 +28,7 @@ export function AboutHero() {
           From Architecture to Art
         </p>
       </header>
-      <div className="about-opening-fade mx-auto max-w-[74rem] [--opening-delay:2.4s] [--opening-duration:1.2s]">
+      <div className="about-opening-fade mx-auto max-w-296 [--opening-delay:2.4s] [--opening-duration:1.2s]">
         <Image
           src={jananPortrait}
           alt="Janan Khammo standing with folded arms in front of his sculptural wooden wave panels"
