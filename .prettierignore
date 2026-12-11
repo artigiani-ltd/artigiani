@@ -5,3 +5,6 @@ AGENTS.md
 pnpm-lock.yaml
 public/
 src/fonts/
+.wrangler/
+functions/worker-configuration.d.ts
+.cache/

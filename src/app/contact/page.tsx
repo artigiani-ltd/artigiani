@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import waveDesign from "../../../public/images/about-us-wave-design.jpg";
 import { AtelierFooter } from "../_components/AtelierFooter";
 import { ScrollReveal } from "../_components/ScrollReveal";
@@ -68,10 +68,11 @@ export default function ContactPage() {
           <div className="mt-10 grid items-start gap-12 md:mt-14 lg:grid-cols-[0.95fr_1fr] lg:gap-[10%]">
             <div>
               <figure>
-                <Image
+                <LoadingImage
                   src={waveDesign}
                   alt="Sculptural wooden wave panels displayed in a residential interior"
-                  preload
+                  loading="eager"
+                  fetchPriority="high"
                   className="aspect-4/3 w-full object-cover"
                   sizes="(min-width: 1024px) 38.3vw, (min-width: 768px) 87.3vw, calc(100vw - 48px)"
                 />

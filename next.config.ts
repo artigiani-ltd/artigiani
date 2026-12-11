@@ -1,29 +1,41 @@
 import type { NextConfig } from "next";
 
+const isPagesBuild = process.env.BUILD_TARGET === "cloudflare-pages";
+
 const nextConfig: NextConfig = {
+  ...(isPagesBuild && { output: "export" }),
   experimental: {
     agentUpgrade: "security",
     turbopackFileSystemCacheForDev: false,
   },
   poweredByHeader: false,
   images: {
+    ...(isPagesBuild && {
+      loader: "custom",
+      loaderFile: "./src/app/image-loader.ts",
+    }),
     imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
     qualities: [75, 85],
   },
-  async headers() {
-    return [
-      {
-        source: "/:path*",
-        headers: [
-          { key: "X-Content-Type-Options", value: "nosniff" },
-          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "X-Frame-Options", value: "DENY" },
-        ],
-      },
-    ];
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(!isPagesBuild && {
+    async headers() {
+      return [
+        {
+          source: "/:path*",
+          headers: [
+            { key: "X-Content-Type-Options", value: "nosniff" },
+            {
+              key: "Referrer-Policy",
+              value: "strict-origin-when-cross-origin",
+            },
+            { key: "X-Frame-Options", value: "DENY" },
+          ],
+        },
+      ];
+    },
+  }),
+  cacheComponents: !isPagesBuild,
+  partialPrefetching: !isPagesBuild,
   reactCompiler: true,
   turbopack: {
     rules: {

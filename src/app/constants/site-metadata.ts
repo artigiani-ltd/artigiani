@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { siteUrl } from "./site-url";
 import { isIndexable } from "./indexing";
 
-const title = "Artigiani | Bespoke Italian Sculptural Wall Art";
+const title = "Artigiani Design - Pannelli decorativi in legno";
 const description =
   "Discover Artigiani’s bespoke Italian wall art and Artissimo 100 modular panels. Handcrafted sculptural installations inspired by nature for luxury interiors.";
 

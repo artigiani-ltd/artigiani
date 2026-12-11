@@ -61,7 +61,9 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
           observer.unobserve(element);
         }
         for (const animation of sequence.getAnimations({ subtree: true })) {
-          animation.finish();
+          if (animation.effect?.getComputedTiming().endTime !== Infinity) {
+            animation.finish();
+          }
         }
         sequences.delete(sequence);
       }

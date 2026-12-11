@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { deliveredProducts } from "../constants/delivered-products";
 
 export function SpatialApplications() {
@@ -52,7 +52,7 @@ export function SpatialApplications() {
                       <div
                         className={`relative overflow-hidden bg-surface ${isLead ? "aspect-video" : "aspect-4/5"}`}
                       >
-                        <Image
+                        <LoadingImage
                           src={photo.src}
                           alt={`${name} design, ${photo.view}`}
                           fill

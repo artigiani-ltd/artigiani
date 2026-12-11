@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import banner from "../../../public/images/banner-gradient.jpg";
 import { ScrollParallax } from "./ScrollParallax";
 
@@ -10,7 +10,7 @@ export function NatureInterior() {
     >
       <div data-reveal="image" className="absolute inset-0">
         <ScrollParallax className="h-full" travel={0.65}>
-          <Image
+          <LoadingImage
             src={banner}
             alt="Three sculptural wood panels with flowing wave patterns."
             fill
