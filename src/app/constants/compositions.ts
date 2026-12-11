@@ -1,10 +1,10 @@
 import flower1a from "../../../public/images/flower-composition-1.png";
 import flower1b from "../../../public/images/flower-composition-2.png";
 import flower2 from "../../../public/images/flower-composition-3.png";
-import flowerInspiration from "../../../public/images/flower-inspiration.webp";
-import waveInspiration from "../../../public/images/water-inspiration.jpg";
-import clusterGallery from "../../../public/images/wave-cluster-gallery.webp";
-import rainDropsInspiration from "../../../public/images/raindrops-inspiration.webp";
+import flowerSymbol from "../../../public/images/Design Symbols/flower-symbol.jpeg";
+import waveSymbol from "../../../public/images/Design Symbols/wave-symbol.jpeg";
+import waveClusterSymbol from "../../../public/images/Design Symbols/wave-cluster-symbol.jpeg";
+import raindropSymbol from "../../../public/images/Design Symbols/raindrop-symbol.jpeg";
 import wave1a from "../../../public/images/wave-composition-1.png";
 import wave1b from "../../../public/images/wave-composition-2.png";
 import wave1c from "../../../public/images/wave-composition-3.png";
@@ -19,8 +19,10 @@ export const compositionFamilies = [
   {
     name: "Flower",
     slug: "flower",
-    heroImage: flowerInspiration,
+    heroImage: flowerSymbol,
     inspiration: "Inspired by the water lily",
+    description:
+      "Petal-like forms open outward from the center, echoing the way a water lily spreads across the surface of a pond.",
     count: 12,
     cataloguePage: 1,
     pieces: [
@@ -47,8 +49,10 @@ export const compositionFamilies = [
   {
     name: "Wave",
     slug: "wave",
-    heroImage: waveInspiration,
+    heroImage: waveSymbol,
     inspiration: "Inspired by sand and sea",
+    description:
+      "Sweeping curves trace the rhythm of water moving across sand, carrying that motion into a sculptural wall composition.",
     count: 18,
     cataloguePage: 3,
     pieces: [
@@ -75,8 +79,10 @@ export const compositionFamilies = [
   {
     name: "Wave Cluster",
     slug: "wave-cluster",
-    heroImage: clusterGallery,
+    heroImage: waveClusterSymbol,
     inspiration: "Inspired by unfurling leaves",
+    description:
+      "Curved forms gather in clusters, tracing the way young leaves curl and open as they grow.",
     count: 12,
     cataloguePage: 5,
     pieces: [
@@ -103,8 +109,10 @@ export const compositionFamilies = [
   {
     name: "Rain Drops",
     slug: "rain-drops",
-    heroImage: rainDropsInspiration,
+    heroImage: raindropSymbol,
     inspiration: "Inspired by dew on petals",
+    description:
+      "Rounded forms recall drops of dew settling on petals, with the space between them shaping each arrangement.",
     count: 4,
     cataloguePage: 2,
     pieces: [

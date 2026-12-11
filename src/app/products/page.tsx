@@ -40,7 +40,7 @@ export default function ProductsPage() {
         <main id="main-content" className="pt-(--navbar-height)">
           <section
             aria-labelledby="products-title"
-            className="px-(--page-gutter) py-12 md:py-20"
+            className="px-(--page-gutter) py-12 md:pt-14 md:pb-20"
           >
             <div>
               <div className="grid gap-4 md:grid-cols-[1.15fr_1fr] md:items-end md:gap-[6.5%]">
@@ -67,10 +67,18 @@ export default function ProductsPage() {
               </div>
               <ProductHero
                 families={compositionFamilies.map(
-                  ({ slug, name, inspiration, count, heroImage }) => ({
+                  ({
                     slug,
                     name,
                     inspiration,
+                    description,
+                    count,
+                    heroImage,
+                  }) => ({
+                    slug,
+                    name,
+                    inspiration,
+                    description,
                     count,
                     heroImage,
                   }),
