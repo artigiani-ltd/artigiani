@@ -10,7 +10,7 @@ export function AboutHero() {
   return (
     <>
       <header className="mx-auto max-w-7xl px-6 pt-16 pb-10 text-center md:px-12 md:pt-28 md:pb-12">
-        <p className="about-opening-fade mb-8 text-xs font-semibold tracking-[0.2em] uppercase [--opening-duration:0.9s]">
+        <p className="about-opening-fade mb-8 text-xs text-center font-semibold tracking-[0.2em] uppercase [--opening-duration:0.9s]">
           The Artist
         </p>
         <h1 className="collection-heading text-page-title leading-none">
@@ -23,7 +23,7 @@ export function AboutHero() {
           </span>
         </h1>
         <p
-          className={`about-opening-fade ${editorial.className} mt-5 text-item-title leading-tight tracking-normal text-gold [--opening-delay:1.7s] [--opening-duration:0.7s]`}
+          className={`about-opening-fade ${editorial.className} mt-5 text-item-title leading-tight tracking-normal text-gold text-center [--opening-delay:1.7s] [--opening-duration:0.7s]`}
         >
           From Architecture to Art
         </p>
