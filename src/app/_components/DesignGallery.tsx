@@ -1,6 +1,18 @@
 import Link from "next/link";
+import type { StaticImageData } from "next/image";
 import { designs } from "../constants/designs";
 import { ArtworkImage } from "./ArtworkImage";
+
+function coverSizes(
+  image: StaticImageData,
+  frameRatio: number,
+  desktopWidth: string,
+  mobileWidth: string,
+) {
+  // A wide source needs extra pixels when object-cover crops it to a taller frame.
+  const scale = Math.max(1, image.width / image.height / frameRatio).toFixed(3);
+  return `(min-width: 768px) calc(${desktopWidth} * ${scale}), calc((${mobileWidth}) * ${scale})`;
+}
 
 export function DesignGallery() {
   return (
@@ -36,7 +48,8 @@ export function DesignGallery() {
                 src={design.image}
                 alt={design.imageAlt}
                 className="aspect-4/3 w-[85.5%]"
-                sizes="(min-width: 768px) 43vw, calc(85.5vw - 41px)"
+                sizes={coverSizes(design.image, 4 / 3, "43vw", "85.5vw - 41px")}
+                quality={85}
               />
               <p className="mt-2.5 max-w-[58%] text-[10px] leading-relaxed text-[#7c5f2d] uppercase md:text-[clamp(0.625rem,1.06vw,0.875rem)]">
                 {design.caption}
@@ -46,7 +59,13 @@ export function DesignGallery() {
                   src={design.detailImage}
                   alt={design.detailAlt}
                   className="aspect-3/4"
-                  sizes="(min-width: 768px) 20vw, calc(41.3vw - 24px)"
+                  sizes={coverSizes(
+                    design.detailImage,
+                    3 / 4,
+                    "20vw",
+                    "41.3vw - 24px",
+                  )}
+                  quality={85}
                 />
               </div>
             </div>

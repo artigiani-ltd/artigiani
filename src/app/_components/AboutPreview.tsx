@@ -18,7 +18,8 @@ export function AboutPreview() {
               zoomOnHover={false}
               alt="Sculptural wood wall art installed in a residential interior"
               className="aspect-3/2"
-              sizes="(min-width: 1640px) 798px, (min-width: 1524px) 730px, (min-width: 1334px) calc(79vw - 474px), (min-width: 768px) 45vw, 94vw"
+              sizes="(min-width: 1640px) 998px, (min-width: 1524px) 913px, (min-width: 1334px) calc(98.75vw - 592.5px), (min-width: 768px) 56.25vw, 117.5vw"
+              quality={85}
             />
             <figcaption className="mt-3 max-w-[57%] text-[0.625rem] font-semibold tracking-widest text-gold uppercase">
               Artissimo 100 · Wave Design
