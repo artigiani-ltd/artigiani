@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { editorial } from "../../constants/fonts";
 import { executedProjects } from "../constants/executed-projects";
 
@@ -76,7 +76,7 @@ export function ProjectsGallery() {
                             : undefined
                       }
                     >
-                      <Image
+                      <LoadingImage
                         src={src}
                         alt=""
                         className={`w-full ${frameAspectRatio ? "h-auto object-cover" : imageAspect}`}

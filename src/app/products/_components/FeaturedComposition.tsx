@@ -1,4 +1,4 @@
-﻿import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import type { compositionFamilies } from "../../constants/compositions";
 import { featuredDesigns } from "../constants/featured-designs";
 
@@ -23,7 +23,7 @@ function InstallationView({
       <div
         className={`relative overflow-hidden ${wide ? "aspect-[2/1] sm:aspect-[5/2]" : "aspect-square"}`}
       >
-        <Image
+        <LoadingImage
           src={image}
           alt=""
           fill
@@ -64,7 +64,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
       </header>
 
       <div className="relative mt-8 aspect-[2/1] sm:aspect-[2.6/1] md:mt-10">
-        <Image
+        <LoadingImage
           src={family.heroImage}
           alt={inspirationAlt}
           fill
@@ -91,7 +91,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
         <div className="mt-6 grid items-start gap-7 sm:grid-cols-2 sm:gap-10 md:mt-8 [&_figcaption]:mt-2 [&_figcaption]:text-left [&_figcaption]:font-[family-name:var(--font-editorial)] [&_figcaption]:text-base [&_figcaption]:leading-snug [&_figcaption]:text-[#705427]">
           <figure>
             <div className="relative aspect-square bg-background/5">
-              <Image
+              <LoadingImage
                 src={artwork}
                 alt={`${title} carved in wood`}
                 fill
@@ -104,7 +104,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
             <InstallationView view={views[0]} wide />
             <figure>
               <div className="relative aspect-square bg-white">
-                <Image
+                <LoadingImage
                   src={piece.image}
                   alt={`${title} composition drawing`}
                   fill

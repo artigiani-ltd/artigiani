@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { useEffect, useRef, useState } from "react";
 import type { compositionFamilies } from "../../constants/compositions";
 
@@ -146,7 +146,7 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
 
       <div className="relative aspect-square w-full md:w-[min(100%,clamp(24rem,34vw,40rem))] md:max-w-[max(24rem,calc(100svh-18rem))] md:justify-self-end">
         {families.map((family, index) => (
-          <Image
+          <LoadingImage
             key={family.slug}
             src={family.heroImage}
             alt=""

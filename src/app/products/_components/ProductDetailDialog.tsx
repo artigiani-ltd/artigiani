@@ -1,5 +1,5 @@
 import { CatalogueLink } from "../../_components/CatalogueLink";
-import Image from "next/image";
+import { LoadingImage } from "@/components/images/LoadingImage";
 import { useEffect, useRef, useState, type TransitionEvent } from "react";
 import type { compositionFamilies } from "../../constants/compositions";
 import type { CatalogueComposition } from "../constants/catalogue-compositions";
@@ -138,7 +138,7 @@ export function ProductDetailDialog({
         </button>
         <div className="grid items-center gap-8 md:grid-cols-[1.1fr_1fr] md:gap-10 lg:gap-14">
           <div className="relative aspect-[489/413]">
-            <Image
+            <LoadingImage
               src={drawingSrc}
               alt={`${title} composition`}
               fill
