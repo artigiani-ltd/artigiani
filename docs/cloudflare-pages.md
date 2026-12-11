@@ -154,6 +154,96 @@ defer or reject email; no provider can guarantee immediate inbox placement.
 Check spam folders, domain verification, sending limits, and recipient health
 if delivery is slow. See [Resend delivery troubleshooting](https://resend.com/guides/email/users-never-got-login-code).
 
+## Move artigiani.design to this app
+
+This checklist replaces the old website with this app. It does not import or
+optimize the WordPress application, transfer the domain registration, or change
+DNS automatically. Schedule the actual switch separately after staging and
+production are ready.
+
+1. **Back up the old website and DNS.** Ask the current site owner or hosting
+   provider for an offline content/database and uploads backup, plus a complete
+   export of authoritative DNS records. Keep backups outside this repository.
+   Keep old hosting and email services running through the transition. Collect
+   public URLs from the old sitemap and navigation before replacing the site.
+2. **Review content and URL mapping.** Compare old text, images, downloads, and
+   pages with this app. Mark each URL as already represented, needing approved
+   content copied into an existing page, redirecting to an equivalent page, or
+   intentionally retired. Have the owner approve missing content and confirm
+   requirements before adding pages or models. Use original media files when
+   available and confirm permission to reuse them.
+3. **Implement approved redirects.** Add exact legacy path mappings to
+   `public/_redirects` using `301` redirects to equivalent app paths. The Pages
+   build copies that file into `out`. Keep existing paths that still work; do
+   not redirect every missing page to the homepage. Check for loops, unnecessary
+   chains, and collisions with current pages or `/api/inquiry`. Retired content
+   without an equivalent page should continue to return a real 404. Query-based
+   legacy URLs need separate handling because `_redirects` cannot match query
+   parameters; record any such URLs for an explicit zone Redirect Rule.
+4. **Make production ready before changing website DNS.** Follow the feature
+   branch review, `development` staging, and `main` production merge flow. At
+   the setup review, `artigiani.pages.dev/` returned 404; a successful production
+   Pages deployment and a working homepage are launch prerequisites. Check
+   direct entry and navigation across all exported pages. Confirm production
+   `SITE_URL=https://artigiani.design`, `SITE_INDEXABLE=true`, canonical metadata,
+   sitemap URLs, and working 404 responses. Configure and test production
+   inquiry variables with a verified sender. Keep staging non-indexable.
+5. **Prepare DNS without disrupting email.** Compare the imported Cloudflare
+   records with the authoritative DNS export, including A/AAAA, CNAME, MX, TXT,
+   CAA, and service records. Preserve mail-provider MX, SPF, DKIM, DMARC, and
+   verification records. SMTP/IMAP/POP hostnames and MX targets must be DNS-only;
+   several imported mail hostnames were proxied during the review. If an MX
+   target uses the website's apex hostname, coordinate a separate mail hostname
+   with the mail provider before replacing the apex website record. Do not
+   assume that moving the website also moves mailboxes or cancels old hosting.
+6. **Plan DNSSEC and rollback.** Save the old website record values and TTLs.
+   Where possible, lower the existing website-record TTL at least one old TTL
+   before cutover. If DNSSEC is enabled, follow the registrar/provider's migration
+   procedure: remove the old DS delegation and allow its TTL to expire before
+   changing nameservers, then enable Cloudflare DNSSEC and publish its new DS
+   after the new delegation works. Never leave the old DS pointing to a new
+   signing provider. Keep access to both DNS providers and the old origin.
+7. **Activate the Cloudflare zone at the scheduled launch.** The setup review
+   found the zone pending, with the old provider still authoritative. Confirm
+   the nameservers currently assigned by Cloudflare and set those exact values
+   at the existing registrar. The apex Pages domain must use Cloudflare DNS in
+   the same account as this Pages project; transferring registrars is unnecessary.
+   Wait for the zone to become active and check resolution using independent
+   resolvers. Existing website records can continue serving the old site until
+   the Pages cutover; preserve those records until ready to replace them.
+8. **Attach apex and www through Pages.** In Workers & Pages > artigiani >
+   Custom domains, set up `artigiani.design` and `www.artigiani.design`. Resolve
+   conflicting website A/AAAA/CNAME records when replacing them with the Pages
+   targets; leave email records intact. Do not only create a CNAME without
+   associating the hostname in Pages. Wait for domain activation and valid HTTPS
+   on both hostnames; check restrictive CAA records if certificate issuance fails.
+9. **Apply canonical redirects.** Use a zone Redirect Rule for GET/HEAD requests
+   on HTTP or `www`, with a permanent redirect to `https://artigiani.design`,
+   preserving the path and query string in a single hop. Do not depend on Pages
+   `_redirects` for host-based redirects. All app links and form submissions must
+   already use the canonical HTTPS origin; do not redirect inquiry POST requests.
+   Avoid overlapping redirect rules. Leave the staging hostname separate and
+   non-indexable. Check that zone rules do not override Pages' cache policy.
+10. **Verify launch and retain rollback.** Test apex/www and HTTP/HTTPS, every
+    mapped legacy URL, all app pages, image magnification, downloads, mobile
+    navigation, sitemap, robots, and real 404s. Submit an owner-approved inquiry
+    and verify receipt and Reply-To. Test existing mailbox sending and receiving
+    separately. Check DNSSEC validation if enabled, certificates, cache headers,
+    and Function errors. Keep old hosting until DNS caches have expired and
+    post-launch checks pass. If needed, remove new website redirect rules and
+    restore saved website DNS records to the old origin while retaining mail
+    records; DNS caches mean rollback is not instantaneous. Verify the old origin
+    certificate and compatible proxy settings as part of rollback preparation.
+
+After launch, submit the canonical sitemap through the site's existing search
+console account and monitor indexing and missing URLs. The domain is unchanged,
+so a search-engine domain-change request is unnecessary. Only retire old hosting
+after confirming no mailboxes, downloads, or other services still depend on it.
+
+References: [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/),
+[Pages redirects](https://developers.cloudflare.com/pages/configuration/redirects/),
+and [DNSSEC migration](https://developers.cloudflare.com/dns/dnssec/).
+
 ## Images and verification
 
 The Pages build generates responsive lossless WebP images with Sharp, without
