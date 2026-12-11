@@ -13,11 +13,13 @@ export function ProductDetailButton(product: ProductSelection) {
     <>
       <button
         type="button"
-        aria-label={`View ${family.name} ${piece.number} details`}
+        aria-label={`View details for ${family.name} ${piece.number}`}
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        className="absolute inset-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5f2d]"
-      />
+        className="inline-flex min-h-11 cursor-pointer items-center text-left text-xs tracking-widest text-[#705427] uppercase underline underline-offset-4 after:absolute after:inset-0 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
+      >
+        View details
+      </button>
       {open && (
         <ProductDetailDialog product={product} onClose={() => setOpen(false)} />
       )}
