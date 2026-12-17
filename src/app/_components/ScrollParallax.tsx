@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { observeScroll } from "./SmoothScroll";
 
 type ScrollParallaxProps = {
   children: ReactNode;
@@ -22,12 +23,12 @@ export function ScrollParallax({
     if (!viewport || !image) return;
 
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame: number | null = null;
 
+    let previousOffset: number | undefined;
     function updatePosition() {
-      frame = null;
       if (!viewport || !image) return;
       if (preference.matches) {
+        previousOffset = undefined;
         image.style.transform = "none";
         return;
       }
@@ -44,23 +45,19 @@ export function ScrollParallax({
         ),
       );
       const offset = (progress - 0.5) * bounds.height * travel;
+      if (offset === previousOffset) return;
+      previousOffset = offset;
       image.style.transform = `translate3d(0, ${offset}px, 0)`;
     }
 
-    function scheduleUpdate() {
-      if (frame === null) frame = window.requestAnimationFrame(updatePosition);
-    }
-
-    updatePosition();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-    preference.addEventListener("change", scheduleUpdate);
+    const stopObserving = observeScroll(viewport, updatePosition);
+    window.addEventListener("resize", updatePosition);
+    preference.addEventListener("change", updatePosition);
 
     return () => {
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      preference.removeEventListener("change", scheduleUpdate);
+      stopObserving();
+      window.removeEventListener("resize", updatePosition);
+      preference.removeEventListener("change", updatePosition);
     };
   }, [travel]);
 
@@ -70,7 +67,9 @@ export function ScrollParallax({
         ref={layer}
         className="absolute inset-x-0 inset-y-0 motion-safe:inset-y-(--parallax-inset) motion-safe:will-change-transform"
         style={
-          { "--parallax-inset": `${-(travel * 50 + 2)}%` } as CSSProperties
+          {
+            "--parallax-inset": `${-(travel * 50 + 2)}%`,
+          } as CSSProperties
         }
       >
         {children}
