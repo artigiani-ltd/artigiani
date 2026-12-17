@@ -10,8 +10,13 @@ import {
 import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
 import sharp from "sharp";
+import {
+  pagesImagePath,
+  pagesImageVersion,
+} from "../src/app/pages-image-path.mjs";
 
 const output = path.resolve("out");
+const derivativeRoot = path.join(output, pagesImagePath);
 const widths = [
   32, 48, 64, 96, 128, 256, 384, 512, 640, 750, 828, 1080, 1200, 1920, 2048,
   3840,
@@ -41,15 +46,19 @@ export async function generateImages() {
       const source = sources[nextSource++];
       const relative = path.relative(output, source);
       console.info(`Encoding ${relative}`);
-      const destination = path.join(output, "_images", relative);
+      const destination = path.join(derivativeRoot, relative);
       await mkdir(destination, { recursive: true });
-      const { width } = await sharp(source).metadata();
+      const { width, hasAlpha } = await sharp(source).metadata();
       if (!width) throw new Error(`Image dimensions missing: ${relative}`);
+      const webpOptions = hasAlpha
+        ? { lossless: true, effort: 1 }
+        : { quality: 90, smartSubsample: true };
       const hash = createHash("sha256")
         .update(await readFile(source))
         .digest("hex");
       const cache = path.resolve(
-        ".next/cache/pages-images/lossless-webp-v2",
+        ".next/cache/pages-images",
+        pagesImageVersion,
         hash,
       );
       await mkdir(cache, { recursive: true });
@@ -69,7 +78,7 @@ export async function generateImages() {
                 await sharp(source)
                   .rotate()
                   .resize({ width: actual, withoutEnlargement: true })
-                  .webp({ lossless: true, effort: 1 })
+                  .webp(webpOptions)
                   .toFile(temporary);
                 await rename(temporary, cached);
                 encoded++;
@@ -104,10 +113,12 @@ export async function generateImages() {
       (process.env.SITE_INDEXABLE === "false"
         ? "  X-Robots-Tag: noindex\n"
         : "") +
-      "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n/_images/images/*\n  Cache-Control: public, max-age=0, must-revalidate\n/_images/_next/static/media/*\n  Cache-Control: public, max-age=31536000, immutable\n",
+      "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n" +
+      `${pagesImagePath}/images/*\n  Cache-Control: public, max-age=0, must-revalidate\n` +
+      `${pagesImagePath}/_next/static/media/*\n  Cache-Control: public, max-age=31536000, immutable\n`,
   );
   console.info(
-    `Generated ${generated} lossless responsive images from ${sources.length} sources; HD originals preserved.`,
+    `Generated ${generated} responsive WebP images from ${sources.length} sources; HD originals preserved.`,
   );
   console.info(`Image cache: ${cacheHits} reused, ${encoded} encoded.`);
 }

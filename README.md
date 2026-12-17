@@ -49,8 +49,8 @@ Merges into `development` deploy to Cloudflare Pages staging. See
 and [Pages and Resend setup](docs/cloudflare-pages.md) for hosting and email setup.
 
 For Cloudflare Pages production, use `pnpm build:pages` and follow
-[Pages and Resend setup](docs/cloudflare-pages.md). This export generates lossless
-responsive images at build time. The standard Next.js build retains runtime image
+[Pages and Resend setup](docs/cloudflare-pages.md). This export generates responsive
+WebP images at build time. The standard Next.js build retains runtime image
 optimization for local production checks. The production URL defaults to `https://artigiani.design`; set
 `SITE_URL` before building only when overriding that origin.
 

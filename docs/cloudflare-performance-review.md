@@ -125,12 +125,11 @@ The real Turnstile script was observed loading; successful submission and retry
 behavior used a browser mock. A real completed challenge and email delivery were
 not tested, and no verification emails were sent.
 
+The deferred display-image compression trial was completed in a follow-up.
+See the [Pages guide for the results](cloudflare-pages.md#display-image-compression).
+
 ## Remaining work
 
-- Trial display-image compression later, using the explicit
-  [compression TODO](cloudflare-pages.md#performance-todo-evaluate-display-image-compression).
-  High-quality compression is not pixel-identical. Preserve original HD files and
-  compare texture, grain, transparency, and details before adopting it.
 - Review Web Analytics field data after enough real visits. The Pages beacon is
   configured and present in published HTML; this review does not establish a
   field Core Web Vitals baseline.
