@@ -1,9 +1,10 @@
 # Cloudflare performance review — 11 December 2026
 
 The app remains a static Cloudflare Pages export with one inquiry Function.
-No paid infrastructure or project dependencies were added. The strongest remaining
-loading opportunity is smaller display-image files; that experiment is deferred
-at the owner's request. Original files and lossless display encoding are unchanged.
+No paid infrastructure or project dependencies were added. This review measured
+lossless display images. A [follow-up compression trial](cloudflare-pages.md#display-image-compression)
+reduced WebP transfer by 67–82% in local tests while preserving the originals.
+Homepage mobile LCP was slower in both comparisons.
 
 ## Scope and conditions
 
@@ -124,9 +125,6 @@ plus menus, scrolling, scenes, product dialogs, magnification, and 404 responses
 The real Turnstile script was observed loading; successful submission and retry
 behavior used a browser mock. A real completed challenge and email delivery were
 not tested, and no verification emails were sent.
-
-The deferred display-image compression trial was completed in a follow-up.
-See the [Pages guide for the results](cloudflare-pages.md#display-image-compression).
 
 ## Remaining work
 
