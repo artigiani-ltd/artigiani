@@ -289,30 +289,31 @@ and [DNSSEC migration](https://developers.cloudflare.com/dns/dnssec/).
 
 ## Images and verification
 
-The Pages build generates responsive lossless WebP images with Sharp, without
-cropping or upscaling. It preserves originals and adds a source-resolution
-variant; existing magnification continues using the HD original. Resizing for
-smaller screens changes resolution, while lossless encoding adds no compression
-loss. Lossless variants cost more storage and build time than lossy encoding.
+The Pages build uses Sharp to generate responsive WebP images without cropping
+or upscaling. It uses quality 90 for opaque images and lossless encoding for
+images with an alpha channel. Exported originals remain available at their
+original URLs for magnification and downloads.
 Generated images are served as static files; no image service account is needed.
 Content-addressed intermediates in ignored `.next/cache/pages-images/` avoid
 encoding duplicate source files again. Keep Pages build caching enabled so its
 Next.js `.next/cache` restore also reuses these intermediates on later builds.
 The first build after moving the cache encodes images again; subsequent builds
 report how many unique variants were reused or encoded. Source-content hashes
-prevent reuse after image changes. Bump the encoder-version namespace whenever
-changing encoding settings or the Sharp version so existing cached variants are
-not reused with a different encoder.
+prevent reuse after image changes. Bump `pagesImageVersion` in
+`src/app/pages-image-path.mjs` whenever changing encoding settings or the Sharp
+version. The same version controls derivative URLs, their cache headers, and the
+build cache.
 
 ### Caching without paid services
 
 The generated `_headers` file gives content-hashed Next.js assets under
-`/_next/static/*` and image derivatives under `/_images/_next/static/media/*`
-`Cache-Control: public, max-age=31536000, immutable`. Browsers can reuse these
-files without revalidation; changed content gets a different URL. Public image
-derivatives under `/_images/images/*` keep `max-age=0, must-revalidate` because
-their URLs do not contain a content hash. HTML retains Pages' revalidation
-defaults so repeat visits can receive new deployments.
+`/_next/static/*` and image derivatives under
+`/_images/webp-v3/_next/static/media/*` a one-year immutable cache policy.
+Changes to a source file or the encoder version produce a different derivative
+URL. Public image derivatives under `/_images/webp-v3/images/*` use
+`max-age=0, must-revalidate` because their URLs omit the source-content hash.
+HTML retains Pages' revalidation defaults so repeat visits can receive new
+deployments.
 
 Keep Pages' built-in edge caching rather than adding a blanket Cache Everything
 rule or overriding HTML browser TTLs. Additional zone caching can serve stale
@@ -334,19 +335,58 @@ See [Pages caching](https://developers.cloudflare.com/pages/configuration/servin
 [Early Hints](https://developers.cloudflare.com/pages/configuration/early-hints/),
 and [Functions pricing](https://developers.cloudflare.com/pages/functions/pricing/).
 
-### Performance TODO: evaluate display-image compression
+### Display-image compression
 
-- [ ] Trial high-quality compressed display variants while preserving all original
-      HD files for magnification and downloads. This is deferred; the current
-      pipeline remains strictly lossless. Compare wood grain, textures, fine
-      edges, and transparency at mobile and desktop sizes before deciding.
-      High-quality compression can look very similar but is not pixel-identical.
-      An initial 750px sample of `about-us-wave-design.jpg` measured 445,298 bytes
-      as lossless WebP versus 73,710 bytes at WebP quality 90. This is a size
-      experiment, not an approved visual change or a production performance gain.
-      Remeasure all pages under the same Lighthouse settings if adopted, and
-      version derivative URLs and the build cache so existing immutable assets
-      cannot serve an older encoding at the same URL.
+The 750px About wood-grain image went from 445,298 to 81,310 bytes (82% smaller).
+The 1920px Living Room image went from 1,798,712 to 361,704 bytes (80% smaller).
+Side-by-side crops at mobile and desktop image widths retained visible grain,
+texture, and fine edges. The sampled transparent hero variants were byte-identical
+to the lossless baseline. Full-resolution originals are still used for desktop
+magnification.
+
+Lighthouse 13.8.0 ran against both local Pages exports in Chromium 160, with
+fresh browser profiles and the default simulated mobile and desktop presets.
+The mobile viewport was 412×823 at DPR 1.75, and the desktop viewport was
+1350×940 at DPR 1. Both exports used the same local static server configuration.
+The Cloudflare analytics and Turnstile endpoints were blocked. Image transfer
+counts the response bodies of generated WebP assets. CLS was 0 in every run
+shown below. These measurements describe local lab runs.
+
+#### Mobile
+
+| URL                        | Score   | LCP (s)     | TBT (ms) | WebP transfer (KiB) |
+| -------------------------- | ------- | ----------- | -------- | ------------------- |
+| `/`                        | 74 → 72 | 7.28 → 7.43 | 13 → 25  | 3092 → 987          |
+| `/about`                   | 74 → 91 | 7.73 → 3.31 | 22 → 12  | 2272 → 546          |
+| `/products`                | 69 → 80 | 8.56 → 4.14 | 20 → 29  | 3500 → 781          |
+| `/contact`                 | 78 → 97 | 6.23 → 2.48 | 4 → 8    | 322 → 59            |
+| `/designs/living-room`     | 76 → 94 | 7.21 → 2.94 | 23 → 11  | 1529 → 314          |
+| `/designs/master-bedroom`  | 76 → 95 | 7.35 → 2.93 | 14 → 17  | 1480 → 268          |
+| `/designs/hotel-reception` | 76 → 94 | 7.20 → 3.08 | 14 → 17  | 1384 → 266          |
+
+#### Desktop
+
+| URL                        | Score    | LCP (s)     | TBT (ms) | WebP transfer (KiB) |
+| -------------------------- | -------- | ----------- | -------- | ------------------- |
+| `/`                        | 97 → 92  | 1.21 → 1.89 | 0 → 0    | 4630 → 1526         |
+| `/about`                   | 86 → 99  | 2.57 → 1.03 | 0 → 0    | 3628 → 872          |
+| `/products`                | 81 → 93  | 3.40 → 1.70 | 0 → 0    | 4203 → 836          |
+| `/contact`                 | 98 → 100 | 1.16 → 0.53 | 0 → 0    | 322 → 59            |
+| `/designs/living-room`     | 90 → 99  | 2.07 → 1.03 | 0 → 0    | 2279 → 492          |
+| `/designs/master-bedroom`  | 87 → 98  | 2.53 → 1.13 | 0 → 0    | 3001 → 608          |
+| `/designs/hotel-reception` | 95 → 99  | 1.50 → 0.99 | 0 → 0    | 1738 → 449          |
+
+WebP transfer fell by 67–82% across the two viewports. The homepage transferred
+roughly two-thirds fewer image bytes. Its mobile LCP was slower in both pairs
+(7.28 → 7.43 s and 7.28 → 8.07 s). The desktop rerun measured 1.89 s for both
+exports.
+
+Browser checks covered all seven pages at both viewport sizes with normal and
+reduced motion, including hero scene selection, the product dialog, and desktop
+magnification. The export kept 384 original files and the catalogue PDF
+byte-identical. All 1,771 derivative URLs referenced by the exported pages
+resolved. Local Wrangler preview served immutable imported derivatives and
+revalidating public derivatives.
 
 ### Check cache behavior
 

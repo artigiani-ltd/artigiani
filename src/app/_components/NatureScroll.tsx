@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { observeScroll } from "./SmoothScroll";
 
 export function NatureScroll({ children }: { children: ReactNode }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -17,13 +18,11 @@ export function NatureScroll({ children }: { children: ReactNode }) {
     const motion = window.matchMedia(
       "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
     );
-    let frame: number | null = null;
     let pinTop = 0;
     let scrollDistance = 0;
     let textTravel = 0;
 
     function updatePosition() {
-      frame = null;
       if (!track || !copy || !motion.matches) return;
       const progress = Math.max(
         0,
@@ -36,15 +35,8 @@ export function NatureScroll({ children }: { children: ReactNode }) {
       if (copy.style.transform !== transform) copy.style.transform = transform;
     }
 
-    function scheduleUpdate() {
-      if (frame === null) frame = window.requestAnimationFrame(updatePosition);
-    }
-
     function resetScroll() {
       if (!track || !panel || !copy) return;
-      window.removeEventListener("scroll", scheduleUpdate);
-      if (frame !== null) window.cancelAnimationFrame(frame);
-      frame = null;
       track.style.height = "";
       panel.style.position = "";
       panel.style.top = "";
@@ -70,8 +62,9 @@ export function NatureScroll({ children }: { children: ReactNode }) {
       track.style.height = `${panel.offsetHeight + scrollDistance}px`;
       panel.style.top = `${pinTop}px`;
       updatePosition();
-      window.addEventListener("scroll", scheduleUpdate, { passive: true });
     }
+
+    const stopObserving = observeScroll(track, updatePosition);
 
     const observer = new ResizeObserver(configureScroll);
     observer.observe(panel);
@@ -81,6 +74,7 @@ export function NatureScroll({ children }: { children: ReactNode }) {
     motion.addEventListener("change", configureScroll);
 
     return () => {
+      stopObserving();
       observer.disconnect();
       window.removeEventListener("resize", configureScroll);
       motion.removeEventListener("change", configureScroll);

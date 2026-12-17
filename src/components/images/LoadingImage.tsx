@@ -2,6 +2,7 @@
 
 import Image, { type ImageProps } from "next/image";
 import { useState } from "react";
+import imageLoader from "@/app/image-loader";
 
 export function LoadingImage(props: ImageProps) {
   const { src } = props;
@@ -36,6 +37,12 @@ function ImageWithSkeleton({
   return (
     <Image
       {...props}
+      loader={
+        process.env.PAGES_EXPORT === "true" && imageData && !props.loader
+          ? ({ src, width }) =>
+              imageLoader({ src, width: Math.min(width, imageData.width) })
+          : props.loader
+      }
       alt={alt}
       data-image-loading={isLoading ? "" : undefined}
       style={{

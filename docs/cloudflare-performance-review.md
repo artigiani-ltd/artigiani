@@ -1,9 +1,10 @@
 # Cloudflare performance review — 11 December 2026
 
 The app remains a static Cloudflare Pages export with one inquiry Function.
-No paid infrastructure or project dependencies were added. The strongest remaining
-loading opportunity is smaller display-image files; that experiment is deferred
-at the owner's request. Original files and lossless display encoding are unchanged.
+No paid infrastructure or project dependencies were added. This review measured
+lossless display images. A [follow-up compression trial](cloudflare-pages.md#display-image-compression)
+reduced WebP transfer by 67–82% in local tests while preserving the originals.
+Homepage mobile LCP was slower in both comparisons.
 
 ## Scope and conditions
 
@@ -127,10 +128,6 @@ not tested, and no verification emails were sent.
 
 ## Remaining work
 
-- Trial display-image compression later, using the explicit
-  [compression TODO](cloudflare-pages.md#performance-todo-evaluate-display-image-compression).
-  High-quality compression is not pixel-identical. Preserve original HD files and
-  compare texture, grain, transparency, and details before adopting it.
 - Review Web Analytics field data after enough real visits. The Pages beacon is
   configured and present in published HTML; this review does not establish a
   field Core Web Vitals baseline.

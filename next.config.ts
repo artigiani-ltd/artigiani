@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const isPagesBuild = process.env.BUILD_TARGET === "cloudflare-pages";
 
 const nextConfig: NextConfig = {
-  ...(isPagesBuild && { output: "export" }),
+  ...(isPagesBuild && { output: "export", env: { PAGES_EXPORT: "true" } }),
   experimental: {
     agentUpgrade: "security",
     turbopackFileSystemCacheForDev: false,
