@@ -11,6 +11,7 @@ import { createHash, randomUUID } from "node:crypto";
 import path from "node:path";
 import sharp from "sharp";
 import {
+  drawingFolders,
   pagesImagePath,
   pagesImageVersion,
 } from "../src/app/pages-image-path.mjs";
@@ -25,7 +26,6 @@ const widths = [
 async function imageSources(directory) {
   const files = [];
   for (const entry of await readdir(directory, { withFileTypes: true })) {
-    if (entry.name === "_images") continue;
     const filename = path.join(directory, entry.name);
     if (entry.isDirectory()) files.push(...(await imageSources(filename)));
     else if (/\.(png|jpe?g|webp|avif)$/i.test(entry.name)) files.push(filename);
@@ -34,7 +34,18 @@ async function imageSources(directory) {
 }
 
 export async function generateImages() {
-  const sources = await imageSources(output);
+  const media = path.join(output, "_next", "static", "media");
+  const sources = await imageSources(media);
+  // Product dialogs construct public drawing URLs at runtime.
+  for (const folder of Object.values(drawingFolders)) {
+    const directory = path.join(
+      output,
+      "images",
+      "Artissimo_asset_library",
+      folder,
+    );
+    sources.push(...(await imageSources(directory)));
+  }
   let generated = 0;
   let cacheHits = 0;
   let encoded = 0;
@@ -62,7 +73,11 @@ export async function generateImages() {
         hash,
       );
       await mkdir(cache, { recursive: true });
-      for (const requested of new Set([...widths, width])) {
+      // Static imports expose their intrinsic width to LoadingImage. Public URLs do not.
+      const targets = source.startsWith(media + path.sep)
+        ? new Set(widths.map((size) => Math.min(size, width)))
+        : widths;
+      for (const requested of targets) {
         const actual = Math.min(requested, width);
         const cached = path.join(cache, `${actual}.webp`);
         if (!pending.has(cached)) {

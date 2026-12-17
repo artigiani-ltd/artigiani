@@ -2,16 +2,10 @@ import { CatalogueLink } from "../../_components/CatalogueLink";
 import { LoadingImage } from "@/components/images/LoadingImage";
 import { useEffect, useRef, useState, type TransitionEvent } from "react";
 import type { compositionFamilies } from "../../constants/compositions";
+import { drawingFolders } from "../../pages-image-path.mjs";
 import type { CatalogueComposition } from "../constants/catalogue-compositions";
 
 type CompositionFamily = (typeof compositionFamilies)[number];
-
-const assetFolders: Record<CompositionFamily["slug"], string> = {
-  flower: "Flower",
-  wave: "Wave",
-  "wave-cluster": "Wave cluster",
-  "rain-drops": "Rain drops",
-};
 
 export type ProductSelection = {
   family: Pick<
@@ -37,7 +31,7 @@ export function ProductDetailDialog({
   >("opening");
   const { family, piece } = product;
   const title = `${family.name} ${piece.number}`;
-  const assetFolder = assetFolders[family.slug];
+  const assetFolder = drawingFolders[family.slug];
   const drawingName = `${assetFolder.replaceAll(" ", "_")}_${piece.number}.png`;
   const drawingSrc = `/images/Artissimo_asset_library/${encodeURIComponent(assetFolder)}/${drawingName}`;
   const emailSubject = encodeURIComponent(`Artissimo 100 — ${title} inquiry`);
