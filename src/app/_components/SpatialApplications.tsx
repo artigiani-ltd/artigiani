@@ -64,9 +64,6 @@ export function SpatialApplications() {
                           }
                         />
                       </div>
-                      <figcaption className="collection-heading mt-2 text-left text-xl leading-snug text-background/80 italic md:text-2xl">
-                        {photo.caption}
-                      </figcaption>
                     </figure>
                   );
                 })}

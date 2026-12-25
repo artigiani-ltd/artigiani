@@ -25,7 +25,7 @@ export function CollectionIntro() {
             <span className="block">Collection</span>
           </h2>
           <div className="mx-auto mt-6 max-w-72 space-y-4 text-body md:mx-0 md:mt-7 md:max-w-[26vw]">
-            <p>
+            <p className="text-center md:text-left">
               Artissimo 100 is a system of carved modules in seasoned wood. Four
               designs, each shown as a plate: the piece, its compositions, and
               the rooms it lives in.

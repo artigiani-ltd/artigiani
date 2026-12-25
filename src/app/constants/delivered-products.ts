@@ -10,28 +10,22 @@ import waveOverall from "../../../public/images/Wave 3rd/wave-overall.jpg";
 import waveSide from "../../../public/images/Wave 3rd/wave-side.jpeg";
 
 function productPhotos(
-  [closeUpImage, overallImage, sideImage]: readonly [
-    StaticImageData,
-    StaticImageData,
-    StaticImageData,
-  ],
-  [closeUp, overall, side]: readonly [string, string, string],
+  closeUpImage: StaticImageData,
+  overallImage: StaticImageData,
+  sideImage: StaticImageData,
 ) {
   return {
     closeUp: {
       src: closeUpImage,
       view: "close-up",
-      caption: closeUp,
     },
     overall: {
       src: overallImage,
       view: "overall view",
-      caption: overall,
     },
     side: {
       src: sideImage,
       view: "side view",
-      caption: side,
     },
   };
 }
@@ -39,35 +33,14 @@ function productPhotos(
 export const deliveredProducts = [
   {
     name: "Squares",
-    photos: productPhotos(
-      [squareCloseUp, squareOverall, squareSide],
-      [
-        "Entryway view framed through timber doors.",
-        "Twin wave reliefs in close-up.",
-        "The carving seen from the side.",
-      ],
-    ),
+    photos: productPhotos(squareCloseUp, squareOverall, squareSide),
   },
   {
     name: "Rectangle",
-    photos: productPhotos(
-      [rectangleCloseUp, rectangleOverall, rectangleSide],
-      [
-        "Flowing grooves in close-up.",
-        "Three panels against dark slats.",
-        "Flowing grooves in close-up.",
-      ],
-    ),
+    photos: productPhotos(rectangleCloseUp, rectangleOverall, rectangleSide),
   },
   {
     name: "Wave",
-    photos: productPhotos(
-      [waveCloseUp, waveOverall, waveSide],
-      [
-        "Layered wood curves with fine inlaid rims.",
-        "Sculpted wood waves framing circular cutouts.",
-        "A view of the rippled profile.",
-      ],
-    ),
+    photos: productPhotos(waveCloseUp, waveOverall, waveSide),
   },
 ];

@@ -240,8 +240,8 @@ body {
   grid-area: 1 / 1;
   margin: 0;
   color: var(--foreground);
-  /* Keep slower letter reveals within their artwork's scene window. */
-  animation: var(--art-animation) var(--hero-duration) ease-in-out infinite;
+  /* Fade the entire caption independently of the staggered letter entrances. */
+  animation: var(--caption-exit) var(--hero-duration) linear infinite;
 }
 
 .hero-caption-line {
@@ -304,6 +304,7 @@ body {
 [data-scene="intro"] {
   --art-animation: hero-art-intro;
   --caption-animation: hero-caption-intro;
+  --caption-exit: hero-caption-intro-exit;
   --scene-indicator-animation: hero-indicator-intro;
   --scene-fill-timing: linear(0.0741, 1 31.25%, 0 97.5%, 0.0741);
 }
@@ -311,20 +312,25 @@ body {
 [data-scene="nature"] {
   --art-animation: hero-art-nature;
   --caption-animation: hero-caption-nature;
+  --caption-exit: hero-caption-nature-exit;
   --scene-indicator-animation: hero-indicator-nature;
   --scene-fill-timing: linear(0 31.25%, 1 59.375%, 1);
 }
 
 .hero-caption[data-scene="nature"] {
-  /* Let the last letter finish fading before the scene crossfade ends. */
   --hero-letter-stagger: 0.05s;
 }
 
 [data-scene="final"] {
   --art-animation: hero-art-final;
   --caption-animation: hero-caption-final;
+  --caption-exit: hero-caption-final-exit;
   --scene-indicator-animation: hero-indicator-final;
   --scene-fill-timing: linear(0 59.375%, 1 97.5%, 1);
+}
+
+.hero-caption[data-scene="final"] {
+  --hero-letter-stagger: 0.075s;
 }
 
 .hero-progress {
@@ -445,12 +451,23 @@ body {
   }
 }
 
-@keyframes hero-caption-nature {
+@keyframes hero-caption-intro-exit {
   0%,
-  37.916667% {
+  28% {
+    opacity: 1;
+  }
+  30%,
+  100% {
     opacity: 0;
   }
-  39.916667%,
+}
+
+@keyframes hero-caption-nature-exit {
+  0%,
+  33.75% {
+    opacity: 0;
+  }
+  37.916667%,
   55.5% {
     opacity: 1;
   }
@@ -460,12 +477,12 @@ body {
   }
 }
 
-@keyframes hero-caption-final {
+@keyframes hero-caption-final-exit {
   0%,
-  66.041667% {
+  61.875% {
     opacity: 0;
   }
-  68.041667%,
+  66.041667%,
   90% {
     opacity: 1;
   }
@@ -475,16 +492,39 @@ body {
   }
 }
 
+@keyframes hero-caption-nature {
+  0%,
+  37.916667% {
+    opacity: 0;
+  }
+  39.916667%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-caption-final {
+  0%,
+  66.041667% {
+    opacity: 0;
+  }
+  68.041667%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Reset the delayed intro letters while their parent is hidden between loops. */
 @keyframes hero-caption-intro-first {
   0%,
   8.333333% {
     opacity: 0;
   }
   10.333333%,
-  28% {
+  30% {
     opacity: 1;
   }
-  30%,
+  31%,
   100% {
     opacity: 0;
   }
@@ -496,10 +536,10 @@ body {
     opacity: 0;
   }
   6.166667%,
-  28% {
+  30% {
     opacity: 1;
   }
-  30%,
+  31%,
   100% {
     opacity: 0;
   }
