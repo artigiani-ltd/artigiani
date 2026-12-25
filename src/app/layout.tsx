@@ -12,6 +12,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${interDisplay.variable} ${beauRivage.variable} ${editorial.variable} scroll-pt-[calc(var(--navbar-height)+1.5rem)]`}
     >
       <body>

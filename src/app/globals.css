@@ -41,6 +41,7 @@ img[data-image-loading].object-contain {
   p,
   figcaption {
     text-align: justify;
+    text-wrap: pretty;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -181,7 +182,10 @@ figure:nth-child(3n) > [data-reveal][data-motion] {
   --text-page-title: clamp(3rem, 6vw, 5.5rem);
   --text-section-title: clamp(2.25rem, 4vw, 3.5rem);
   --text-item-title: clamp(1.25rem, 2vw, 1.5rem);
-  --text-body: clamp(1rem, 1.25vw, 1.125rem);
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.625;
+  --text-design-story: clamp(1.25rem, 0.875rem + 0.6vw, 1.5rem);
+  --text-design-story--line-height: 1.6;
 }
 
 body {

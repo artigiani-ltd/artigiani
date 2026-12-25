@@ -33,7 +33,7 @@ export function NatureInterior() {
         >
           Walls in Motion
         </h2>
-        <p className="mt-3 max-w-xl text-body leading-relaxed text-pretty">
+        <p className="mt-3 max-w-xl text-body">
           Undulating wall sculptures in natural seasoned wood, composed for your
           own interiors.
         </p>

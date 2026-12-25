@@ -51,7 +51,7 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
       onPointerLeave={() => {
         lastPointerPosition.current = null;
       }}
-      className="mt-9 grid scroll-mt-[calc(var(--navbar-height)+1.5rem)] gap-6 md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-end md:gap-x-[6.5%]"
+      className="mt-9 grid scroll-mt-[calc(var(--navbar-height)+1.5rem)] gap-6 motion-safe:animate-[fade-in_900ms_ease-out_120ms_backwards] md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-end md:gap-x-[6.5%]"
     >
       <div>
         {families.map((family, index) => {
@@ -127,9 +127,9 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
                   <p className="mt-1.5 text-left font-(family-name:--font-editorial) text-lg leading-tight italic">
                     {family.inspiration}
                   </p>
-                  <p className="mt-3 max-w-md text-left text-sm leading-relaxed">
+                  <p className="mt-3 max-w-md text-body">
                     {family.description} The design family includes{" "}
-                    {family.count} modular compositions.
+                    {family.count} modular&nbsp;compositions.
                   </p>
                   <a
                     href={`#${family.slug}`}

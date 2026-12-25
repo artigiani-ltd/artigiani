@@ -6,11 +6,16 @@ import { collectionHeading, editorial } from "../constants/fonts";
 export function CollectionIntro() {
   return (
     <section
-      id="gallery"
       aria-labelledby="collection-intro-title"
-      className="scroll-mt-24 px-(--page-gutter) py-16 text-background md:py-[8.6vw]"
+      className="px-(--page-gutter) py-16 text-background md:py-[8.6vw]"
     >
-      <div className="mx-auto grid max-w-296 items-center gap-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:gap-[clamp(2.5rem,7vw,8rem)]">
+      <div className="relative mx-auto grid max-w-296 items-center gap-12 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1fr)] md:gap-[clamp(2.5rem,7vw,8rem)]">
+        {/* Aim slightly above center while keeping the heading below the navbar on short screens. */}
+        <span
+          id="gallery"
+          aria-hidden="true"
+          className="absolute top-[min(50%,calc(var(--eye-line)-var(--navbar-height)-1.5rem))] scroll-mt-(--eye-line) [--eye-line:calc(46dvh+0.54*var(--navbar-height))]"
+        />
         <div data-reveal className="text-center md:text-left">
           <h2
             id="collection-intro-title"
@@ -19,11 +24,11 @@ export function CollectionIntro() {
             <span className="block">The</span>
             <span className="block">Collection</span>
           </h2>
-          <div className="mx-auto mt-6 max-w-72 space-y-4 text-xs leading-relaxed [&_p]:text-center md:mx-0 md:mt-7 md:max-w-[26vw] md:[&_p]:text-justify md:text-[clamp(0.6875rem,1vw,0.875rem)] md:leading-snug">
-            <p>Artissimo 100 is a system of carved modules in seasoned wood.</p>
+          <div className="mx-auto mt-6 max-w-72 space-y-4 text-body md:mx-0 md:mt-7 md:max-w-[26vw]">
             <p>
-              Four designs, each shown as a plate: the piece, its compositions,
-              and the rooms it lives in.
+              Artissimo 100 is a system of carved modules in seasoned wood. Four
+              designs, each shown as a plate: the piece, its compositions, and
+              the rooms it lives in.
             </p>
           </div>
           <Link

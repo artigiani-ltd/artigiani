@@ -99,7 +99,7 @@ export function InquiryForm() {
       >
         Start a conversation
       </h2>
-      <p className="mt-5 max-w-md text-sm leading-relaxed text-background/75">
+      <p className="mt-5 max-w-md text-body text-background/75">
         Tell us about your project, or ask us about a piece from the collection.
       </p>
       <form
@@ -228,7 +228,7 @@ export function InquiryForm() {
         <p
           role={status === "error" ? "alert" : "status"}
           aria-live={status === "error" ? "assertive" : "polite"}
-          className="mt-5 text-sm leading-relaxed text-background/75"
+          className="mt-5 text-body text-background/75"
         >
           {message}
         </p>

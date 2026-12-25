@@ -16,7 +16,7 @@ export function AtelierFooter({ light = false }: { light?: boolean }) {
           >
             Artigiani
           </Link>
-          <p className="mt-5 text-xs text-(--footer-muted) md:text-sm">
+          <p className="mt-5 text-body text-(--footer-muted)">
             Italian Architectural &amp; Sculptural Wall Art
           </p>
           <address className="mt-9 text-xs leading-relaxed not-italic text-(--footer-muted) md:mt-[3vw]">

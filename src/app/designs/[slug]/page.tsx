@@ -106,44 +106,30 @@ export default async function DesignPage({
                 {design.storyTitle}
               </h2>
               <p
-                className={`max-w-sm text-sm leading-relaxed ${hasEditorialLayout ? "md:max-w-none" : ""}`}
+                className={`max-w-sm text-body ${hasEditorialLayout ? "md:max-w-none" : ""}`}
               >
                 {design.summary}
               </p>
             </div>
 
-            <div className="mt-10 grid items-start gap-8 md:mt-[6vw] md:grid-cols-[1.55fr_0.95fr] md:gap-[6%]">
+            <div className="mt-10 grid items-start gap-8 text-design-story md:mt-[6vw] lg:grid-cols-[1.55fr_0.95fr] lg:gap-x-[6%]">
               <figure>
                 <ArtworkImage
                   src={design.conceptImage ?? design.perspectiveImage}
                   alt={design.conceptAlt ?? design.perspectiveAlt}
-                  sizes="(min-width: 768px) 51vw, calc(100vw - 48px)"
+                  sizes="(min-width: 1024px) 51vw, calc(100vw - 48px)"
                   className={
                     hasEditorialLayout ? "aspect-[1.4/1]" : "aspect-3/2"
                   }
                 />
-                {design.conceptImage && (
-                  <figcaption className="mt-4 text-[10px] uppercase">
-                    Fig. 01 —{" "}
-                    {hasEditorialLayout
-                      ? "Original architectural concept sketch"
-                      : "Architectural concept sketch"}
-                  </figcaption>
-                )}
               </figure>
-              <div
-                data-reveal
-                className={`space-y-7 text-sm md:pt-3 ${hasEditorialLayout ? "leading-[1.65] md:space-y-[3vw] md:text-[clamp(1rem,1.6vw,1.75rem)]" : "leading-[1.8] md:text-base"}`}
-              >
+              <div data-reveal className="space-y-6 lg:pt-3">
                 {design.paragraphs.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
-            <p
-              data-reveal
-              className={`mt-10 text-sm leading-[1.8] md:mt-12 ${hasEditorialLayout ? "md:text-[clamp(1rem,1.5vw,1.625rem)]" : ""}`}
-            >
+            <p data-reveal className="mt-6 text-design-story lg:mt-12">
               {design.closing}
             </p>
 
@@ -170,9 +156,7 @@ export default async function DesignPage({
               >
                 Bespoke Architectural Commissions
               </h2>
-              <p
-                className={`mt-4 max-w-xl text-sm leading-relaxed text-linen ${hasEditorialLayout ? "md:text-[clamp(0.875rem,1.25vw,1.25rem)]" : ""}`}
-              >
+              <p className="mt-4 max-w-xl text-body text-linen">
                 {hasEditorialLayout ? (
                   <>
                     Every <em>Artissimo 100</em> installation is custom-scaled

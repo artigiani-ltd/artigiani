@@ -26,28 +26,24 @@ export function ArchitecturalDetails({
     {
       image: perspectiveImage,
       alt: perspectiveAlt,
-      caption: "Interior perspective",
       position: "",
       wide: false,
     },
     {
       image,
       alt: imageAlt,
-      caption: "Architectural composition",
       position: "",
       wide: true,
     },
     {
       image,
       alt: `Detail of the ${title.toLowerCase()} wall composition.`,
-      caption: "Sculptural detail · cropped view",
       position: "[&_img]:object-top",
       wide: true,
     },
     {
       image: perspectiveImage,
       alt: `Detail from the ${title.toLowerCase()} interior perspective.`,
-      caption: "Material detail · cropped view",
       position: "[&_img]:object-right",
       wide: false,
     },
@@ -71,7 +67,7 @@ export function ArchitecturalDetails({
           &amp; Perspectives
         </h2>
         <p
-          className={`max-w-sm text-xs leading-relaxed ${suppliedViews ? "md:max-w-none md:text-[clamp(0.75rem,1.1vw,1.125rem)]" : ""}`}
+          className={`max-w-sm text-body ${suppliedViews ? "md:max-w-none" : ""}`}
         >
           {description ??
             "Close studies of sculptural craftsmanship and the interplay between form, light, and space."}
@@ -81,10 +77,7 @@ export function ArchitecturalDetails({
         className={`grid grid-cols-1 ${suppliedViews ? "gap-x-6 gap-y-9 sm:grid-cols-[1fr_1.2fr_1fr] sm:gap-x-[2.6%] sm:gap-y-[3.5vw]" : "gap-6 sm:grid-cols-3 sm:gap-5"}`}
       >
         {views.map((view) => (
-          <figure
-            key={view.caption}
-            className={view.wide ? "sm:col-span-2" : ""}
-          >
+          <figure key={view.alt} className={view.wide ? "sm:col-span-2" : ""}>
             <ArtworkImage
               src={view.image}
               alt={view.alt}
@@ -96,12 +89,6 @@ export function ArchitecturalDetails({
                   : "(min-width: 640px) 29vw, calc(100vw - 48px)"
               }
             />
-            <figcaption
-              data-reveal
-              className="mt-3 text-[10px] leading-relaxed tracking-wider text-linen uppercase"
-            >
-              {view.caption}
-            </figcaption>
           </figure>
         ))}
       </div>

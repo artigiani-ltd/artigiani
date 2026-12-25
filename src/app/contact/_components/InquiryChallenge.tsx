@@ -80,7 +80,7 @@ export function InquiryChallenge({
       )}
       <div ref={container} />
       {(!sitekey || failed) && (
-        <p role="alert" className="text-sm leading-relaxed text-background/75">
+        <p role="alert" className="text-body text-background/75">
           Verification is unavailable. Please reload the page, or email or call
           us directly.
         </p>

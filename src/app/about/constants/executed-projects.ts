@@ -120,16 +120,16 @@ export const executedProjects = [
     location: "Dubai, United Arab Emirates",
     photos: [
       {
-        src: samadDubai3,
-        alt: "Timber balconies overlooking the dining room",
-      },
-      {
         src: samadDubai1,
-        alt: "Brick arch and hanging lantern behind a brass vessel",
+        alt: "Arched entry and carved wooden screen",
       },
       {
         src: samadDubai2,
-        alt: "Arched entry beside a tiled wall and carved wooden screen",
+        alt: "Timber balconies above the dining room",
+      },
+      {
+        src: samadDubai3,
+        alt: "Stained glass window with wood seating",
       },
     ],
   },

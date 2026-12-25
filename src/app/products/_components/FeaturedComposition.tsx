@@ -57,7 +57,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
         <p className="mt-3 text-center font-[family-name:var(--font-editorial)] text-xl text-[#705427] italic md:text-2xl">
           {family.inspiration}
         </p>
-        <p className="mx-auto mt-4 max-w-md text-center text-base leading-relaxed md:text-lg">
+        <p className="mx-auto mt-4 max-w-md text-body">
           {family.description} The design family includes {family.count} modular
           compositions.
         </p>
@@ -83,7 +83,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
               {title}
             </h4>
           </div>
-          <p className="max-w-md text-left text-base leading-relaxed min-[480px]:justify-self-end md:text-lg">
+          <p className="max-w-md text-body min-[480px]:justify-self-end">
             {description}
           </p>
         </header>

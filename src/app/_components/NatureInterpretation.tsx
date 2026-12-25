@@ -42,11 +42,7 @@ export function NatureInterpretation() {
             </ScrollParallax>
           </div>
           <div className="md:col-start-1 md:row-start-1 md:self-stretch">
-            <p
-              data-nature-copy
-              data-reveal-step
-              className="text-body leading-relaxed"
-            >
+            <p data-nature-copy data-reveal-step className="text-body">
               Nature continues to inspire humanity with an infinite variety of
               forms and colours, and so does “Artissimo 100”. Inspired by the
               beautiful undulating organic shapes and forms of Water, Sand,
@@ -80,7 +76,7 @@ export function NatureInterpretation() {
                 </figure>
               ))}
             </div>
-            <p data-reveal-step className="text-body leading-relaxed">
+            <p data-reveal-step className="text-body">
               Artissimo 100 is formed by a collection of modules, designed to be
               harmoniously and precisely joined together, offering you a great
               opportunity to rebuild the splendid motifs of nature in a modern
