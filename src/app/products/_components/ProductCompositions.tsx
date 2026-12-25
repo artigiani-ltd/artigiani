@@ -24,11 +24,11 @@ export function ProductCompositions() {
           >
             <div className="mx-auto max-w-7xl">
               <FeaturedComposition family={family} />
-              <div className="mt-10 border-t border-[#705427]/20 pt-5 md:mt-14 md:pt-6">
-                <h4 className="text-center text-xs tracking-[0.12em] text-[#705427] uppercase">
-                  More from the {family.name} collection
+              <div className="mt-10 border-t border-[#705427]/20 md:mt-14">
+                <h4 className="py-8 text-center text-xs tracking-[0.12em] text-[#705427] uppercase md:py-10">
+                  The {family.name} collection
                 </h4>
-                <div className="mt-5 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+                <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
                   {catalogueCompositions[family.slug].map((piece) => {
                     const title = `${family.name} ${piece.number}`;
 
