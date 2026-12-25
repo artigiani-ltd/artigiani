@@ -23,13 +23,10 @@ export function ProjectsGallery() {
         {executedProjects.map((project) => {
           const { name, location, photos } = project;
           const isDubaiProject = location === "Dubai, United Arab Emirates";
-          const hasPortraitPair =
-            "layout" in project && project.layout === "landscape-and-portraits";
+          const layout = "layout" in project ? project.layout : undefined;
           const gridColumns = isDubaiProject
             ? "grid-cols-3 gap-4"
-            : hasPortraitPair
-              ? "grid-cols-2 gap-8 md:grid-cols-[minmax(0,3.1fr)_repeat(2,minmax(0,1fr))]"
-              : "grid-cols-2 gap-8";
+            : "grid-cols-2 gap-8";
 
           return (
             <section
@@ -50,46 +47,28 @@ export function ProjectsGallery() {
               <div className={`grid ${gridColumns} md:gap-14 lg:gap-16`}>
                 {photos.map((photo, index) => {
                   const { src, alt } = photo;
-                  const frameAspectRatio =
-                    "frameAspectRatio" in photo
-                      ? photo.frameAspectRatio
-                      : undefined;
+                  const crop =
+                    "cropClassName" in photo ? photo.cropClassName : "";
                   const isLead = !isDubaiProject && index === 0;
-                  const isSecondaryLandscape = hasPortraitPair && index === 1;
-                  const isPortrait = hasPortraitPair && index > 1;
                   const imageAspect =
                     isLead || src.width >= src.height
                       ? "h-auto"
-                      : isPortrait
-                        ? "h-auto object-cover md:aspect-[160/279]"
+                      : layout === "portrait-pair"
+                        ? "aspect-[9/16] object-cover"
                         : "aspect-[4/5] object-cover";
 
                   return (
                     <figure
                       key={src.src}
                       data-reveal
-                      className={
-                        isLead
-                          ? "col-span-full"
-                          : isSecondaryLandscape
-                            ? "col-span-full md:col-span-1"
-                            : undefined
-                      }
+                      className={isLead ? "col-span-full" : "overflow-clip"}
                     >
                       <LoadingImage
                         src={src}
-                        alt=""
-                        className={`w-full ${frameAspectRatio ? "h-auto object-cover" : imageAspect}`}
-                        style={
-                          frameAspectRatio
-                            ? { aspectRatio: frameAspectRatio }
-                            : undefined
-                        }
+                        alt={alt}
+                        className={`w-full ${imageAspect} ${crop}`}
                         sizes={isLead ? galleryWidth : `auto, ${galleryWidth}`}
                       />
-                      <figcaption className="mt-2 text-left text-base leading-relaxed text-linen md:text-lg">
-                        {alt}.
-                      </figcaption>
                     </figure>
                   );
                 })}
