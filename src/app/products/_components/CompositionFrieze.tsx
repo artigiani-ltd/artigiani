@@ -24,7 +24,7 @@ export function CompositionFrieze() {
       >
         {compositionCount} compositions
       </h2>
-      <p className="mt-3 px-6 text-center text-base leading-relaxed md:text-lg">
+      <p className="mt-3 px-6 text-center text-body">
         <span lang="it">Ogni elemento viene selezionato e rifinito a mano</span>
         <br />
         <span className="text-background/75 italic">

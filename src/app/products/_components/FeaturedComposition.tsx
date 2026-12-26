@@ -12,7 +12,7 @@ const smallImageSizes =
   "(min-width: 1467px) 290px, (min-width: 768px) calc(21.825vw - 30px), (min-width: 640px) calc(25vw - 42px), calc(50vw - 38px)";
 
 function InstallationView({
-  view: { image, caption, position, detail },
+  view: { image, caption, position, scale },
   wide = false,
 }: {
   view: CompositionView;
@@ -28,8 +28,8 @@ function InstallationView({
           alt=""
           fill
           sizes={wide ? wideImageSizes : smallImageSizes}
-          className={detail ? "scale-150 object-cover" : "object-cover"}
-          style={{ objectPosition: position, transformOrigin: position }}
+          className="object-cover"
+          style={{ objectPosition: position, transformOrigin: position, scale }}
         />
       </div>
       <figcaption>{caption}</figcaption>
@@ -38,10 +38,8 @@ function InstallationView({
 }
 
 export function FeaturedComposition({ family }: { family: CompositionFamily }) {
-  const { piece, artwork, views, inspirationAlt, description, finish } =
+  const { artwork, artworkCaption, views, inspirationAlt, description } =
     featuredDesigns[family.slug];
-  const title = `${family.name} No. ${piece.number}`;
-  const emailSubject = encodeURIComponent(`Artissimo 100 — ${title} inquiry`);
 
   return (
     <>
@@ -57,7 +55,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
         <p className="mt-3 text-center font-[family-name:var(--font-editorial)] text-xl text-[#705427] italic md:text-2xl">
           {family.inspiration}
         </p>
-        <p className="mx-auto mt-4 max-w-md text-center text-base leading-relaxed md:text-lg">
+        <p className="mx-auto mt-4 max-w-md text-center text-body">
           {family.description} The design family includes {family.count} modular
           compositions.
         </p>
@@ -74,16 +72,16 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
       </div>
 
       <div className="mt-14 md:mt-24">
-        <header className="grid gap-4 border-t border-[#705427]/25 pt-5 min-[480px]:grid-cols-[1fr_1.6fr] min-[480px]:items-end min-[480px]:gap-x-6 md:gap-x-8 md:pt-7">
-          <div>
-            <p className="text-left text-xs tracking-[0.22em] text-[#705427] uppercase">
-              Featured composition
-            </p>
-            <h4 className="mt-2 font-[family-name:var(--font-editorial)] text-[clamp(2.25rem,3.8vw,3.75rem)] leading-none italic">
-              {title}
-            </h4>
-          </div>
-          <p className="max-w-md text-left text-base leading-relaxed min-[480px]:justify-self-end md:text-lg">
+        <header className="grid gap-4 border-t border-[#705427]/25 pt-5 min-[480px]:grid-cols-[auto_1fr] min-[480px]:items-end min-[480px]:gap-x-6 md:gap-x-8 md:pt-7">
+          <h4>
+            <span className="block text-xs tracking-[0.16em] text-[#705427] uppercase">
+              Design Gallery
+            </span>
+            <span className="mt-2 block font-[family-name:var(--font-editorial)] text-[clamp(2rem,3.3vw,2.75rem)] leading-none italic">
+              {family.name}
+            </span>
+          </h4>
+          <p className="max-w-md text-body min-[480px]:justify-self-end">
             {description}
           </p>
         </header>
@@ -93,61 +91,19 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
             <div className="relative aspect-square bg-background/5">
               <LoadingImage
                 src={artwork}
-                alt={`${title} carved in wood`}
+                alt={`${family.name} relief carved in wood`}
                 fill
                 sizes={wideImageSizes}
                 className="object-contain"
               />
             </div>
+            {artworkCaption && <figcaption>{artworkCaption}</figcaption>}
           </figure>
           <div className="grid grid-cols-2 gap-7 sm:gap-10">
             <InstallationView view={views[0]} wide />
-            <figure>
-              <div className="relative aspect-square bg-white">
-                <LoadingImage
-                  src={piece.image}
-                  alt={`${title} composition drawing`}
-                  fill
-                  sizes={smallImageSizes}
-                  className="object-contain p-[10%] mix-blend-multiply"
-                />
-              </div>
-              <figcaption>The composition drawing</figcaption>
-            </figure>
             <InstallationView view={views[1]} />
+            <InstallationView view={views[2]} />
           </div>
-        </div>
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t border-[#705427]/25 pt-5 md:mt-10 md:gap-x-12">
-          <dl className="flex flex-wrap gap-x-8 gap-y-4 text-sm md:gap-x-12">
-            <div>
-              <dt className="mb-1 text-xs tracking-[0.16em] uppercase">Size</dt>
-              <dd>
-                {piece.millimeters} mm · {piece.inches} in
-              </dd>
-            </div>
-            {finish && (
-              <div>
-                <dt className="mb-1 text-xs tracking-[0.16em] uppercase">
-                  Finish
-                </dt>
-                <dd>{finish}</dd>
-              </div>
-            )}
-            <div>
-              <dt className="mb-1 text-xs tracking-[0.16em] uppercase">
-                Price
-              </dt>
-              <dd>On request</dd>
-            </div>
-          </dl>
-          <a
-            href={`mailto:info@artigiani.design?subject=${emailSubject}`}
-            aria-label={`Inquire about ${title}`}
-            className="inline-flex min-h-11 items-center bg-[#302116] px-6 text-center text-xs font-semibold tracking-[0.12em] text-foreground uppercase hover:bg-[#705427] focus-visible:outline-2 focus-visible:outline-offset-4"
-          >
-            Inquire about this piece
-          </a>
         </div>
       </div>
     </>

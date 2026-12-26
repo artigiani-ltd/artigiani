@@ -30,7 +30,7 @@ export function DesignGallery() {
         >
           Our Designs
         </h2>
-        <p className="mx-auto mt-7 max-w-xl text-center text-sm leading-relaxed text-[#606060]">
+        <p className="mx-auto mt-7 max-w-xl text-center text-body text-[#606060]">
           We invite you to be inspired by the endless compositions offered by
           “Artissimo 100” and to let your imagination explore the vast
           possibilities of creating a luxurious representation of nature,
@@ -79,7 +79,7 @@ export function DesignGallery() {
               <h3 className="collection-heading text-[clamp(1.75rem,3.4vw,3rem)] leading-[1.05] tracking-normal!">
                 {design.title}
               </h3>
-              <p className="mt-4 max-w-xs text-sm leading-normal text-[#4f4b45] md:mt-5 md:text-[clamp(0.6875rem,1.17vw,1rem)]">
+              <p className="mt-4 max-w-xs text-body text-[#4f4b45] md:mt-5">
                 {design.description}
               </p>
               <Link

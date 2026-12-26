@@ -31,8 +31,9 @@ import waveCluster6d from "../../../../public/images/catalogue/wave-cluster-6d.w
 import waveCluster6e from "../../../../public/images/catalogue/wave-cluster-6e.webp";
 import waveCluster6f from "../../../../public/images/catalogue/wave-cluster-6f.webp";
 import waveCluster6h from "../../../../public/images/catalogue/wave-cluster-6h.webp";
+import wave4b from "../../../../public/images/wave-4b-drawing.webp";
+import rainDrops4 from "../../../../public/images/rain-drops-4-drawing.webp";
 import { compositionFamilies } from "../../constants/compositions";
-import { featuredDesigns } from "./featured-designs";
 
 export type CatalogueComposition = {
   number: string;
@@ -183,7 +184,13 @@ export const catalogueCompositions: Record<
       millimeters: "5316 × 3599",
       inches: "209.3 × 141.7",
     },
-    { ...featuredDesigns.wave.piece, number: "4b", cataloguePage: 4 },
+    {
+      number: "4b",
+      image: wave4b,
+      cataloguePage: 4,
+      millimeters: "3515 × 2415",
+      inches: "138.4 × 95.08",
+    },
     {
       number: "5a",
       image: wave5a,
@@ -238,6 +245,11 @@ export const catalogueCompositions: Record<
   ],
   "rain-drops": [
     ...compositionFamilies[3].pieces,
-    featuredDesigns["rain-drops"].piece,
+    {
+      number: "4",
+      image: rainDrops4,
+      millimeters: "2730 × 1800",
+      inches: "107.5 × 70.87",
+    },
   ],
 };

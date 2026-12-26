@@ -18,7 +18,7 @@ export function SpatialApplications() {
         </h2>
         <p
           data-reveal
-          className="max-w-lg self-end text-body leading-relaxed md:justify-self-end"
+          className="max-w-lg self-end text-body md:justify-self-end"
         >
           See three Artissimo designs installed in interiors, with close-ups of
           the carved surfaces and side views that show their depth.
@@ -64,9 +64,6 @@ export function SpatialApplications() {
                           }
                         />
                       </div>
-                      <figcaption className="collection-heading mt-2 text-left text-xl leading-snug text-background/80 italic md:text-2xl">
-                        {photo.caption}
-                      </figcaption>
                     </figure>
                   );
                 })}

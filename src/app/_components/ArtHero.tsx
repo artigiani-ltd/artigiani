@@ -31,7 +31,7 @@ export function ArtHero() {
               src={image}
               alt=""
               loading="eager"
-              fetchPriority={id === "intro" ? "high" : "low"}
+              fetchPriority={id === "nature" ? "low" : "high"}
               sizes="(max-width: 1023px) calc(90vw - 100px), (max-width: 1919px) 48vw, 60vw"
               draggable={false}
             />

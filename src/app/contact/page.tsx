@@ -50,7 +50,7 @@ export default function ContactPage() {
               </h1>
             </div>
             <div className="max-w-md">
-              <p className="text-base leading-relaxed text-background/75">
+              <p className="text-body text-background/75">
                 A piece you love. A space you’re imagining. Let’s find a
                 composition that brings it to life.
               </p>
@@ -88,7 +88,7 @@ export default function ContactPage() {
                 <h2 id="contact-details-title" className="sr-only">
                   Contact details
                 </h2>
-                <div className="grid gap-6 text-sm leading-relaxed sm:grid-cols-2">
+                <div className="grid gap-6 text-body sm:grid-cols-2">
                   <div>
                     <h3 className="mb-3 text-[0.625rem] tracking-[0.16em] uppercase">
                       Italy

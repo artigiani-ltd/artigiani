@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import type { designs } from "../../constants/designs";
-import livingRoomPerspective from "../../../../public/images/residence.webp";
 import bedroomPerspective from "../../../../public/images/bedroom-side.webp";
 import receptionPerspective from "../../../../public/images/wave-gallery.webp";
 import receptionFront from "../../../../public/images/hotel-reception-front.webp";
@@ -20,7 +19,6 @@ type DesignSlug = (typeof designs)[number]["slug"];
 export type ArchitecturalView = {
   image: StaticImageData;
   alt: string;
-  caption: string;
   wide: boolean;
   position?: string;
   zoomOnHover?: boolean;
@@ -34,12 +32,10 @@ type DesignDetail = {
   summary: string;
   paragraphs: readonly string[];
   closing: string;
-  perspectiveImage: StaticImageData;
-  perspectiveAlt: string;
-  conceptImage?: StaticImageData;
-  conceptAlt?: string;
-  detailsDescription?: string;
-  views?: readonly ArchitecturalView[];
+  conceptImage: StaticImageData;
+  conceptAlt: string;
+  detailsDescription: string;
+  views: readonly ArchitecturalView[];
 };
 
 export const designDetails: Record<DesignSlug, DesignDetail> = {
@@ -66,31 +62,24 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
         // Screenshot crop preserves the reference angle until the original render is supplied.
         image: livingRoomCrest,
         alt: "Angled view of the sculptural mahogany crest above the dining table on the marble wall.",
-        caption: 'Fig. 02 — Sculptural crest ("Stemma")',
         wide: false,
       },
       {
         image: livingRoomPartition,
         alt: "Four hand-sculpted mahogany panels in the low partition above the sofa.",
-        caption: "Fig. 03 — Low partition elevation in hand-sculpted mahogany",
         wide: true,
       },
       {
         image: livingRoomRelief,
         alt: "Angled detail of the flowing mahogany relief and timber grain.",
-        caption: "Fig. 04 — Relief texture & timber grain detail",
         wide: true,
       },
       {
         image: livingRoomDialogue,
         alt: "Living room seating beside the adjoining marble dining space.",
-        caption: "Fig. 05 — Living & dining spatial dialogue",
         wide: false,
       },
     ],
-    perspectiveImage: livingRoomPerspective,
-    perspectiveAlt:
-      "An angled view of the living room’s sculptural mahogany panels.",
   },
   "master-bedroom": {
     pageTitle: "Master Bedroom",
@@ -105,25 +94,21 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
       {
         image: bedroomMirrorCrown,
         alt: "Angled view of the sculpted walnut mirror crown on a green wall above a matching armchair.",
-        caption: "Fig. 02 — Sculpted mirror crown",
         wide: false,
       },
       {
         image: bedroomPerspective,
         alt: "Master suite perspective showing the ascending walnut headboard relief and sculpted mirror crown.",
-        caption: "Fig. 03 — Suite perspective: headboard relief & mirror crown",
         wide: true,
       },
       {
         image: bedroomFront,
         alt: "Front elevation of the flowing Canaletto walnut relief above the bed and bedside lamps.",
-        caption: "Fig. 04 — Ascending headboard relief",
         wide: true,
       },
       {
         image: bedroomPerspective,
         alt: "Cropped suite view showing the walnut mirror crown beside the bed and green seating.",
-        caption: "Fig. 05 — Mirror crown & architectural suite dialogue",
         wide: false,
         position: "[&_img]:object-[35%_center]",
       },
@@ -137,9 +122,6 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
     ],
     closing:
       "Within this layered interior, the warm sculptural language is echoed in the adjoining space, drawing the bedroom into a continuous conversation between art, materials, and everyday living.",
-    perspectiveImage: bedroomPerspective,
-    perspectiveAlt:
-      "A master bedroom with walnut wave panels and a flower-shaped mirror.",
   },
   "hotel-reception": {
     pageTitle: "Hotel Reception",
@@ -163,20 +145,17 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
       {
         image: receptionSide,
         alt: "Side elevation of the light ash relief above a sculptural golden brass reception counter.",
-        caption: "Fig. 02 — Reception elevation",
         wide: false,
       },
       {
         image: receptionFront,
         alt: "Hotel hall and lounge with a monumental ash wood composition on white marble behind the golden reception counter.",
-        caption: "Fig. 03 — Hotel hall & lounge perspective",
         position: "[&_img]:object-bottom",
         wide: true,
       },
       {
         image: receptionFront,
         alt: "Closer view of the monumental vertical light ash wood composition and veined white marble.",
-        caption: "Fig. 04 — Monumental vertical composition in light ash wood",
         position: "[&_img]:object-top [&_img]:scale-150",
         zoomOnHover: false,
         wide: true,
@@ -184,12 +163,8 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
       {
         image: receptionPerspective,
         alt: "Detail of flowing sculpted ash timber, its relief shadows, and the brass counter below.",
-        caption: "Fig. 05 — Sculptural timber detail",
         wide: false,
       },
     ],
-    perspectiveImage: receptionFront,
-    perspectiveAlt:
-      "A sculptural wave installation on marble above a gold reception desk.",
   },
 };

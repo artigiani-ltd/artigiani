@@ -24,7 +24,7 @@ export function ArtissimoCollection() {
         >
           The Artissimo 100 Collection
         </h2>
-        <p className="mx-auto mt-7 max-w-xl text-center text-sm leading-relaxed">
+        <p className="mx-auto mt-7 max-w-xl text-center text-body">
           Modular configurations available in standard dimensions or
           commissioned to your exact architectural specifications.
         </p>

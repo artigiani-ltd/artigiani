@@ -43,7 +43,7 @@ export default function ProductsPage() {
             className="px-(--page-gutter) py-12 md:pt-14 md:pb-20"
           >
             <div>
-              <div className="grid gap-4 md:grid-cols-[1.15fr_1fr] md:items-end md:gap-[6.5%]">
+              <div className="grid gap-4 motion-safe:animate-[fade-in_700ms_ease-out_backwards] md:grid-cols-[1.15fr_1fr] md:items-end md:gap-[6.5%]">
                 <div>
                   <p className="text-xs tracking-[0.08em] uppercase">
                     Products
@@ -55,7 +55,7 @@ export default function ProductsPage() {
                     Compositions
                   </h1>
                 </div>
-                <p className="max-w-xs text-left text-sm leading-snug text-background/75 md:justify-self-end md:text-right">
+                <p className="max-w-xs text-body text-background/75 md:justify-self-end">
                   The Artissimo 100 collection includes{" "}
                   {compositionFamilies.reduce(
                     (total, family) => total + family.count,
@@ -99,7 +99,7 @@ export default function ProductsPage() {
               Made for your space.
             </h2>
             <div data-reveal>
-              <p className="max-w-lg text-base leading-relaxed text-background/75">
+              <p className="max-w-lg text-body text-background/75">
                 Choose a standard composition or discuss a configuration
                 tailored to your architectural specifications.
               </p>

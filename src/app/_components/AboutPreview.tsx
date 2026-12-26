@@ -52,7 +52,7 @@ export function AboutPreview() {
             <h3 className="font-sans text-lg leading-snug font-semibold text-balance">
               From Architecture to&nbsp;Art
             </h3>
-            <div className="mt-3 space-y-5 text-base leading-normal text-pretty text-background/80">
+            <div className="mt-3 space-y-5 text-body text-background/80">
               <p>
                 He brings over four decades of experience in architecture and
                 design to his art, drawing on his multicultural&nbsp;heritage.

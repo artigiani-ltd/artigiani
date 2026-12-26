@@ -1,17 +1,19 @@
 ﻿import type { StaticImageData } from "next/image";
 import bedroomSide from "../../../../public/images/bedroom-side.webp";
 import flowerMain from "../../../../public/images/Featured Compositions/flower-main.jpeg";
-import hotelSide from "../../../../public/images/hotel-reception-side.webp";
-import mirrorCrown from "../../../../public/images/master-bedroom-mirror-crown.jpg";
-import rainDropsDrawing from "../../../../public/images/rain-drops-4-drawing.webp";
-import rainDrops1 from "../../../../public/images/Featured Compositions/raindrops-1.jpg";
+import flower4cDiningRoom from "../../../../public/images/flower4c-dining-room.jpeg";
+import flower4cFlatlay from "../../../../public/images/flower4c-flatlay.jpeg";
+import rainDropsSquare from "../../../../public/images/Featured Compositions/rain-drops-1-visualization.webp";
+import rainDropsEntryway from "../../../../public/images/raindrops-1-entryway.jpeg";
 import rainDrops2 from "../../../../public/images/Featured Compositions/raindrops-2.jpg";
 import rainDropsMain from "../../../../public/images/Featured Compositions/raindrops-main.jpeg";
-import waveDrawing from "../../../../public/images/wave-4b-drawing.webp";
+import livingRoom from "../../../../public/images/living-room.webp";
+import deliveredWave from "../../../../public/images/Wave 3rd/wave-overall.jpg";
+import deliveredWaveSide from "../../../../public/images/Wave 3rd/wave-side.jpg";
 import wave1 from "../../../../public/images/Featured Compositions/wave-1.jpeg";
+import wave1bFlatlay from "../../../../public/images/wave1b-flatlay.jpeg";
 import waveMain from "../../../../public/images/Featured Compositions/wave-main.jpeg";
 import waveCluster1 from "../../../../public/images/Featured Compositions/wave-cluster-1.jpeg";
-import waveCluster2 from "../../../../public/images/Featured Compositions/wave-cluster-2.jpeg";
 import waveClusterMain from "../../../../public/images/Featured Compositions/wave-cluster-main.jpeg";
 import { compositionFamilies } from "../../constants/compositions";
 
@@ -19,21 +21,15 @@ type ArtworkPhoto = {
   image: StaticImageData;
   caption: string;
   position?: string;
-  detail?: boolean;
+  scale?: number;
 };
 
 type FeaturedDesign = {
-  piece: {
-    number: string;
-    image: StaticImageData;
-    millimeters: string;
-    inches: string;
-  };
   inspirationAlt: string;
   description: string;
-  finish?: string;
   artwork: StaticImageData;
-  views: readonly [ArtworkPhoto, ArtworkPhoto];
+  artworkCaption?: string;
+  views: readonly [ArtworkPhoto, ArtworkPhoto, ArtworkPhoto];
 };
 
 export const featuredDesigns: Record<
@@ -41,73 +37,65 @@ export const featuredDesigns: Record<
   FeaturedDesign
 > = {
   flower: {
-    piece: compositionFamilies[0].pieces[0],
     inspirationAlt: "A pale pink water lily on a still pond",
     description:
-      "Carved petals radiate from a clustered center, forming a layered wood relief.",
+      "Pairs of carved petals form a ring in Flower 1a. In Flower 4c, the tips curl outward around an open center.",
     artwork: flowerMain,
     views: [
+      { image: flower4cDiningRoom, caption: "Flower 4c in the dining room" },
+      { image: flower4cFlatlay, caption: "Flower 4c flatlay" },
       {
         image: bedroomSide,
-        caption: "Flower relief in an interior",
-        position: "center 60%",
+        caption: "Flower 1a in the master bedroom",
+        position: "40% 70%",
+        scale: 1.65,
       },
-      { image: mirrorCrown, caption: "Flower mirror crown up close" },
     ],
   },
   wave: {
-    piece: {
-      number: "4B",
-      image: waveDrawing,
-      millimeters: "3515 × 2415",
-      inches: "138.4 × 95.08",
-    },
     inspirationAlt: "A wave washing over ridged sand",
     description:
-      "A vertical relief carved in light ash, with sweeping curves set against white marble and brass.",
-    finish: "Light ash",
+      "Wave 4b rises vertically above a reception desk. In the living room, four square panels carry the curves across the wall.",
     artwork: waveMain,
     views: [
-      { image: wave1, caption: "Installed artwork, front view" },
-      { image: hotelSide, caption: "Installed artwork, side view" },
+      { image: livingRoom, caption: "Wave panels in the living room" },
+      { image: wave1, caption: "Wave 4b at reception" },
+      { image: wave1bFlatlay, caption: "Wave 1b flatlay" },
     ],
   },
   "wave-cluster": {
-    piece: compositionFamilies[2].pieces[0],
     inspirationAlt: "Young green leaves curling as they unfurl",
     description:
-      "Two wave forms meet in a compact composition, with curved edges brought into relief by the grain of the wood.",
+      "Two curves meet at the center of Wave Cluster 1b. The wider panel repeats the curves in vertical rows.",
     artwork: waveClusterMain,
     views: [
       {
-        image: waveCluster1,
-        caption: "Wave Cluster relief in an interior",
+        image: deliveredWave,
+        caption: "Carved Wave panel from a delivered project",
       },
+      { image: waveCluster1, caption: "Wave Cluster 1b" },
       {
-        image: waveCluster2,
-        caption: "Wave Cluster relief from the side",
+        image: deliveredWaveSide,
+        caption: "Wave panel above a console",
+        position: "center 25%",
       },
     ],
   },
   "rain-drops": {
-    piece: {
-      number: "4",
-      image: rainDropsDrawing,
-      millimeters: "2730 × 1800",
-      inches: "107.5 × 70.87",
-    },
     inspirationAlt: "Dewdrops gathered on the petals of a flower bud",
     description:
-      "Rounded modules gather in a diamond-shaped arrangement, with open space between the carved forms.",
-    artwork: rainDropsMain,
+      "Staggered rows of carved drops form a square in Rain Drops 1. In Rain Drops 4, the rows taper to a diamond.",
+    artwork: rainDropsSquare,
+    artworkCaption: "Rain Drops 1",
     views: [
       {
-        image: rainDrops1,
-        caption: "Rain Drops relief in an interior",
+        image: rainDropsEntryway,
+        caption: "Rain Drops 1 in an entryway",
       },
+      { image: rainDropsMain, caption: "Rain Drops 4" },
       {
         image: rainDrops2,
-        caption: "Rain Drops relief from the side",
+        caption: "Rain Drops 4 from the side",
       },
     ],
   },

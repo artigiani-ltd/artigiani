@@ -45,7 +45,7 @@ export default function AboutPage() {
               influenced by two rich artistic and architectural traditions,
               shaping his unique approach to design.
             </p>
-            <div className="mx-auto mt-14 grid max-w-5xl gap-10 text-sm leading-relaxed text-linen md:mt-20 md:grid-cols-3 md:gap-[6%]">
+            <div className="mx-auto mt-14 grid max-w-5xl gap-10 text-body text-linen md:mt-20 md:grid-cols-3 md:gap-[6%]">
               <section data-reveal aria-labelledby="education-title">
                 <h2
                   id="education-title"

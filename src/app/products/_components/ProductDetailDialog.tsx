@@ -152,7 +152,7 @@ export function ProductDetailDialog({
             </h2>
             <p
               id="product-detail-description"
-              className="mt-5 max-w-sm text-sm leading-relaxed text-background/75"
+              className="mt-5 max-w-sm text-body text-background/75"
             >
               {family.inspiration}. A modular composition from the Artissimo 100
               collection, designed to become part of your architecture.
