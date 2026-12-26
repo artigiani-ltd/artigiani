@@ -7,6 +7,7 @@ interface Turnstile {
   render: (
     container: HTMLElement,
     options: {
+      language: string;
       sitekey: string;
       action: string;
       theme: "dark";
@@ -20,10 +21,12 @@ interface Turnstile {
 }
 
 export function InquiryChallenge({
+  it,
   onTokenChange,
   attempt,
 }: {
   onTokenChange: (token: string) => void;
+  it: boolean;
   attempt: number;
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -52,6 +55,7 @@ export function InquiryChallenge({
     const turnstile = (window as Window & { turnstile?: Turnstile }).turnstile;
     if (!ready || !sitekey || !container.current || !turnstile) return;
     const id = turnstile.render(container.current, {
+      language: it ? "it" : "en",
       sitekey,
       action: "inquiry",
       theme: "dark",
@@ -67,7 +71,7 @@ export function InquiryChallenge({
       },
     });
     return () => turnstile.remove(id);
-  }, [ready, sitekey, onTokenChange, attempt]);
+  }, [it, ready, sitekey, onTokenChange, attempt]);
 
   return (
     <div className="min-h-[65px] min-w-0 sm:col-span-2">
@@ -81,8 +85,9 @@ export function InquiryChallenge({
       <div ref={container} />
       {(!sitekey || failed) && (
         <p role="alert" className="text-body text-background/75">
-          Verification is unavailable. Please reload the page, or email or call
-          us directly.
+          {it
+            ? "Verifica non disponibile. Ricarica la pagina oppure contattaci per email o per telefono."
+            : "Verification is unavailable. Please reload the page, or email or call us directly."}
         </p>
       )}
     </div>

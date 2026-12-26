@@ -1,11 +1,11 @@
 import { LoadingImage } from "@/components/images/LoadingImage";
 import { editorial } from "../../constants/fonts";
-import { executedProjects } from "../constants/executed-projects";
+import { getExecutedProjects } from "../constants/executed-projects";
 
 const galleryWidth =
   "(min-width: 64rem) min(calc(87.3vw - 6rem), 70rem), (min-width: 48rem) calc(87.3vw - 4rem), calc(100vw - 5rem)";
 
-export function ProjectsGallery() {
+export function ProjectsGallery({ it }: { it: boolean }) {
   return (
     <section
       aria-labelledby="projects-title"
@@ -16,13 +16,15 @@ export function ProjectsGallery() {
         data-reveal
         className="collection-heading text-section-title text-gold"
       >
-        Top Executed Projects
+        {it ? "Principali progetti realizzati" : "Top Executed Projects"}
       </h2>
 
       <div className="mt-10 space-y-12 md:mt-14 md:space-y-16">
-        {executedProjects.map((project) => {
+        {getExecutedProjects(it).map((project) => {
           const { name, location, photos } = project;
-          const isDubaiProject = location === "Dubai, United Arab Emirates";
+          const isDubaiProject =
+            location ===
+            (it ? "Dubai, Emirati Arabi Uniti" : "Dubai, United Arab Emirates");
           const layout = "layout" in project ? project.layout : undefined;
           const gridColumns = isDubaiProject
             ? "grid-cols-3 gap-4"

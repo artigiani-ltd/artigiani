@@ -1,12 +1,14 @@
+import { pagePath } from "../constants/routes";
+import Link from "next/link";
 import { CatalogueLink } from "./CatalogueLink";
-import { compositionFamilies } from "../constants/compositions";
+import { getCompositionFamilies } from "../constants/compositions";
 import { editorial } from "../constants/fonts";
 import { ArtworkImage } from "./ArtworkImage";
 
 const catalogueLinkClassName =
   "inline-flex min-h-11 items-center text-xs uppercase underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4";
 
-export function ArtissimoCollection() {
+export function ArtissimoCollection({ it }: { it: boolean }) {
   return (
     <section
       id="products"
@@ -17,26 +19,34 @@ export function ArtissimoCollection() {
         data-reveal
         className="mx-auto mb-14 max-w-3xl text-center md:mb-[6vw]"
       >
-        <p className="text-xs uppercase text-center">Various compositions</p>
+        <p className="text-xs uppercase text-center">
+          {it ? "Le diverse composizioni" : "Various compositions"}
+        </p>
         <h2
           id="compositions-title"
           className="collection-heading mt-8 text-section-title leading-tight text-background"
         >
-          The Artissimo 100 Collection
+          {it ? "La collezione Artissimo 100" : "The Artissimo 100 Collection"}
         </h2>
         <p className="mx-auto mt-7 max-w-xl text-center text-body">
-          Modular configurations available in standard dimensions or
-          commissioned to your exact architectural specifications.
+          {it
+            ? "Le configurazioni modulari sono disponibili in dimensioni standard o su commissione, secondo le specifiche esatte del tuo progetto architettonico."
+            : "Modular configurations available in standard dimensions or commissioned to your exact architectural specifications."}
         </p>
         <CatalogueLink
-          label="View all compositions in the catalogue"
+          it={it}
+          label={
+            it
+              ? "Sfoglia tutte le composizioni nel catalogo"
+              : "View all compositions in the catalogue"
+          }
           className="mt-7 inline-flex min-h-11 items-center border border-[#7c5f2d] px-5 text-[10px] tracking-widest text-[#7c5f2d] uppercase transition-colors hover:bg-[#7c5f2d] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
         >
-          View all compositions
+          {it ? "Scopri tutte le composizioni" : "View all compositions"}
         </CatalogueLink>
       </div>
       <div>
-        {compositionFamilies.map((family, index) => (
+        {getCompositionFamilies(it).map((family, index) => (
           <div
             key={family.name}
             className="grid gap-7 border-t border-[#7c5f2d] py-10 md:grid-cols-[1.6fr_3fr] md:gap-[3vw] md:py-[4.5vw]"
@@ -48,17 +58,29 @@ export function ArtissimoCollection() {
               <h3
                 className={`${editorial.className} mt-2 text-[clamp(2.25rem,4.5vw,4rem)] leading-none text-background`}
               >
-                {family.name}
+                <Link
+                  className="underline-offset-4 hover:underline"
+                  href={pagePath(family.slug, it)}
+                >
+                  {family.name} ↗
+                </Link>
               </h3>
               <p className={`${editorial.className} mt-3 text-xl`}>
                 {family.inspiration}
               </p>
               <CatalogueLink
+                it={it}
                 page={family.cataloguePage}
-                label={`View all ${family.count} ${family.name} compositions`}
+                label={
+                  it
+                    ? `Scopri tutte le ${family.count} composizioni della serie ${family.name}`
+                    : `View all ${family.count} ${family.name} compositions`
+                }
                 className={`mt-5 md:mt-[3.5vw] ${catalogueLinkClassName}`}
               >
-                View all {family.count} {family.name} compositions&nbsp;→
+                {it
+                  ? `Scopri tutte le ${family.count} composizioni della serie ${family.name} →`
+                  : `View all ${family.count} ${family.name} compositions →`}
               </CatalogueLink>
             </div>
             <div className="grid grid-cols-1 gap-x-5 gap-y-8 min-[480px]:grid-cols-3 md:gap-x-[2vw]">
@@ -67,7 +89,11 @@ export function ArtissimoCollection() {
                   <ArtworkImage
                     zoomOnHover={false}
                     src={piece.image}
-                    alt={`${family.name} composition ${piece.number.toUpperCase()} — catalogue drawing`}
+                    alt={
+                      it
+                        ? `Disegno di catalogo della composizione ${family.name} ${piece.number.toUpperCase()}`
+                        : `${family.name} composition ${piece.number.toUpperCase()} — catalogue drawing`
+                    }
                     className="aspect-square border border-[#7c5f2d] bg-white [&_img]:p-[8%]"
                     fit="contain"
                     sizes="(min-width: 768px) 19vw, (min-width: 480px) 29vw, calc(100vw - 48px)"
@@ -77,17 +103,26 @@ export function ArtissimoCollection() {
                     className="mt-4 text-xs leading-relaxed tracking-[0.08em]"
                   >
                     <h4 className="font-semibold uppercase">
-                      No. {piece.number}
+                      {it ? "N." : "No."} {piece.number}
                     </h4>
                     <p className="mt-2">{piece.millimeters} mm</p>
-                    <p className="mt-1">{piece.inches} in</p>
-                    <p className="mt-2">Price on request</p>
+                    <p className="mt-1">
+                      {it ? piece.inches.replaceAll(".", ",") : piece.inches}{" "}
+                      {it ? "pollici" : "in"}
+                    </p>
+                    <p className="mt-2">
+                      {it ? "Prezzo su richiesta" : "Price on request"}
+                    </p>
                     <a
-                      href={`mailto:info@artigiani.design?subject=${encodeURIComponent(`Artissimo 100 inquiry — ${family.name} ${piece.number}`)}`}
-                      aria-label={`Inquire about ${family.name} composition ${piece.number}`}
+                      href={`mailto:info@artigiani.design?subject=${encodeURIComponent(`${it ? "Richiesta di informazioni su Artissimo 100" : "Artissimo 100 inquiry"} — ${family.name} ${piece.number}`)}`}
+                      aria-label={
+                        it
+                          ? `Chiedi informazioni sulla composizione ${family.name} ${piece.number}`
+                          : `Inquire about ${family.name} composition ${piece.number}`
+                      }
                       className={`mt-2 ${catalogueLinkClassName}`}
                     >
-                      Inquire
+                      {it ? "Richiedi informazioni" : "Inquire"}
                     </a>
                   </figcaption>
                 </figure>

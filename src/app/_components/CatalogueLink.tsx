@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 type CatalogueLinkProps = {
+  it: boolean;
   page?: number;
   download?: boolean;
   label: string;
@@ -9,6 +10,7 @@ type CatalogueLinkProps = {
 };
 
 export function CatalogueLink({
+  it,
   page,
   download = false,
   label,
@@ -23,7 +25,9 @@ export function CatalogueLink({
       target={download ? undefined : "_blank"}
       rel={download ? undefined : "noopener noreferrer"}
       aria-label={
-        download ? `${label} (PDF)` : `${label} (PDF, opens in a new tab)`
+        download
+          ? `${label} (PDF)`
+          : `${label} (PDF, ${it ? "si apre in una nuova scheda" : "opens in a new tab"})`
       }
       className={className}
     >

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { compositionFamilies } from "../constants/compositions";
 import { LoadingImage } from "@/components/images/LoadingImage";
 import waveDesign from "../../../public/images/about-us-wave-design.jpg";
 import { AtelierFooter } from "../_components/AtelierFooter";
@@ -6,31 +6,10 @@ import { ScrollReveal } from "../_components/ScrollReveal";
 import { collectionHeading } from "../constants/fonts";
 import { InquiryForm } from "./_components/InquiryForm";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Artigiani",
-  description:
-    "Contact Artigiani for collection details, sculptural wall art, and architectural project inquiries. Find our email, telephone numbers, and Italian address.",
-  alternates: { canonical: "/contact" },
-  openGraph: {
-    type: "website",
-    siteName: "Artigiani",
-    title: "Contact Us | Artigiani",
-    description:
-      "A conversation about sculptural wall art for your space. Get in touch with Artigiani.",
-    url: "/contact",
-    images: [{ url: "/images/about-us-wave-design.jpg" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Contact Us | Artigiani",
-    images: ["/images/about-us-wave-design.jpg"],
-  },
-};
-
 const contactLinkClassName =
   "inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4";
 
-export default function ContactPage() {
+export function ContactPage({ it }: { it: boolean }) {
   return (
     <div
       className={`${collectionHeading.variable} bg-foreground text-background`}
@@ -43,16 +22,17 @@ export default function ContactPage() {
           <header className="grid gap-8 border-b border-background/20 pb-10 md:grid-cols-2 md:items-end md:gap-[10%] md:pb-14">
             <div>
               <p className="mb-5 text-xs tracking-[0.18em] uppercase">
-                Get in touch
+                {it ? "Contatti" : "Get in touch"}
               </p>
               <h1 className="collection-heading text-[clamp(4rem,8vw,8rem)] leading-[0.9]">
-                Contact us.
+                {it ? "Contattaci." : "Contact us."}
               </h1>
             </div>
             <div className="max-w-md">
               <p className="text-body text-background/75">
-                A piece you love. A space you’re imagining. Let’s find a
-                composition that brings it to life.
+                {it
+                  ? "Un’opera che ami. Uno spazio che immagini. Troviamo insieme la composizione che gli dia vita."
+                  : "A piece you love. A space you’re imagining. Let’s find a composition that brings it to life."}
               </p>
               <a
                 href="mailto:info@artigiani.design"
@@ -70,7 +50,11 @@ export default function ContactPage() {
               <figure>
                 <LoadingImage
                   src={waveDesign}
-                  alt="Sculptural wooden wave panels displayed in a residential interior"
+                  alt={
+                    it
+                      ? "Pannelli in legno scolpiti a onde in un interno residenziale"
+                      : "Sculptural wooden wave panels displayed in a residential interior"
+                  }
                   loading="eager"
                   fetchPriority="high"
                   className="aspect-4/3 w-full object-cover"
@@ -78,7 +62,7 @@ export default function ContactPage() {
                 />
                 <figcaption className="mt-4 flex justify-between gap-4 text-[0.625rem] tracking-[0.14em] uppercase">
                   <span>Artissimo 100</span>
-                  <span>Wave design</span>
+                  <span>{it ? "Motivo Wave" : "Wave design"}</span>
                 </figcaption>
               </figure>
               <section
@@ -86,23 +70,23 @@ export default function ContactPage() {
                 className="mt-9 border-t border-background/20 pt-6"
               >
                 <h2 id="contact-details-title" className="sr-only">
-                  Contact details
+                  {it ? "Recapiti" : "Contact details"}
                 </h2>
                 <div className="grid gap-6 text-body sm:grid-cols-2">
                   <div>
                     <h3 className="mb-3 text-[0.625rem] tracking-[0.16em] uppercase">
-                      Italy
+                      {it ? "Italia" : "Italy"}
                     </h3>
                     <address className="not-italic text-background/75">
                       Piazza Roma 4<br />
                       36078 Valdagno (Vicenza)
                       <br />
-                      Italy
+                      {it ? "Italia" : "Italy"}
                     </address>
                   </div>
                   <div className="flex flex-col items-start">
                     <h3 className="mb-1 text-[0.625rem] tracking-[0.16em] uppercase">
-                      Telephone
+                      {it ? "Telefono" : "Telephone"}
                     </h3>
                     <a
                       href="tel:+393924697875"
@@ -120,10 +104,16 @@ export default function ContactPage() {
                 </div>
               </section>
             </div>
-            <InquiryForm />
+            <InquiryForm
+              artworks={compositionFamilies.map(({ slug, name }) => ({
+                slug,
+                name,
+              }))}
+              it={it}
+            />
           </div>
         </main>
-        <AtelierFooter />
+        <AtelierFooter it={it} />
       </ScrollReveal>
     </div>
   );

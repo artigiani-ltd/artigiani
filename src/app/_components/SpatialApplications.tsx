@@ -1,7 +1,7 @@
 import { LoadingImage } from "@/components/images/LoadingImage";
-import { deliveredProducts } from "../constants/delivered-products";
+import { getDeliveredProducts } from "../constants/delivered-products";
 
-export function SpatialApplications() {
+export function SpatialApplications({ it }: { it: boolean }) {
   return (
     <section
       aria-labelledby="places-title"
@@ -13,19 +13,20 @@ export function SpatialApplications() {
           data-reveal
           className="collection-heading text-section-title leading-none"
         >
-          Delivered
-          <br className="hidden md:block" /> Products
+          {it ? "Opere" : "Delivered"}
+          <br className="hidden md:block" /> {it ? "realizzate" : "Products"}
         </h2>
         <p
           data-reveal
           className="max-w-lg self-end text-body md:justify-self-end"
         >
-          See three Artissimo designs installed in interiors, with close-ups of
-          the carved surfaces and side views that show their depth.
+          {it
+            ? "Scopri tre opere Artissimo installate in ambienti interni. I dettagli mostrano le superfici scolpite e le viste laterali mettono in risalto la profondità dei rilievi."
+            : "See three Artissimo designs installed in interiors, with close-ups of the carved surfaces and side views that show their depth."}
         </p>
       </div>
       <div className="grid gap-20 md:gap-32">
-        {deliveredProducts.map(({ name, photos }) => {
+        {getDeliveredProducts(it).map(({ name, photos }) => {
           const { overall, closeUp, side } = photos;
 
           return (
@@ -54,7 +55,11 @@ export function SpatialApplications() {
                       >
                         <LoadingImage
                           src={photo.src}
-                          alt={`${name} design, ${photo.view}`}
+                          alt={
+                            it
+                              ? `${name}, ${photo.view}`
+                              : `${name} design, ${photo.view}`
+                          }
                           fill
                           sizes={sizes}
                           className={

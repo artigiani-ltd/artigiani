@@ -10,6 +10,7 @@ import waveOverall from "../../../public/images/Wave 3rd/wave-overall.jpg";
 import waveSide from "../../../public/images/Wave 3rd/wave-side.jpeg";
 
 function productPhotos(
+  it: boolean,
   closeUpImage: StaticImageData,
   overallImage: StaticImageData,
   sideImage: StaticImageData,
@@ -17,30 +18,37 @@ function productPhotos(
   return {
     closeUp: {
       src: closeUpImage,
-      view: "close-up",
+      view: it ? "dettaglio" : "close-up",
     },
     overall: {
       src: overallImage,
-      view: "overall view",
+      view: it ? "vista d’insieme" : "overall view",
     },
     side: {
       src: sideImage,
-      view: "side view",
+      view: it ? "vista laterale" : "side view",
     },
   };
 }
 
-export const deliveredProducts = [
-  {
-    name: "Squares",
-    photos: productPhotos(squareCloseUp, squareOverall, squareSide),
-  },
-  {
-    name: "Rectangle",
-    photos: productPhotos(rectangleCloseUp, rectangleOverall, rectangleSide),
-  },
-  {
-    name: "Wave",
-    photos: productPhotos(waveCloseUp, waveOverall, waveSide),
-  },
-];
+export function getDeliveredProducts(it: boolean) {
+  return [
+    {
+      name: it ? "Quadrati" : "Squares",
+      photos: productPhotos(it, squareCloseUp, squareOverall, squareSide),
+    },
+    {
+      name: it ? "Rettangolo" : "Rectangle",
+      photos: productPhotos(
+        it,
+        rectangleCloseUp,
+        rectangleOverall,
+        rectangleSide,
+      ),
+    },
+    {
+      name: "Wave",
+      photos: productPhotos(it, waveCloseUp, waveOverall, waveSide),
+    },
+  ];
+}

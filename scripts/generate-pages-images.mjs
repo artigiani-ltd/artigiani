@@ -125,7 +125,9 @@ export async function generateImages() {
   await writeFile(
     path.join(output, "_headers"),
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n" +
-      (process.env.SITE_INDEXABLE === "false"
+      (process.env.SITE_INDEXABLE !== "true" ||
+      new URL(process.env.SITE_URL ?? "https://artigiani.design").origin !==
+        "https://artigiani.design"
         ? "  X-Robots-Tag: noindex\n"
         : "") +
       "/_next/static/*\n  Cache-Control: public, max-age=31536000, immutable\n" +

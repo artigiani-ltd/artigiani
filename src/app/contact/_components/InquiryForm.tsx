@@ -1,12 +1,19 @@
 "use client";
 
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { InquiryChallenge } from "./InquiryChallenge";
+import { italianInquiryError } from "../constants/inquiry-errors";
 
 const fieldClassName =
   "mt-2 w-full rounded-none border-b border-background/30 bg-transparent px-0 py-4 text-base text-background placeholder:text-background/55 disabled:cursor-not-allowed disabled:opacity-100";
 
-export function InquiryForm() {
+export function InquiryForm({
+  it,
+  artworks,
+}: {
+  it: boolean;
+  artworks: { name: string; slug: string }[];
+}) {
   const [status, setStatus] = useState<
     "idle" | "sending" | "success" | "error"
   >("idle");
@@ -14,6 +21,13 @@ export function InquiryForm() {
   const [challengeToken, setChallengeToken] = useState("");
   const [challengeAttempt, setChallengeAttempt] = useState(0);
   const attempt = useRef<{ fingerprint: string; id: string } | null>(null);
+  const subjectRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const artwork = new URLSearchParams(window.location.search).get("artwork");
+    const name = artworks.find((item) => item.slug === artwork)?.name;
+    if (name && subjectRef.current && !subjectRef.current.value)
+      subjectRef.current.value = "Artissimo 100 – " + name;
+  }, [artworks]);
   const sending = useRef(false);
 
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
@@ -22,7 +36,9 @@ export function InquiryForm() {
     if (!challengeToken) {
       setStatus("error");
       setMessage(
-        "Please complete the verification before sending your inquiry.",
+        it
+          ? "Completa la verifica prima di inviare la richiesta."
+          : "Please complete the verification before sending your inquiry.",
       );
       return;
     }
@@ -36,7 +52,9 @@ export function InquiryForm() {
     }
     sending.current = true;
     setStatus("sending");
-    setMessage("Sending your inquiry…");
+    setMessage(
+      it ? "Invio della richiesta in corso…" : "Sending your inquiry…",
+    );
     try {
       const response = await fetch("/api/inquiry", {
         method: "POST",
@@ -55,8 +73,12 @@ export function InquiryForm() {
           typeof result === "object" &&
           "error" in result &&
           typeof result.error === "string"
-            ? result.error
-            : "Your inquiry could not be submitted. Please try again.";
+            ? it
+              ? italianInquiryError(result.error)
+              : result.error
+            : it
+              ? "Invio non riuscito. Riprova."
+              : "Your inquiry could not be submitted. Please try again.";
         throw new Error(error);
       }
       if (
@@ -67,12 +89,16 @@ export function InquiryForm() {
         !result.messageId
       ) {
         throw new Error(
-          "We could not confirm your inquiry was accepted. Please try again.",
+          it
+            ? "Non è stato possibile confermare la ricezione. Riprova."
+            : "We could not confirm your inquiry was accepted. Please try again.",
         );
       }
       setStatus("success");
       setMessage(
-        "Thank you. Your inquiry has been accepted. We’ll be in touch.",
+        it
+          ? "Grazie, abbiamo ricevuto la tua richiesta. Ti ricontatteremo."
+          : "Thank you. Your inquiry has been accepted. We’ll be in touch.",
       );
       form.reset();
       attempt.current = null;
@@ -81,7 +107,9 @@ export function InquiryForm() {
       setMessage(
         error instanceof Error && error.name === "Error"
           ? error.message
-          : "We could not confirm your inquiry was accepted. Please retry with the same details.",
+          : it
+            ? "Non è stato possibile confermare la ricezione. Riprova con gli stessi dati."
+            : "We could not confirm your inquiry was accepted. Please retry with the same details.",
       );
     } finally {
       sending.current = false;
@@ -92,15 +120,19 @@ export function InquiryForm() {
 
   return (
     <section aria-labelledby="inquiry-title" className="lg:pt-2">
-      <p className="mb-5 text-xs tracking-[0.18em] uppercase">For your space</p>
+      <p className="mb-5 text-xs tracking-[0.18em] uppercase">
+        {it ? "Per il tuo spazio" : "For your space"}
+      </p>
       <h2
         id="inquiry-title"
         className="collection-heading text-section-title leading-none"
       >
-        Start a conversation
+        {it ? "Parliamone" : "Start a conversation"}
       </h2>
       <p className="mt-5 max-w-md text-body text-background/75">
-        Tell us about your project, or ask us about a piece from the collection.
+        {it
+          ? "Raccontaci il tuo progetto o chiedici informazioni su un’opera della collezione."
+          : "Tell us about your project, or ask us about a piece from the collection."}
       </p>
       <form
         onSubmit={submitInquiry}
@@ -111,9 +143,13 @@ export function InquiryForm() {
           disabled={status === "sending"}
           className="grid min-w-0 gap-x-7 gap-y-8 sm:grid-cols-2"
         >
-          <legend className="sr-only">Project inquiry</legend>
+          <legend className="sr-only">
+            {it ? "Richiesta di informazioni sul progetto" : "Project inquiry"}
+          </legend>
           <div hidden aria-hidden="true">
-            <label htmlFor="inquiry-website">Website</label>
+            <label htmlFor="inquiry-website">
+              {it ? "Sito web" : "Website"}
+            </label>
             <input
               id="inquiry-website"
               name="website"
@@ -127,7 +163,7 @@ export function InquiryForm() {
               htmlFor="inquiry-name"
               className="text-[0.625rem] tracking-[0.16em] uppercase"
             >
-              Your name
+              {it ? "Il tuo nome" : "Your name"}
             </label>
             <input
               id="inquiry-name"
@@ -136,7 +172,7 @@ export function InquiryForm() {
               type="text"
               autoComplete="name"
               required
-              placeholder="Full name"
+              placeholder={it ? "Nome e cognome" : "Full name"}
               className={fieldClassName}
             />
           </div>
@@ -145,7 +181,7 @@ export function InquiryForm() {
               htmlFor="inquiry-email"
               className="text-[0.625rem] tracking-[0.16em] uppercase"
             >
-              Email address
+              {it ? "Indirizzo email" : "Email address"}
             </label>
             <input
               id="inquiry-email"
@@ -154,7 +190,7 @@ export function InquiryForm() {
               type="email"
               autoComplete="email"
               required
-              placeholder="you@example.com"
+              placeholder={it ? "nome@esempio.it" : "you@example.com"}
               className={fieldClassName}
             />
           </div>
@@ -163,7 +199,7 @@ export function InquiryForm() {
               htmlFor="inquiry-phone"
               className="text-[0.625rem] tracking-[0.16em] uppercase"
             >
-              Phone number
+              {it ? "Numero di telefono" : "Phone number"}
             </label>
             <input
               id="inquiry-phone"
@@ -171,7 +207,11 @@ export function InquiryForm() {
               maxLength={50}
               type="tel"
               autoComplete="tel"
-              placeholder="Include country code"
+              placeholder={
+                it
+                  ? "Includi il prefisso internazionale"
+                  : "Include country code"
+              }
               required
               className={fieldClassName}
             />
@@ -181,14 +221,19 @@ export function InquiryForm() {
               htmlFor="inquiry-subject"
               className="text-[0.625rem] tracking-[0.16em] uppercase"
             >
-              Subject
+              {it ? "Oggetto" : "Subject"}
             </label>
             <input
               id="inquiry-subject"
               name="subject"
+              ref={subjectRef}
               maxLength={200}
               type="text"
-              placeholder="What would you like to discuss?"
+              placeholder={
+                it
+                  ? "Di cosa vorresti parlare?"
+                  : "What would you like to discuss?"
+              }
               required
               className={fieldClassName}
             />
@@ -198,7 +243,7 @@ export function InquiryForm() {
               htmlFor="inquiry-description"
               className="text-[0.625rem] tracking-[0.16em] uppercase"
             >
-              Description
+              {it ? "Descrizione" : "Description"}
             </label>
             <textarea
               id="inquiry-description"
@@ -206,11 +251,16 @@ export function InquiryForm() {
               maxLength={10000}
               rows={5}
               required
-              placeholder="A little about your space, your ideas, or the piece you have in mind…"
+              placeholder={
+                it
+                  ? "Descrivi il tuo spazio, le tue idee o l’opera che hai in mente…"
+                  : "A little about your space, your ideas, or the piece you have in mind…"
+              }
               className={`${fieldClassName} resize-none`}
             />
           </div>
           <InquiryChallenge
+            it={it}
             onTokenChange={setChallengeToken}
             attempt={challengeAttempt}
           />
@@ -220,7 +270,13 @@ export function InquiryForm() {
               disabled={!challengeToken}
               className="inline-flex min-h-12 items-center justify-center gap-8 bg-[#7c5f2d] px-6 text-xs tracking-[0.12em] text-foreground uppercase disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {status === "sending" ? "Sending…" : "Send inquiry"}{" "}
+              {status === "sending"
+                ? it
+                  ? "Invio…"
+                  : "Sending…"
+                : it
+                  ? "Invia richiesta"
+                  : "Send inquiry"}{" "}
               <span aria-hidden="true">↗</span>
             </button>
           </div>

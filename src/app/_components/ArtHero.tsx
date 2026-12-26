@@ -1,30 +1,32 @@
 import { LoadingImage } from "@/components/images/LoadingImage";
-import { scenes } from "../constants/hero-scenes";
+import { getScenes } from "../constants/hero-scenes";
 import { HeroCaption } from "./HeroCaption";
 import { HeroPlayback } from "./HeroPlayback";
 
-export function ArtHero() {
+export function ArtHero({ it }: { it: boolean }) {
   return (
-    <HeroPlayback>
+    <HeroPlayback it={it}>
       <h1 id="hero-title" className="sr-only">
-        Artissimo 100 — art inspired by nature
+        {it
+          ? "Sculture da parete in legno su misura di Artigiani"
+          : "Bespoke wooden wall sculptures by Artigiani"}
       </h1>
       <p className="sr-only">
-        An abstract and luxurious interpretation of nature. Two framed
-        sculptural reliefs with flowing wood grain and blue accents, shown in
-        monochrome and natural color.
+        {it
+          ? "Un’interpretazione astratta e preziosa della natura. Due rilievi incorniciati, con venature sinuose del legno e accenti di blu, in bianco e nero e a colori naturali."
+          : "An abstract and luxurious interpretation of nature. Two framed sculptural reliefs with flowing wood grain and blue accents, shown in monochrome and natural color."}
       </p>
 
       <div className="hero-copy">
         <div className="hero-captions" aria-hidden="true">
-          {scenes.map(({ id, lines }) => (
+          {getScenes(it).map(({ id, lines }) => (
             <HeroCaption key={id} sceneId={id} lines={lines} />
           ))}
         </div>
       </div>
 
       <div className="hero-artwork" aria-hidden="true">
-        {scenes.map(({ id, image }) => (
+        {getScenes(it).map(({ id, image }) => (
           <div key={id} className="hero-art-scene" data-scene={id}>
             <LoadingImage
               className="hero-panel"

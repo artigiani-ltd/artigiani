@@ -1,37 +1,12 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import { AtelierFooter } from "../_components/AtelierFooter";
 import { ScrollReveal } from "../_components/ScrollReveal";
-import { compositionFamilies } from "../constants/compositions";
+import { getCompositionFamilies } from "../constants/compositions";
 import { collectionHeading } from "../constants/fonts";
 import { ProductCompositions } from "./_components/ProductCompositions";
 import { ProductHero } from "./_components/ProductHero";
 
-const title = "Products | Artigiani";
-const description =
-  "Explore Artissimo 100 sculptural wall art: Flower, Wave, Wave Cluster, and Rain Drops compositions for residential and architectural interiors.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/products" },
-  openGraph: {
-    type: "website",
-    siteName: "Artigiani",
-    title,
-    description,
-    url: "/products",
-    images: [{ url: "/images/living-room.webp" }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-    images: ["/images/living-room.webp"],
-  },
-};
-
-export default function ProductsPage() {
+export function ProductsPage({ it }: { it: boolean }) {
   return (
     <div
       className={`${collectionHeading.variable} bg-foreground text-background`}
@@ -46,27 +21,31 @@ export default function ProductsPage() {
               <div className="grid gap-4 motion-safe:animate-[fade-in_700ms_ease-out_backwards] md:grid-cols-[1.15fr_1fr] md:items-end md:gap-[6.5%]">
                 <div>
                   <p className="text-xs tracking-[0.08em] uppercase">
-                    Products
+                    {it ? "Collezione" : "Products"}
                   </p>
                   <h1
                     id="products-title"
                     className="mt-3 font-[family-name:var(--font-editorial)] text-page-title leading-none italic"
                   >
-                    Compositions
+                    {it ? "Composizioni" : "Compositions"}
                   </h1>
                 </div>
                 <p className="max-w-xs text-body text-background/75 md:justify-self-end">
-                  The Artissimo 100 collection includes{" "}
-                  {compositionFamilies.reduce(
+                  {it
+                    ? "La collezione Artissimo 100 comprende"
+                    : "The Artissimo 100 collection includes"}{" "}
+                  {getCompositionFamilies(it).reduce(
                     (total, family) => total + family.count,
                     0,
                   )}{" "}
-                  pieces across four designs. Dimensions are shown in
-                  millimeters and inches.
+                  {it
+                    ? "opere suddivise in quattro serie. Le dimensioni sono indicate in millimetri e pollici."
+                    : "pieces across four designs. Dimensions are shown in millimeters and inches."}
                 </p>
               </div>
               <ProductHero
-                families={compositionFamilies.map(
+                it={it}
+                families={getCompositionFamilies(it).map(
                   ({
                     slug,
                     name,
@@ -86,7 +65,7 @@ export default function ProductsPage() {
               />
             </div>
           </section>
-          <ProductCompositions />
+          <ProductCompositions it={it} />
           <section
             aria-labelledby="commission-title"
             className="mx-(--page-gutter) grid gap-6 border-t border-background/20 py-12 md:grid-cols-[1.2fr_1fr] md:gap-[10%] md:py-16"
@@ -96,23 +75,25 @@ export default function ProductsPage() {
               data-reveal
               className="collection-heading max-w-lg text-section-title leading-[1.05]"
             >
-              Made for your space.
+              {it ? "Su misura per il tuo spazio." : "Made for your space."}
             </h2>
             <div data-reveal>
               <p className="max-w-lg text-body text-background/75">
-                Choose a standard composition or discuss a configuration
-                tailored to your architectural specifications.
+                {it
+                  ? "Scegli una composizione standard o parliamo di una configurazione su misura per le esigenze del tuo progetto architettonico."
+                  : "Choose a standard composition or discuss a configuration tailored to your architectural specifications."}
               </p>
               <Link
-                href="/contact"
+                href={it ? "/it/contatti" : "/contact"}
                 className="mt-5 inline-flex min-h-11 items-center gap-8 border-b border-[#7c5f2d] text-xs tracking-[0.12em] text-[#7c5f2d] uppercase hover:border-b-2 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                Discuss your project <span aria-hidden="true">↗</span>
+                {it ? "Parlaci del tuo progetto" : "Discuss your project"}{" "}
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
           </section>
         </main>
-        <AtelierFooter />
+        <AtelierFooter it={it} />
       </ScrollReveal>
     </div>
   );

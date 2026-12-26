@@ -1,9 +1,9 @@
 import { LoadingImage } from "@/components/images/LoadingImage";
 import Link from "next/link";
-import { collectionInspirations } from "../constants/collection-inspirations";
+import { getCollectionInspirations } from "../constants/collection-inspirations";
 import { collectionHeading, editorial } from "../constants/fonts";
 
-export function CollectionIntro() {
+export function CollectionIntro({ it }: { it: boolean }) {
   return (
     <section
       aria-labelledby="collection-intro-title"
@@ -21,25 +21,25 @@ export function CollectionIntro() {
             id="collection-intro-title"
             className={`${editorial.className} text-[clamp(3.25rem,7.5vw,7rem)] leading-[0.98] font-normal tracking-[-0.035em]`}
           >
-            <span className="block">The</span>
-            <span className="block">Collection</span>
+            <span className="block">{it ? "La" : "The"}</span>
+            <span className="block">{it ? "collezione" : "Collection"}</span>
           </h2>
           <div className="mx-auto mt-6 max-w-72 space-y-4 text-body md:mx-0 md:mt-7 md:max-w-[26vw]">
             <p className="text-center md:text-left">
-              Artissimo 100 is a system of carved modules in seasoned wood. Four
-              designs, each shown as a plate: the piece, its compositions, and
-              the rooms it lives in.
+              {it
+                ? "Artissimo 100 è un sistema di moduli scolpiti in legno stagionato. A ciascuno dei quattro motivi è dedicata una tavola che presenta l’opera, le sue composizioni e gli ambienti che la accolgono."
+                : "Artissimo 100 is a system of carved modules in seasoned wood. Four designs, each shown as a plate: the piece, its compositions, and the rooms it lives in."}
             </p>
           </div>
           <Link
-            href="/products"
+            href={it ? "/it/collezione" : "/products"}
             className="mt-6 inline-flex min-h-11 items-center justify-center border border-background px-5 text-[10px] tracking-widest transition-colors hover:bg-background hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none"
           >
-            VIEW ALL COLLECTION
+            {it ? "Esplora tutta la collezione" : "VIEW ALL COLLECTION"}
           </Link>
         </div>
         <div className="grid w-[85%] min-w-0 grid-cols-2 gap-x-4 gap-y-8 justify-self-center md:w-full md:gap-y-[3.7vw]">
-          {collectionInspirations.map(({ name, image, alt }) => (
+          {getCollectionInspirations(it).map(({ name, image, alt }) => (
             <figure key={name} data-reveal>
               <div className="relative aspect-square overflow-hidden">
                 <LoadingImage

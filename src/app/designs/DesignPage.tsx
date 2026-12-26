@@ -1,59 +1,26 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { ScrollReveal } from "../../_components/ScrollReveal";
-import { collectionHeading } from "../../constants/fonts";
-import { designs } from "../../constants/designs";
-import { ArtworkImage } from "../../_components/ArtworkImage";
-import { designDetails } from "../constants/design-details";
-import { ArchitecturalDetails } from "../_components/ArchitecturalDetails";
+import { ScrollReveal } from "../_components/ScrollReveal";
+import { collectionHeading } from "../constants/fonts";
+import { getDesigns } from "../constants/designs";
+import { ArtworkImage } from "../_components/ArtworkImage";
+import { getDesignDetails } from "./constants/design-details";
+import { ArchitecturalDetails } from "./_components/ArchitecturalDetails";
 
-export function generateStaticParams() {
-  return designs.map(({ slug }) => ({ slug }));
-}
-
-function getDesign(slug: string) {
-  const design = designs.find((design) => design.slug === slug);
-  if (!design) notFound();
-  return { ...design, ...designDetails[design.slug] };
-}
-
-export async function generateMetadata({
-  params,
-}: PageProps<"/designs/[slug]">): Promise<Metadata> {
-  const design = getDesign((await params).slug);
-  const title = `${design.pageTitle} | Artigiani`;
-  const url = `/designs/${design.slug}`;
-
-  return {
-    title,
-    description: design.summary,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "website",
-      siteName: "Artigiani",
-      title,
-      description: design.summary,
-      url,
-      images: [{ url: design.image.src, alt: design.imageAlt }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: design.summary,
-      images: [design.image.src],
-    },
+export function DesignPage({
+  it,
+  slug,
+}: {
+  it: boolean;
+  slug: ReturnType<typeof getDesigns>[number]["slug"];
+}) {
+  const design = {
+    ...getDesigns(it).find((d) => d.slug === slug)!,
+    ...getDesignDetails(it)[slug],
   };
-}
-
-export default async function DesignPage({
-  params,
-}: PageProps<"/designs/[slug]">) {
-  const design = getDesign((await params).slug);
   const isLivingRoom = design.slug === "living-room";
   const isHotelReception = design.slug === "hotel-reception";
   const hasEditorialLayout = isLivingRoom || isHotelReception;
-  const inquiryHref = `mailto:info@artigiani.design?subject=${encodeURIComponent(`Architectural commission — ${design.pageTitle}`)}`;
+  const inquiryHref = `mailto:info@artigiani.design?subject=${encodeURIComponent(`${it ? "Progetto architettonico su commissione" : "Architectural commission"} — ${design.pageTitle}`)}`;
 
   return (
     <div className={collectionHeading.variable}>
@@ -69,10 +36,10 @@ export default async function DesignPage({
             >
               <div>
                 <Link
-                  href="/#gallery"
+                  href={it ? "/it#gallery" : "/#gallery"}
                   className="inline-flex min-h-11 items-center text-xs uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
                 >
-                  Our designs
+                  {it ? "I nostri progetti" : "Our designs"}
                 </Link>
                 <h1
                   id="design-title"
@@ -83,7 +50,9 @@ export default async function DesignPage({
                 <p className="mt-6 text-xs uppercase">{design.category}</p>
               </div>
               <dl className="text-xs leading-loose md:text-right">
-                <dt className="font-semibold">Featured Materials:</dt>
+                <dt className="font-semibold">
+                  {it ? "Materiali principali" : "Featured Materials:"}
+                </dt>
                 <dd>{design.materials}</dd>
               </dl>
             </header>
@@ -134,6 +103,7 @@ export default async function DesignPage({
             </p>
 
             <ArchitecturalDetails
+              it={it}
               views={design.views}
               description={design.detailsDescription}
             />
@@ -149,21 +119,27 @@ export default async function DesignPage({
                 id="commission-title"
                 className={`collection-heading text-3xl ${hasEditorialLayout ? "md:text-[clamp(2rem,3vw,3rem)]" : "md:text-4xl"}`}
               >
-                Bespoke Architectural Commissions
+                {it
+                  ? "Opere su misura per l’architettura"
+                  : "Bespoke Architectural Commissions"}
               </h2>
               <p className="mt-4 max-w-xl text-body text-linen">
                 {hasEditorialLayout ? (
                   <>
-                    Every <em>Artissimo 100</em> installation is custom-scaled
-                    to your architectural drawings, wall proportions, and
-                    preferred wood finish.
+                    {it ? "Ogni installazione" : "Every"} <em>Artissimo 100</em>{" "}
+                    {it
+                      ? "viene dimensionata in base ai tuoi disegni architettonici e alle proporzioni della parete, con la finitura del legno che preferisci."
+                      : "installation is custom-scaled to your architectural drawings, wall proportions, and preferred wood finish."}
                   </>
                 ) : (
                   <>
-                    Every interior offers a new conversation between art and
-                    space.
-                    <br className="hidden md:block" /> Discuss your project with
-                    us and explore a composition of your own.
+                    {it
+                      ? "Ogni interno suggerisce un nuovo dialogo tra arte e spazio."
+                      : "Every interior offers a new conversation between art and space."}
+                    <br className="hidden md:block" />{" "}
+                    {it
+                      ? "Parliamo del tuo progetto e studiamo insieme una composizione su misura."
+                      : "Discuss your project with us and explore a composition of your own."}
                   </>
                 )}
               </p>
@@ -173,24 +149,28 @@ export default async function DesignPage({
               className="inline-flex min-h-11 w-fit items-center justify-center border border-foreground px-5 py-3 text-xs tracking-widest uppercase transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
               {hasEditorialLayout
-                ? "Inquire about this space"
-                : "Inquire about your project"}
+                ? it
+                  ? "Chiedi informazioni su questo ambiente"
+                  : "Inquire about this space"
+                : it
+                  ? "Parlaci del tuo progetto"
+                  : "Inquire about your project"}
             </a>
           </section>
         </main>
         <footer className="flex flex-col gap-5 border-t border-foreground/15 px-(--page-gutter) py-7 text-xs text-linen sm:flex-row sm:items-center sm:justify-between">
           <Link
-            href="/#gallery"
+            href={it ? "/it#gallery" : "/#gallery"}
             className="inline-flex min-h-11 items-center underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
           >
-            ← Back to our designs
+            {it ? "← Torna ai progetti" : "← Back to our designs"}
           </Link>
           {isHotelReception ? (
             <Link
-              href="/designs/living-room"
+              href={it ? "/it/progetti/soggiorno" : "/designs/living-room"}
               className="inline-flex min-h-11 items-center uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              Living room →
+              {it ? "Soggiorno →" : "Living room →"}
             </Link>
           ) : (
             <p>© 2026 Artigiani Limited.</p>

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { navigationLinks } from "@/components/navigation/constants/navigation";
+import { getNavigation } from "@/components/navigation/constants/navigation";
 
-export function AtelierFooter() {
+export function AtelierFooter({ it }: { it: boolean }) {
   return (
     <footer
       id="contact"
@@ -10,22 +10,31 @@ export function AtelierFooter() {
       <div className="grid gap-12 pb-16 md:grid-cols-[1.5fr_0.4fr_1fr] md:gap-[4vw] md:pb-[6vw]">
         <div data-reveal>
           <Link
-            href="/"
+            href={it ? "/it" : "/"}
             className="font-brand text-6xl focus-visible:outline-2 focus-visible:outline-offset-4 md:text-[clamp(3.75rem,5.7vw,7rem)]"
           >
             Artigiani
           </Link>
           <p className="mt-5 text-body text-linen">
-            Italian Architectural &amp; Sculptural Wall Art
+            {it
+              ? "Arte italiana per l’architettura e sculture da parete"
+              : "Italian Architectural & Sculptural Wall Art"}
           </p>
           <address className="mt-9 text-xs leading-relaxed not-italic text-linen md:mt-[3vw]">
-            Piazza Roma 4, 36078 Valdagno (Vicenza), Italy
+            {it
+              ? "Piazza Roma 4, 36078 Valdagno (Vicenza), Italia"
+              : "Piazza Roma 4, 36078 Valdagno (Vicenza), Italy"}
           </address>
         </div>
-        <nav aria-label="Footer navigation" data-reveal>
-          <h2 className="mb-7 text-xs text-gold uppercase">Sections</h2>
+        <nav
+          aria-label={it ? "Navigazione a piè di pagina" : "Footer navigation"}
+          data-reveal
+        >
+          <h2 className="mb-7 text-xs text-gold uppercase">
+            {it ? "Sezioni" : "Sections"}
+          </h2>
           <ul className="space-y-1 text-sm text-linen">
-            {navigationLinks.map(({ label, href }) => (
+            {getNavigation(it).navigationLinks.map(({ label, href }) => (
               <li key={label}>
                 <Link
                   href={href}
@@ -38,7 +47,9 @@ export function AtelierFooter() {
           </ul>
         </nav>
         <div data-reveal>
-          <h2 className="mb-7 text-xs text-gold uppercase">Correspondence</h2>
+          <h2 className="mb-7 text-xs text-gold uppercase">
+            {it ? "Contatti" : "Correspondence"}
+          </h2>
           <div className="flex flex-col items-start gap-1 text-sm text-linen">
             <a
               href="mailto:info@artigiani.design"
