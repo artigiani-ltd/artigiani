@@ -16,8 +16,9 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:pages && pnpm test && pnpm build && pnpm build:pages",
-    "check:pages": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:pages && pnpm test && pnpm build:pages",
+    "check:seo": "node --experimental-strip-types scripts/check-seo.mjs",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:pages && pnpm test && pnpm build && pnpm check:seo && pnpm build:pages && pnpm check:seo --pages",
+    "check:pages": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm typecheck:pages && pnpm test && pnpm build:pages && pnpm check:seo --pages",
     "prepare": "husky"
   },
   "dependencies": {
