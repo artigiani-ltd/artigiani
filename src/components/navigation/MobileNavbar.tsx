@@ -112,6 +112,7 @@ export function MobileNavbar({ brand, links }: MobileNavbarProps) {
                 }
                 className="inline-flex min-h-12 items-center font-serif text-[clamp(2rem,9vw,2.75rem)] leading-none text-foreground uppercase no-underline transition-colors duration-150 hover:text-gold aria-[current=page]:text-gold aria-[current=location]:text-gold focus-visible:outline-2 focus-visible:outline-offset-4"
                 href={href}
+                prefetch={isMenuOpen ? null : false}
                 onClick={() => {
                   handleNavigation(href);
                   setIsMenuOpen(false);
