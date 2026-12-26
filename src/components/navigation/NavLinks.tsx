@@ -6,10 +6,10 @@ import { useActiveNavigation } from "./useActiveNavigation";
 
 type NavLinksProps = {
   links: readonly NavbarLink[];
-  className?: string;
+  className: string;
 };
 
-export function NavLinks({ links, className = "" }: NavLinksProps) {
+export function NavLinks({ links, className }: NavLinksProps) {
   const { isActive, handleNavigation } = useActiveNavigation();
 
   return (

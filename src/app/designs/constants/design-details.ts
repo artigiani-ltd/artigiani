@@ -1,6 +1,5 @@
 import type { StaticImageData } from "next/image";
 import type { designs } from "../../constants/designs";
-import livingRoomPerspective from "../../../../public/images/residence.webp";
 import bedroomPerspective from "../../../../public/images/bedroom-side.webp";
 import receptionPerspective from "../../../../public/images/wave-gallery.webp";
 import receptionFront from "../../../../public/images/hotel-reception-front.webp";
@@ -33,12 +32,10 @@ type DesignDetail = {
   summary: string;
   paragraphs: readonly string[];
   closing: string;
-  perspectiveImage: StaticImageData;
-  perspectiveAlt: string;
-  conceptImage?: StaticImageData;
-  conceptAlt?: string;
-  detailsDescription?: string;
-  views?: readonly ArchitecturalView[];
+  conceptImage: StaticImageData;
+  conceptAlt: string;
+  detailsDescription: string;
+  views: readonly ArchitecturalView[];
 };
 
 export const designDetails: Record<DesignSlug, DesignDetail> = {
@@ -83,9 +80,6 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
         wide: false,
       },
     ],
-    perspectiveImage: livingRoomPerspective,
-    perspectiveAlt:
-      "An angled view of the living room’s sculptural mahogany panels.",
   },
   "master-bedroom": {
     pageTitle: "Master Bedroom",
@@ -128,9 +122,6 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
     ],
     closing:
       "Within this layered interior, the warm sculptural language is echoed in the adjoining space, drawing the bedroom into a continuous conversation between art, materials, and everyday living.",
-    perspectiveImage: bedroomPerspective,
-    perspectiveAlt:
-      "A master bedroom with walnut wave panels and a flower-shaped mirror.",
   },
   "hotel-reception": {
     pageTitle: "Hotel Reception",
@@ -175,8 +166,5 @@ export const designDetails: Record<DesignSlug, DesignDetail> = {
         wide: false,
       },
     ],
-    perspectiveImage: receptionFront,
-    perspectiveAlt:
-      "A sculptural wave installation on marble above a gold reception desk.",
   },
 };

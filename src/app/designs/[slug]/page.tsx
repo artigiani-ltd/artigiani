@@ -115,8 +115,8 @@ export default async function DesignPage({
             <div className="mt-10 grid items-start gap-8 text-design-story md:mt-[6vw] lg:grid-cols-[1.55fr_0.95fr] lg:gap-x-[6%]">
               <figure>
                 <ArtworkImage
-                  src={design.conceptImage ?? design.perspectiveImage}
-                  alt={design.conceptAlt ?? design.perspectiveAlt}
+                  src={design.conceptImage}
+                  alt={design.conceptAlt}
                   sizes="(min-width: 1024px) 51vw, calc(100vw - 48px)"
                   className={
                     hasEditorialLayout ? "aspect-[1.4/1]" : "aspect-3/2"
@@ -134,11 +134,6 @@ export default async function DesignPage({
             </p>
 
             <ArchitecturalDetails
-              title={design.pageTitle}
-              image={design.image}
-              imageAlt={design.imageAlt}
-              perspectiveImage={design.perspectiveImage}
-              perspectiveAlt={design.perspectiveAlt}
               views={design.views}
               description={design.detailsDescription}
             />
