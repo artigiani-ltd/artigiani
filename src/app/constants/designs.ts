@@ -60,4 +60,5 @@ export function getDesigns(it: boolean) {
     },
   ] as const;
 }
-export const designs = getDesigns(false);
+
+export type DesignSlug = ReturnType<typeof getDesigns>[number]["slug"];

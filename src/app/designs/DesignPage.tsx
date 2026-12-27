@@ -1,18 +1,12 @@
 import Link from "next/link";
 import { ScrollReveal } from "../_components/ScrollReveal";
 import { collectionHeading } from "../constants/fonts";
-import { getDesigns } from "../constants/designs";
+import { getDesigns, type DesignSlug } from "../constants/designs";
 import { ArtworkImage } from "../_components/ArtworkImage";
 import { getDesignDetails } from "./constants/design-details";
 import { ArchitecturalDetails } from "./_components/ArchitecturalDetails";
 
-export function DesignPage({
-  it,
-  slug,
-}: {
-  it: boolean;
-  slug: ReturnType<typeof getDesigns>[number]["slug"];
-}) {
+export function DesignPage({ it, slug }: { it: boolean; slug: DesignSlug }) {
   const design = {
     ...getDesigns(it).find((d) => d.slug === slug)!,
     ...getDesignDetails(it)[slug],

@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import type { designs } from "../../constants/designs";
+import type { DesignSlug } from "../../constants/designs";
 import bedroomPerspective from "../../../../public/images/bedroom-side.webp";
 import receptionPerspective from "../../../../public/images/wave-gallery.webp";
 import receptionFront from "../../../../public/images/hotel-reception-front.webp";
@@ -13,8 +13,6 @@ import livingRoomDialogue from "../../../../public/images/living-room-dialogue.w
 import bedroomSketch from "../../../../public/images/master-bedroom-sketch.jpg";
 import bedroomFront from "../../../../public/images/bedroom-front.webp";
 import bedroomMirrorCrown from "../../../../public/images/master-bedroom-mirror-crown.jpg";
-
-type DesignSlug = (typeof designs)[number]["slug"];
 
 export type ArchitecturalView = {
   image: StaticImageData;
