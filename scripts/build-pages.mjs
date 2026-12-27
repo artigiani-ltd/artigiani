@@ -43,6 +43,15 @@ if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
   }
 }
 
+if (
+  (process.env.CF_PAGES === "1" || process.env.SITE_INDEXABLE === "true") &&
+  !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
+) {
+  throw new Error(
+    "Set NEXT_PUBLIC_TURNSTILE_SITE_KEY before publishing the inquiry form.",
+  );
+}
+
 const result = spawnSync(
   process.execPath,
   ["node_modules/next/dist/bin/next", "build"],

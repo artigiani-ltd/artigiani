@@ -77,11 +77,12 @@ these variables with `NEXT_PUBLIC_` or place keys in the Wrangler configuration.
    as the root directory, and output directory `out`. Install with
    `pnpm install --frozen-lockfile`, using Node.js 22 and the pnpm version in
    `package.json`. Enable Corepack in the build environment if needed.
-4. Set build variables `SITE_URL=https://artigiani.pages.dev` and
-   `SITE_INDEXABLE=false` in the staging project's Production environment.
-   The future production project uses `https://artigiani.design` and `true`.
-   These values are baked into metadata
-   during the build; runtime changes do not regenerate static metadata.
+4. In the staging project's Production environment, store
+   `SITE_URL=https://artigiani.pages.dev`, `SITE_INDEXABLE=false` and
+   `NEXT_PUBLIC_TURNSTILE_SITE_KEY` as encrypted variables. The Git build
+   replaces dashboard plaintext variables with the variables in `wrangler.jsonc`.
+   These three values are public in the generated site. Rebuild after changes
+   and verify the live robots directives and contact widget.
 5. Set the runtime email variables above and redeploy after changing bindings.
    `wrangler.jsonc` defines the Pages output and runtime compatibility date.
 6. Configure the custom domain, HTTPS, and canonical HTTP/www redirects in
@@ -163,12 +164,12 @@ Create a managed Turnstile widget allowing `artigiani.pages.dev` (including its
 deployment subdomains) and `artigiani.design`. Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY`
 before building and `TURNSTILE_SECRET_KEY` as an encrypted runtime secret. The
 public site key is safe for browsers; the secret must never use `NEXT_PUBLIC_`.
-The contact form loads the widget only when the form approaches the viewport,
-reserves its height to avoid a layout jump, requires verification,
+Contact pages preconnect to Turnstile and start loading the widget during
+hydration. The form reserves its height to avoid a layout jump, requires verification,
 and gets a fresh token after every submission attempt. The Function validates
 the token, hostname, and `inquiry` action before sending email. Failed or
-unavailable verification never sends an email. Missing configuration disables
-submission; provision both keys before deploying this code.
+unavailable verification never sends an email. Cloudflare Pages builds and
+indexable exports fail if the public site key is missing.
 
 Keep local keys in ignored `.dev.vars`. `pnpm build:pages` reads only
 `NEXT_PUBLIC_TURNSTILE_SITE_KEY` from that file when the build environment has not

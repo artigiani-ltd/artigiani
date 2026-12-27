@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import { preconnect } from "react-dom";
 
 interface Turnstile {
   render: (
@@ -31,25 +32,9 @@ export function InquiryChallenge({
 }) {
   const container = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
-  const [visible, setVisible] = useState(false);
   const [failed, setFailed] = useState(false);
   const sitekey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-
-  useEffect(() => {
-    const form = container.current?.closest("form");
-    if (!form) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" },
-    );
-    observer.observe(form);
-    return () => observer.disconnect();
-  }, []);
+  if (sitekey) preconnect("https://challenges.cloudflare.com");
 
   useEffect(() => {
     const turnstile = (window as Window & { turnstile?: Turnstile }).turnstile;
@@ -75,7 +60,7 @@ export function InquiryChallenge({
 
   return (
     <div className="min-h-[65px] min-w-0 sm:col-span-2">
-      {sitekey && visible && (
+      {sitekey && (
         <Script
           src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
           onReady={() => setReady(true)}
