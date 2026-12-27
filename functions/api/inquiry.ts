@@ -16,6 +16,7 @@ const limits = {
   description: 10_000,
 };
 const securityHeaders = {
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -104,7 +105,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     }
     fields[key] = value.trim();
   }
-  if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(fields.email)) {
+  if (!/^[^\s<>@,;:"]+@[^\s<>@,;:"]+\.[^\s<>@,;:"]+$/.test(fields.email)) {
     return reply(400, "Please enter a valid email address.");
   }
   if (
@@ -143,6 +144,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      redirect: "error",
       signal: AbortSignal.timeout(10_000),
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,

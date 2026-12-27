@@ -135,6 +135,8 @@ export function InquiryForm({
           : "Tell us about your project, or ask us about a piece from the collection."}
       </p>
       <form
+        method="post"
+        action="/api/inquiry"
         onSubmit={submitInquiry}
         className="mt-10"
         aria-busy={status === "sending"}
