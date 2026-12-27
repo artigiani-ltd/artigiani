@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
               value: "strict-origin-when-cross-origin",
             },
             { key: "X-Frame-Options", value: "DENY" },
+            {
+              key: "Content-Security-Policy",
+              value:
+                "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
+            },
+            {
+              key: "Permissions-Policy",
+              value: "camera=(), microphone=(), geolocation=()",
+            },
           ],
         },
       ];

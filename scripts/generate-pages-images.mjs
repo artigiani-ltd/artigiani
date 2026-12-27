@@ -126,6 +126,8 @@ export async function generateImages() {
   await writeFile(
     path.join(output, "_headers"),
     "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: DENY\n" +
+      "  Content-Security-Policy: frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'\n" +
+      "  Permissions-Policy: camera=(), microphone=(), geolocation=()\n" +
       (process.env.SITE_INDEXABLE !== "true" ||
       new URL(process.env.SITE_URL ?? "https://artigiani.design").origin !==
         "https://artigiani.design"
