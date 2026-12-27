@@ -127,6 +127,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   ) {
     return reply(400, "Please complete the verification and try again.");
   }
+  const verificationStarted = Date.now();
   const verification = await verifyInquiryChallenge(
     request,
     input.challengeToken,
@@ -186,13 +187,21 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     ) {
       throw new Error("Invalid provider response");
     }
+    const verificationMs = started - verificationStarted;
+    const elapsedMs = Date.now() - started;
     console.info("inquiry_accepted", {
       messageId: result.id,
-      elapsedMs: Date.now() - started,
+      verificationMs,
+      elapsedMs,
     });
     return Response.json(
       { messageId: result.id },
-      { headers: securityHeaders },
+      {
+        headers: {
+          ...securityHeaders,
+          "Server-Timing": `verification;dur=${verificationMs}, resend;dur=${elapsedMs}`,
+        },
+      },
     );
   } catch (error) {
     const timedOut =

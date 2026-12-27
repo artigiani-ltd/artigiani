@@ -146,7 +146,9 @@ Resend deduplicates matching requests for 24 hours. Editing fields creates a
 new submission. Refreshing the page also creates a new submission, so retry
 without refreshing when acceptance is uncertain.
 
-Check Function logs for `inquiry_accepted`, message ID, and elapsed milliseconds.
+Check Function logs for `inquiry_accepted`, the message ID, `verificationMs`
+for Turnstile and `elapsedMs` for Resend. Successful submissions also expose
+these durations in the browser's Network panel under `Server-Timing`.
 Failures log a sanitized category and provider HTTP status where available;
 message contents and API keys are not logged. Use the ID to inspect Resend's
 delivery status. A normal API call should complete in seconds, but neither a

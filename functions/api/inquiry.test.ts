@@ -68,6 +68,9 @@ describe("inquiry endpoint", () => {
     const [url, options] = provider.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
     expect(options?.redirect).toBe("error");
+    expect(response.headers.get("Server-Timing")).toMatch(
+      /^verification;dur=\d+, resend;dur=\d+$/,
+    );
     expect(JSON.parse(String(options?.body))).toMatchObject({
       from: env.EMAIL_FROM,
       to: [env.EMAIL_TO],
