@@ -35,7 +35,7 @@ export function CompositionGrid({
                 className="aspect-square border border-[#7c5f2d] bg-white! [&_img]:p-[8%]"
                 fit="contain"
                 zoomOnHover={false}
-                sizes="(min-width: 1467px) 302px, (min-width: 1024px) calc(21.825vw - 18px), (min-width: 768px) calc(29.1vw - 16px), (min-width: 640px) calc(33.33vw - 27px), calc(50vw - 32px)"
+                sizes="auto, (min-width: 1467px) 302px, (min-width: 1024px) calc(21.825vw - 18px), (min-width: 768px) calc(29.1vw - 16px), (min-width: 640px) calc(33.33vw - 27px), calc(50vw - 32px)"
               />
               <div data-reveal className="mt-4 flex-1">
                 <p className="collection-heading text-left text-xl leading-tight tracking-normal wrap-break-word md:text-2xl">

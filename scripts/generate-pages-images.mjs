@@ -12,6 +12,7 @@ import path from "node:path";
 import sharp from "sharp";
 import {
   drawingFolders,
+  maxDrawingWidth,
   pagesImagePath,
   pagesImageVersion,
 } from "../src/app/pages-image-path.mjs";
@@ -19,8 +20,8 @@ import {
 const output = path.resolve("out");
 const derivativeRoot = path.join(output, pagesImagePath);
 const widths = [
-  32, 48, 64, 96, 128, 256, 384, 512, 640, 750, 828, 1080, 1200, 1920, 2048,
-  3840,
+  32, 48, 64, 96, 128, 256, 288, 384, 512, 640, 750, 828, 1080, 1200, 1920,
+  2048, 3840,
 ];
 
 async function imageSources(directory) {
@@ -76,7 +77,7 @@ export async function generateImages() {
       // Static imports expose their intrinsic width to LoadingImage. Public URLs do not.
       const targets = source.startsWith(media + path.sep)
         ? new Set(widths.map((size) => Math.min(size, width)))
-        : widths;
+        : widths.filter((size) => size <= maxDrawingWidth);
       for (const requested of targets) {
         const actual = Math.min(requested, width);
         const cached = path.join(cache, `${actual}.webp`);
