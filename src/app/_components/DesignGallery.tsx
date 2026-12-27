@@ -1,6 +1,7 @@
+import { pagePath } from "../constants/routes";
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
-import { designs } from "../constants/designs";
+import { getDesigns } from "../constants/designs";
 import { ArtworkImage } from "./ArtworkImage";
 
 function coverSizes(
@@ -14,7 +15,7 @@ function coverSizes(
   return `(min-width: 768px) calc(${desktopWidth} * ${scale}), calc((${mobileWidth}) * ${scale})`;
 }
 
-export function DesignGallery() {
+export function DesignGallery({ it }: { it: boolean }) {
   return (
     <section
       aria-labelledby="designs-title"
@@ -28,17 +29,16 @@ export function DesignGallery() {
           id="designs-title"
           className="collection-heading mx-auto max-w-3xl text-section-title leading-tight"
         >
-          Our Designs
+          {it ? "I nostri progetti" : "Our Designs"}
         </h2>
         <p className="mx-auto mt-7 max-w-xl text-center text-body text-[#606060]">
-          We invite you to be inspired by the endless compositions offered by
-          “Artissimo 100” and to let your imagination explore the vast
-          possibilities of creating a luxurious representation of nature,
-          reflected in your own interiors.
+          {it
+            ? "Lasciati ispirare dalle infinite composizioni di Artissimo 100. Immagina in quanti modi potresti reinterpretare la natura nei tuoi interni, con un tocco di lusso."
+            : "We invite you to be inspired by the endless compositions offered by “Artissimo 100” and to let your imagination explore the vast possibilities of creating a luxurious representation of nature, reflected in your own interiors."}
         </p>
       </div>
       <div className="grid gap-20 md:gap-[13vw]">
-        {designs.map((design) => (
+        {getDesigns(it).map((design) => (
           <figure
             key={design.number}
             className="group grid min-w-0 gap-8 md:grid-cols-[minmax(0,2.18fr)_minmax(0,1fr)] md:items-center md:gap-[8.4%] md:even:grid-cols-[minmax(0,1fr)_minmax(0,2.18fr)]"
@@ -83,11 +83,15 @@ export function DesignGallery() {
                 {design.description}
               </p>
               <Link
-                href={`/designs/${design.slug}`}
-                aria-label={`View designs for the ${design.title.toLowerCase()}`}
+                href={pagePath(design.slug, it)}
+                aria-label={
+                  it
+                    ? `Esplora il progetto: ${design.title}`
+                    : `View designs for the ${design.title.toLowerCase()}`
+                }
                 className="mt-5 inline-flex min-h-11 items-center text-[10px] text-[#7c5f2d] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5f2d] md:mt-6 md:text-[clamp(0.625rem,1.06vw,0.875rem)]"
               >
-                View this space
+                {it ? "Esplora l’ambiente" : "View this space"}
               </Link>
             </figcaption>
           </figure>

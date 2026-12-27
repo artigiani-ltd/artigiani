@@ -35,6 +35,7 @@ describe("inquiry challenge verification", () => {
       remoteip: "192.0.2.1",
     });
     expect(options?.signal).toBeInstanceOf(AbortSignal);
+    expect(options?.redirect).toBe("error");
   });
 
   it.each([

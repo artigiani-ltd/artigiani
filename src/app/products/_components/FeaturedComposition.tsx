@@ -1,6 +1,11 @@
+import Link from "next/link";
+import { pagePath } from "../../constants/routes";
 import { LoadingImage } from "@/components/images/LoadingImage";
 import type { compositionFamilies } from "../../constants/compositions";
-import { featuredDesigns } from "../constants/featured-designs";
+import {
+  getFeaturedDesigns,
+  type featuredDesigns,
+} from "../constants/featured-designs";
 
 type CompositionFamily = (typeof compositionFamilies)[number];
 type CompositionView =
@@ -25,7 +30,7 @@ function InstallationView({
       >
         <LoadingImage
           src={image}
-          alt=""
+          alt={caption}
           fill
           sizes={wide ? wideImageSizes : smallImageSizes}
           className="object-cover"
@@ -37,9 +42,15 @@ function InstallationView({
   );
 }
 
-export function FeaturedComposition({ family }: { family: CompositionFamily }) {
+export function FeaturedComposition({
+  it,
+  family,
+}: {
+  it: boolean;
+  family: CompositionFamily;
+}) {
   const { artwork, artworkCaption, views, inspirationAlt, description } =
-    featuredDesigns[family.slug];
+    getFeaturedDesigns(it)[family.slug];
 
   return (
     <>
@@ -48,17 +59,27 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
           id={`${family.slug}-title`}
           className="font-[family-name:var(--font-editorial)] text-[clamp(3rem,5.5vw,5.5rem)] leading-none italic"
         >
-          {family.slug === "flower"
-            ? "Flower\u00a0Design"
-            : `${family.name} Design`}
+          {it
+            ? `Serie ${family.name}`
+            : family.slug === "flower"
+              ? "Flower\u00a0Design"
+              : `${family.name} Design`}
         </h3>
         <p className="mt-3 text-center font-[family-name:var(--font-editorial)] text-xl text-[#705427] italic md:text-2xl">
           {family.inspiration}
         </p>
         <p className="mx-auto mt-4 max-w-md text-center text-body">
-          {family.description} The design family includes {family.count} modular
-          compositions.
+          {family.description}{" "}
+          {it ? "La serie comprende" : "The design family includes"}{" "}
+          {family.count}{" "}
+          {it ? "composizioni modulari." : "modular compositions."}
         </p>
+        <Link
+          href={pagePath(family.slug, it)}
+          className="mt-3 inline-flex min-h-11 items-center text-xs uppercase underline underline-offset-4"
+        >
+          {it ? "Scopri" : "Explore"} {family.name} ↗
+        </Link>
       </header>
 
       <div className="relative mt-8 aspect-[2/1] sm:aspect-[2.6/1] md:mt-10">
@@ -75,7 +96,7 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
         <header className="grid gap-4 border-t border-[#705427]/25 pt-5 min-[480px]:grid-cols-[auto_1fr] min-[480px]:items-end min-[480px]:gap-x-6 md:gap-x-8 md:pt-7">
           <h4>
             <span className="block text-xs tracking-[0.16em] text-[#705427] uppercase">
-              Design Gallery
+              {it ? "Galleria" : "Design Gallery"}
             </span>
             <span className="mt-2 block font-[family-name:var(--font-editorial)] text-[clamp(2rem,3.3vw,2.75rem)] leading-none italic">
               {family.name}
@@ -91,7 +112,11 @@ export function FeaturedComposition({ family }: { family: CompositionFamily }) {
             <div className="relative aspect-square bg-background/5">
               <LoadingImage
                 src={artwork}
-                alt={`${family.name} relief carved in wood`}
+                alt={
+                  it
+                    ? `Rilievo in legno ${family.name}`
+                    : `${family.name} relief carved in wood`
+                }
                 fill
                 sizes={wideImageSizes}
                 className="object-contain"

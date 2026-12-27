@@ -3,6 +3,7 @@ import { copyFile, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { parseEnv } from "node:util";
 import { generateImages } from "./generate-pages-images.mjs";
+import { protectExport } from "./protect-export.mjs";
 
 async function flattenSegments(directory, destination, prefix) {
   for (const entry of await readdir(directory, { withFileTypes: true })) {
@@ -42,6 +43,15 @@ if (!process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) {
   }
 }
 
+if (
+  (process.env.CF_PAGES === "1" || process.env.SITE_INDEXABLE === "true") &&
+  !process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY?.trim()
+) {
+  throw new Error(
+    "Set NEXT_PUBLIC_TURNSTILE_SITE_KEY before publishing the inquiry form.",
+  );
+}
+
 const result = spawnSync(
   process.execPath,
   ["node_modules/next/dist/bin/next", "build"],
@@ -53,4 +63,5 @@ const result = spawnSync(
 if (result.error) throw result.error;
 if (result.status !== 0) process.exit(result.status ?? 1);
 if (process.platform === "win32") await normalizeSegmentPaths("out");
+await protectExport("out");
 await generateImages();

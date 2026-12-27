@@ -16,6 +16,7 @@ const limits = {
   description: 10_000,
 };
 const securityHeaders = {
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
   "Cache-Control": "no-store",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -104,7 +105,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     }
     fields[key] = value.trim();
   }
-  if (!/^[^\s<>@]+@[^\s<>@]+\.[^\s<>@]+$/.test(fields.email)) {
+  if (!/^[^\s<>@,;:"]+@[^\s<>@,;:"]+\.[^\s<>@,;:"]+$/.test(fields.email)) {
     return reply(400, "Please enter a valid email address.");
   }
   if (
@@ -126,6 +127,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   ) {
     return reply(400, "Please complete the verification and try again.");
   }
+  const verificationStarted = Date.now();
   const verification = await verifyInquiryChallenge(
     request,
     input.challengeToken,
@@ -143,6 +145,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      redirect: "error",
       signal: AbortSignal.timeout(10_000),
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,
@@ -184,13 +187,21 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     ) {
       throw new Error("Invalid provider response");
     }
+    const verificationMs = started - verificationStarted;
+    const elapsedMs = Date.now() - started;
     console.info("inquiry_accepted", {
       messageId: result.id,
-      elapsedMs: Date.now() - started,
+      verificationMs,
+      elapsedMs,
     });
     return Response.json(
       { messageId: result.id },
-      { headers: securityHeaders },
+      {
+        headers: {
+          ...securityHeaders,
+          "Server-Timing": `verification;dur=${verificationMs}, resend;dur=${elapsedMs}`,
+        },
+      },
     );
   } catch (error) {
     const timedOut =

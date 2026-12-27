@@ -8,6 +8,7 @@ import type { CatalogueComposition } from "../constants/catalogue-compositions";
 type CompositionFamily = (typeof compositionFamilies)[number];
 
 export type ProductSelection = {
+  it: boolean;
   family: Pick<
     CompositionFamily,
     "slug" | "name" | "inspiration" | "cataloguePage"
@@ -29,12 +30,16 @@ export function ProductDetailDialog({
   const [transitionState, setTransitionState] = useState<
     "opening" | "open" | "closing"
   >("opening");
-  const { family, piece } = product;
+  const { it, family, piece } = product;
   const title = `${family.name} ${piece.number}`;
   const assetFolder = drawingFolders[family.slug];
   const drawingName = `${assetFolder.replaceAll(" ", "_")}_${piece.number}.png`;
   const drawingSrc = `/images/Artissimo_asset_library/${encodeURIComponent(assetFolder)}/${drawingName}`;
-  const emailSubject = encodeURIComponent(`Artissimo 100 — ${title} inquiry`);
+  const emailSubject = encodeURIComponent(
+    it
+      ? `Richiesta di informazioni su Artissimo 100 — ${title}`
+      : `Artissimo 100 — ${title} inquiry`,
+  );
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -123,7 +128,9 @@ export function ProductDetailDialog({
       <div className="relative p-5 pt-16 md:p-10 md:pt-16 lg:p-12">
         <button
           type="button"
-          aria-label="Close product details"
+          aria-label={
+            it ? "Chiudi i dettagli dell’opera" : "Close product details"
+          }
           autoFocus
           onClick={requestClose}
           className="absolute top-2 right-2 flex size-11 cursor-pointer items-center justify-center text-2xl text-[#7c5f2d] hover:text-[#705427] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7c5f2d] md:top-3 md:right-3"
@@ -134,7 +141,7 @@ export function ProductDetailDialog({
           <div className="relative aspect-[489/413]">
             <LoadingImage
               src={drawingSrc}
-              alt={`${title} composition`}
+              alt={it ? `Composizione ${title}` : `${title} composition`}
               fill
               sizes="(min-width: 1024px) 460px, (min-width: 768px) 45vw, 90vw"
               className="object-contain"
@@ -142,68 +149,86 @@ export function ProductDetailDialog({
           </div>
           <div>
             <p className="text-[0.625rem] tracking-[0.16em] text-antique-gold uppercase">
-              Artissimo 100 · Composition {piece.number}
+              {it
+                ? "Artissimo 100 · Composizione"
+                : "Artissimo 100 · Composition"}{" "}
+              {piece.number}
             </p>
             <h2
               id="product-detail-title"
               className="collection-heading mt-4 text-section-title leading-none"
             >
-              {family.name} Design
+              {it ? `Serie ${family.name}` : `${family.name} Design`}
             </h2>
             <p
               id="product-detail-description"
               className="mt-5 max-w-sm text-body text-background/75"
             >
-              {family.inspiration}. A modular composition from the Artissimo 100
-              collection, designed to become part of your architecture.
+              {family.inspiration}
+              {it
+                ? ". Una composizione modulare della collezione Artissimo 100, pensata per integrarsi nell’architettura."
+                : ". A modular composition from the Artissimo 100 collection, designed to become part of your architecture."}
             </p>
             <dl className="mt-7 grid grid-cols-[auto_1fr] gap-x-6 gap-y-4 border-t border-background/20 pt-6 text-xs leading-relaxed">
               <dt className="text-[0.625rem] tracking-[0.08em] uppercase">
-                Composition
+                {it ? "Composizione" : "Composition"}
               </dt>
               <dd>{title}</dd>
               {piece.millimeters && (
                 <>
                   <dt className="text-[0.625rem] tracking-[0.08em] uppercase">
-                    Dimensions
+                    {it ? "Dimensioni" : "Dimensions"}
                   </dt>
                   <dd>
                     {piece.millimeters} mm
                     <br />
-                    {piece.inches} in
+                    {it ? piece.inches.replaceAll(".", ",") : piece.inches}{" "}
+                    {it ? "pollici" : "in"}
                   </dd>
                 </>
               )}
               {piece.panelMillimeters && (
                 <>
                   <dt className="text-[0.625rem] tracking-[0.08em] uppercase">
-                    Panel size
+                    {it ? "Dimensioni del pannello" : "Panel size"}
                   </dt>
                   <dd>{piece.panelMillimeters} mm</dd>
                 </>
               )}
               <dt className="text-[0.625rem] tracking-[0.08em] uppercase">
-                Construction
+                {it ? "Struttura" : "Construction"}
               </dt>
-              <dd>Modular configuration</dd>
+              <dd>
+                {it ? "Configurazione modulare" : "Modular configuration"}
+              </dd>
               <dt className="text-[0.625rem] tracking-[0.08em] uppercase">
-                Customisation
+                {it ? "Personalizzazione" : "Customisation"}
               </dt>
-              <dd>Discuss a configuration for your space</dd>
+              <dd>
+                {it
+                  ? "Parliamo di una configurazione per il tuo spazio"
+                  : "Discuss a configuration for your space"}
+              </dd>
             </dl>
             <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
                 href={`mailto:info@artigiani.design?subject=${emailSubject}`}
                 className="inline-flex min-h-11 items-center justify-center border border-[#7c5f2d] px-4 text-[0.625rem] tracking-[0.08em] text-[#7c5f2d] uppercase hover:bg-[#7c5f2d] hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7c5f2d]"
               >
-                Email about this design
+                {it ? "Scrivici per quest’opera" : "Email about this design"}
               </a>
               <CatalogueLink
+                it={it}
                 page={piece.cataloguePage ?? family.cataloguePage}
-                label={`View ${family.name} catalogue`}
+                label={
+                  it
+                    ? `Sfoglia il catalogo ${family.name}`
+                    : `View ${family.name} catalogue`
+                }
                 className="inline-flex min-h-11 items-center gap-3 text-[0.625rem] tracking-[0.08em] text-[#7c5f2d] uppercase underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
               >
-                View {family.name} catalogue <span aria-hidden="true">↗</span>
+                {it ? "Catalogo" : "View"} {family.name}{" "}
+                {it ? "PDF" : "catalogue"} <span aria-hidden="true">↗</span>
               </CatalogueLink>
             </div>
           </div>

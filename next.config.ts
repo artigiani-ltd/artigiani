@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       loader: "custom",
       loaderFile: "./src/app/image-loader.ts",
     }),
-    imageSizes: [32, 48, 64, 96, 128, 256, 384, 512],
+    imageSizes: [32, 48, 64, 96, 128, 256, 288, 384, 512],
     qualities: [75, 85],
   },
   ...(!isPagesBuild && {
@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
               value: "strict-origin-when-cross-origin",
             },
             { key: "X-Frame-Options", value: "DENY" },
+            {
+              key: "Content-Security-Policy",
+              value:
+                "frame-ancestors 'none'; base-uri 'none'; object-src 'none'; form-action 'self'",
+            },
+            {
+              key: "Permissions-Policy",
+              value: "camera=(), microphone=(), geolocation=()",
+            },
           ],
         },
       ];

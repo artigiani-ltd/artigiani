@@ -15,28 +15,33 @@ const friezePieces = firstFamily.pieces.flatMap((_, index) =>
   })),
 );
 
-export function CompositionFrieze() {
+export function CompositionFrieze({ it }: { it: boolean }) {
   return (
     <div className="-mx-(--page-gutter) mb-10 pb-9 text-center md:mb-14 md:pb-12">
       <h2
         id="compositions-title"
         className="px-6 text-center text-sm tracking-[0.2em] text-[#705427] uppercase md:text-lg"
       >
-        {compositionCount} compositions
+        {compositionCount} {it ? "composizioni" : "compositions"}
       </h2>
       <p className="mt-3 px-6 text-center text-body">
         <span lang="it">Ogni elemento viene selezionato e rifinito a mano</span>
-        <br />
-        <span className="text-background/75 italic">
-          Each element is selected and finished by hand
-        </span>
+        {!it && (
+          <>
+            <br />
+            <span className="text-background/75 italic">
+              Each element is selected and finished by hand
+            </span>
+          </>
+        )}
       </p>
       <CatalogueLink
+        it={it}
         download
-        label="Download catalogue"
+        label={it ? "Scarica il catalogo" : "Download catalogue"}
         className="mt-2 inline-flex min-h-11 items-center px-3 text-[0.6875rem] tracking-[0.16em] text-[#705427] uppercase underline underline-offset-4 hover:decoration-2 focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        Download catalogue (PDF)
+        {it ? "Scarica il catalogo (PDF)" : "Download catalogue (PDF)"}
       </CatalogueLink>
       <CompositionFriezeTrack>
         {friezePieces.map(({ slug, piece }) => (
@@ -53,7 +58,8 @@ export function CompositionFrieze() {
         href={`#${firstFamily.slug}`}
         className="inline-flex min-h-11 items-center gap-3 px-3 text-[0.6875rem] tracking-[0.16em] text-[#705427] uppercase underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        Begin with 01 · {firstFamily.name} Design
+        {it ? "Inizia da 01 ·" : "Begin with 01 ·"}{" "}
+        {it ? `Serie ${firstFamily.name}` : `${firstFamily.name} Design`}
         <span aria-hidden="true" className="text-base">
           ↓
         </span>

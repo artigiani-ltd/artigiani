@@ -8,6 +8,7 @@ export async function verifyInquiryChallenge(
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
       {
         method: "POST",
+        redirect: "error",
         headers: { "Content-Type": "application/json" },
         signal: AbortSignal.timeout(5_000),
         body: JSON.stringify({

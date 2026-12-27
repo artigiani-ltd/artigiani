@@ -67,6 +67,10 @@ describe("inquiry endpoint", () => {
     expect(await response.json()).toEqual({ messageId: "email-123" });
     const [url, options] = provider.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
+    expect(options?.redirect).toBe("error");
+    expect(response.headers.get("Server-Timing")).toMatch(
+      /^verification;dur=\d+, resend;dur=\d+$/,
+    );
     expect(JSON.parse(String(options?.body))).toMatchObject({
       from: env.EMAIL_FROM,
       to: [env.EMAIL_TO],
@@ -91,6 +95,8 @@ describe("inquiry endpoint", () => {
 
   it.each([
     { email: "not-an-email" },
+    { email: "name,second@example.com" },
+    { email: "name;second@example.com" },
     { name: " " },
     { subject: "Injected\r\nBcc: bad@example.com" },
     { subject: "a".repeat(201) },

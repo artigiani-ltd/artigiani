@@ -8,7 +8,14 @@ The team built the Next.js redesign previewed at [artigiani.pages.dev](https://a
 
 Protect existing Italian and English search traffic during the redesign launch, then grow qualified organic inquiries for Artissimo 100 and bespoke wall art. Measure Google visibility by query, country and language. A first-place ranking cannot be guaranteed.
 
-This is a plan. The public WordPress [sitemap index](https://artigiani.design/sitemap_index.xml) linked to a [page sitemap](https://artigiani.design/page-sitemap.xml) with 21 URLs on 19 December 2026. The local Next.js export lists seven English pages. **Resolve the language and product page gaps before switching DNS.**
+On 26 December 2026 the public [WordPress page sitemap](https://artigiani.design/page-sitemap.xml) listed 21 URLs and [95 distinct images](legacy-images.csv). The redesign has 11 English pages at the root and 11 Italian pages under `/it`. The [route pairs](../src/app/constants/routes.ts) include the four dedicated artwork families and three interior projects.
+
+### Release checks
+
+- Run `pnpm build` then `pnpm check:seo`, or `pnpm build:pages` then `pnpm check:seo --pages` with the same environment as the build. Run once for staging and again with the production variables below. The check reads the built HTML, sitemap, media files and crawl directives.
+- The [CloudFront viewer-request function](../deployment/cloudfront-redirects.js) maps 18 changed WordPress paths and two sitemaps. Test it in JavaScript runtime 2.0 on a staging distribution before associating it with production. If an existing function resolves extensionless URLs, integrate redirects before its origin rewrites. Preserve the previous association for rollback. The function is separate from Next.js and the Pages export.
+- Keep `/` in English and link directly to `/it`. Monitor Italian homepage traffic across both paths because the old Italian homepage URL now serves English. Keep both privacy routes on the previous origin until approved replacements exist. Preserve the old uploads path until the inventoried images have been matched to authorized originals.
+- Ask an Italian editor to review both the language and material claims before publication. Confirm the living room wood species with the studio. The catalogue and project text need verification where walnut and mahogany descriptions differ.
 
 ## P0 · Before moving content
 
@@ -19,35 +26,35 @@ The previous developer is unavailable. Start the public inventory now while Arti
 - [ ] Ask Artigiani which registrar, DNS and hosting accounts it controls. If needed, have the registered owner recover access directly through the providers. Obtain a full WordPress backup if hosting access permits. Keep backups and private exports outside Git.
 - [ ] Before switching traffic, confirm who can change the domain’s DNS. Record the current website records and rollback steps. If moving nameservers, obtain and reconcile the complete zone, including email and verification records. Public DNS lookups alone cannot establish a complete inventory. Confirm whether the old host will remain available for rollback.
 - [ ] With authorized DNS access, verify the artigiani.design Domain property in Google Search Console and preserve verification through cutover. Use any available Search Console data and traffic logs to find additional URLs. Export up to 90 days and the same period last year where available. Save clicks, impressions, CTR and average position by landing page, query, country and device. Separate branded and discovery searches. Record indexed pages, linked URLs and organic inquiries if tracked. If historical data is unavailable, record the gap and start a baseline from the first available date.
-- [ ] Confirm the language strategy with the owner. Prefer keeping Italian at the root and English under `/en/` to preserve current language paths. The app currently declares English in `src/app/layout.tsx` and pairs an Italian title with an English description in `src/app/constants/site-metadata.ts`. Approve final routes and translations before building redirects.
+- [x] Use the English root and Italian subdirectory with reciprocal page links.
 - [ ] For each source URL, record its language, traffic, title, description, main heading, copy, images, captions, downloads, internal links, final URL, response code and review status. Transfer useful details and original authorized media. Compare each destination with its source in both languages and obtain editorial approval.
 
 ### WordPress transfer worksheet
 
 Paths are relative to https://artigiani.design. The last column identifies existing app content to review. It is **not a redirect map**. A dash means no counterpart appeared in the sitemap. Verify language and equivalence from the page itself.
 
-| Content         | Italian source                        | English source                         | App coverage or decision                          |
-| --------------- | ------------------------------------- | -------------------------------------- | ------------------------------------------------- |
-| Home            | `/`                                   | `/en/artigiani-design-en/`             | `/` and maker story in `/about`                   |
-| Products        | `/prodotti/`                          | —                                      | `/products`                                       |
-| Flower          | `/artissimo-100-flower-design/`       | `/en/artissimo-100-flower-design-en/`  | Review Flower content in `/products`              |
-| Wave            | `/artissimo-100-wave-design/`         | `/en/artissimo-100-wave/`              | Review Wave content in `/products`                |
-| Wave Cluster    | `/artissimo-100-wave-cluster-design/` | `/en/artissimo-100-wave-cluster/`      | Review Wave Cluster content in `/products`        |
-| Rain Drops      | `/artissimo-100-rain-drops-design/`   | `/en/artissimo-100-rain-drops/`        | Review Rain Drops content in `/products`          |
-| Living room     | `/artissimo100-living-room/`          | `/en/artissimo-100-living-room/`       | `/designs/living-room`                            |
-| Master bedroom  | `/artissimo-100-master-bedroom-2/`    | `/en/artissimo-100-master-bedroom/`    | `/designs/master-bedroom`                         |
-| Hotel reception | `/artissimo-100-hotel-reception/`     | `/en/artissimo-100-hotel-reception-2/` | `/designs/hotel-reception`                        |
-| Contact         | `/contatti/`                          | `/en/contacts/`                        | `/contact`                                        |
-| Privacy         | `/privacy-policy-2/`                  | `/en/privacy-policy/`                  | Confirm current policies and approve destinations |
+| Content         | Italian source                        | English source                         | App coverage or decision                                   |
+| --------------- | ------------------------------------- | -------------------------------------- | ---------------------------------------------------------- |
+| Home            | `/`                                   | `/en/artigiani-design-en/`             | `/` and maker story in `/about`                            |
+| Products        | `/prodotti/`                          | —                                      | `/products`                                                |
+| Flower          | `/artissimo-100-flower-design/`       | `/en/artissimo-100-flower-design-en/`  | `/it/collezione/flower` and `/products/flower`             |
+| Wave            | `/artissimo-100-wave-design/`         | `/en/artissimo-100-wave/`              | `/it/collezione/wave` and `/products/wave`                 |
+| Wave Cluster    | `/artissimo-100-wave-cluster-design/` | `/en/artissimo-100-wave-cluster/`      | `/it/collezione/wave-cluster` and `/products/wave-cluster` |
+| Rain Drops      | `/artissimo-100-rain-drops-design/`   | `/en/artissimo-100-rain-drops/`        | `/it/collezione/rain-drops` and `/products/rain-drops`     |
+| Living room     | `/artissimo100-living-room/`          | `/en/artissimo-100-living-room/`       | `/designs/living-room`                                     |
+| Master bedroom  | `/artissimo-100-master-bedroom-2/`    | `/en/artissimo-100-master-bedroom/`    | `/designs/master-bedroom`                                  |
+| Hotel reception | `/artissimo-100-hotel-reception/`     | `/en/artissimo-100-hotel-reception-2/` | `/designs/hotel-reception`                                 |
+| Contact         | `/contatti/`                          | `/en/contacts/`                        | `/contact`                                                 |
+| Privacy         | `/privacy-policy-2/`                  | `/en/privacy-policy/`                  | Confirm current policies and approve destinations          |
 
-- [ ] Review all eight product URLs individually. Prefer retaining dedicated, linkable pages when the designs have distinct specifications, imagery or search demand. Confirm new pages with the owner. Consolidate only where the destination answers the same visitor questions in the same language. Verify that important details are readable without opening a dialog.
+- [ ] Review the eight dedicated artwork pages against the previous content and approve the translations, captions, dimensions and finishes.
 - [ ] Keep working URLs where practical. For changed paths, implement one permanent 301 to the final equivalent URL at the CloudFront edge or origin. Test query-dependent rules explicitly. Do not rely on the Pages `public/_redirects` file for production. Preserve valuable media URLs or redirect to matching assets. Return real 404s for intentionally retired resources with no equivalent. Avoid blanket redirects to home or the catalog.
 
 ## P0 · Before switching DNS
 
 - [ ] For every translated pair, set the correct HTML language, localized title, description, main heading and self-canonical. Add reciprocal absolute `hreflang` links for `it` and `en`, including each page itself. Link language choices with ordinary anchors. Check [Google’s localized page guidance](https://developers.google.com/search/docs/specialty/international/localized-versions).
 - [ ] Test the production release through CloudFront. Inspect returned HTML and HTTP headers for each final URL. Verify meaningful text and crawlable links without interaction, one correct canonical, working media and no staging hostnames. Crawl from both homepages and resolve broken links and orphan pages.
-- [ ] Set production build variables `SITE_URL=https://artigiani.design` and `SITE_INDEXABLE=true`. Explicitly set `SITE_INDEXABLE=false` on previews because indexing defaults to enabled. Check `src/app/robots.ts`, `src/app/sitemap.ts` and the deployed responses. Production must allow crawling, omit unintended noindex directives and list only canonical, indexable 200 URLs in all supported languages.
+- [ ] Set production build variables `SITE_URL=https://artigiani.design` and `SITE_INDEXABLE=true`. Explicitly set `SITE_INDEXABLE=false` on previews to keep the deployment configuration explicit. Indexing requires the production origin and an explicit opt-in. Check `src/app/robots.ts`, `src/app/sitemap.ts` and the deployed responses. Production must allow crawling, omit unintended noindex directives and list only canonical, indexable 200 URLs in all supported languages.
 - [ ] Test every mapped URL through CloudFront and repeat after cutover. Check HTTP, www, trailing slashes, direct entry, missing paths and the inquiry flow. Record first status, redirect hops, final status, language and canonical. Resolve loops, unrelated destinations, broken assets and unexpected 404s before sign-off.
 - [ ] Verify that `/api/inquiry` reaches the intended backend through CloudFront and accepts form submissions. The repository includes a Pages Function. Confirm how production routes to it or its replacement.
 - [ ] Check cache headers and response bodies before and after release. Refresh stale HTML, redirects, robots.txt and sitemap.xml as needed. Verify that a cached staging noindex directive cannot reach production.
@@ -63,7 +70,7 @@ Paths are relative to https://artigiani.design. The last column identifies exist
 - [ ] Assign each page a distinct visitor question using real query data. Test “pannelli decorativi in legno” and “Italian sculptural wall panels” as starting themes. Write natural page titles and summaries in each language. Review snippets against the actual page content.
 - [ ] Explain the collection on the homepage. On product pages publish verified materials, sizes, finishes, installation options and how to request a quote. Link relevant room examples and the compositions PDF. Keep key facts in HTML.
 - [ ] Give each room page unique design context, panel choices and descriptive image captions. Distinguish concepts from completed installations. Link back to featured designs and contact. Use descriptive alt text for informative images and empty alt text for decorative duplicates.
-- [ ] Verify maker credentials on About and business details on Contact. Check existing `src/app/_components/OrganizationStructuredData.tsx` against visible facts. Validate eligible markup in [Rich Results Test](https://search.google.com/test/rich-results). Add product markup only where supported by accurate visible details.
+- [ ] Verify maker credentials on About and business details on Contact. Check existing `src/app/_components/PageFrame.tsx` against visible facts. Validate eligible markup in [Rich Results Test](https://search.google.com/test/rich-results). Add product markup only where supported by accurate visible details.
 - [ ] Track successful organic inquiries separately from contact clicks and PDF downloads. Verify a failed form submission never counts as a lead. Exclude personal form data from analytics.
 
 ## P1 · Measure and improve performance

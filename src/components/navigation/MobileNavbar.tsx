@@ -2,15 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import type { PageKey } from "@/app/constants/routes";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import type { NavbarLink } from "./types/navbar";
 import { useActiveNavigation } from "./useActiveNavigation";
 
 type MobileNavbarProps = {
+  it: boolean;
+  page: PageKey;
   brand: string;
   links: readonly NavbarLink[];
 };
 
-export function MobileNavbar({ brand, links }: MobileNavbarProps) {
+export function MobileNavbar({ page, it, brand, links }: MobileNavbarProps) {
   const navigationRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,7 +25,7 @@ export function MobileNavbar({ brand, links }: MobileNavbarProps) {
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const desktop = window.matchMedia("(min-width: 640px)");
+    const desktop = window.matchMedia("(min-width: 768px)");
 
     function closeOnDesktop() {
       if (desktop.matches) setIsMenuOpen(false);
@@ -59,23 +63,34 @@ export function MobileNavbar({ brand, links }: MobileNavbarProps) {
   return (
     <nav
       ref={navigationRef}
-      className="relative sm:hidden"
-      aria-label="Mobile navigation"
+      className="relative md:hidden"
+      aria-label={it ? "Navigazione mobile" : "Mobile navigation"}
     >
       <div className="flex min-h-(--navbar-height) items-center justify-between px-5">
         <Link
           className="font-brand text-[30px] leading-none text-foreground no-underline transition-colors duration-150 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-4"
-          href="/"
-          aria-label={`${brand} home`}
+          href={it ? "/it" : "/"}
+          aria-label={it ? `Pagina iniziale di ${brand}` : `${brand} home`}
           onClick={() => setIsMenuOpen(false)}
         >
           {brand}
         </Link>
+        <div className="mr-3 ml-auto flex">
+          <LanguageSwitcher it={it} page={page} />
+        </div>
         <button
           ref={toggleRef}
           type="button"
           className="inline-flex size-11 items-center justify-center text-foreground transition-colors duration-150 hover:text-gold focus-visible:outline-2 focus-visible:outline-offset-2"
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={
+            it
+              ? isMenuOpen
+                ? "Chiudi menu"
+                : "Apri menu"
+              : isMenuOpen
+                ? "Close menu"
+                : "Open menu"
+          }
           aria-controls="mobile-menu-links"
           aria-expanded={isMenuOpen}
           onClick={() => setIsMenuOpen((open) => !open)}

@@ -2,7 +2,7 @@ import { LoadingImage } from "@/components/images/LoadingImage";
 import banner from "../../../public/images/banner-gradient.jpg";
 import { ScrollParallax } from "./ScrollParallax";
 
-export function NatureInterior() {
+export function NatureInterior({ it }: { it: boolean }) {
   return (
     <section
       aria-labelledby="walls-title"
@@ -12,7 +12,11 @@ export function NatureInterior() {
         <ScrollParallax className="h-full" travel={0.65}>
           <LoadingImage
             src={banner}
-            alt="Three sculptural wood panels with flowing wave patterns."
+            alt={
+              it
+                ? "Tre pannelli in legno scolpito con motivi a onda."
+                : "Three sculptural wood panels with flowing wave patterns."
+            }
             fill
             sizes="100vw"
             className="object-cover object-[center_40%]"
@@ -31,11 +35,12 @@ export function NatureInterior() {
           id="walls-title"
           className="collection-heading text-section-title leading-none"
         >
-          Walls in Motion
+          {it ? "Pareti in movimento" : "Walls in Motion"}
         </h2>
         <p className="mt-3 max-w-xl text-body">
-          Undulating wall sculptures in natural seasoned wood, composed for your
-          own interiors.
+          {it
+            ? "Sculture da parete dalle linee ondulate, in legno naturale stagionato, composte per i tuoi interni."
+            : "Undulating wall sculptures in natural seasoned wood, composed for your own interiors."}
         </p>
       </div>
     </section>

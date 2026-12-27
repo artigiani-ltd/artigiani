@@ -24,6 +24,7 @@ Before the relevant work, read and follow the matching files below. These files 
 | User invokes `@ux-design` or requests usability, accessibility, or visitor flow improvements | [.agents/skills/ux-design/SKILL.md](.agents/skills/ux-design/SKILL.md) |
 | User invokes `@performance` or requests performance optimization | [.agents/skills/performance/SKILL.md](.agents/skills/performance/SKILL.md) |
 | User invokes `@review` or requests a code or regression review | [.agents/skills/review/SKILL.md](.agents/skills/review/SKILL.md) |
+| User invokes `@italian-translator` or work involves writing, translating, or reviewing Italian copy | [.agents/skills/italian-translator/SKILL.md](.agents/skills/italian-translator/SKILL.md) |
 | Delegate work or coordinate agents | [.agents/team.md](.agents/team.md), then only assigned role files |
 
 Keep universal constraints here. Add task-specific rules under `.agents/rules/` with a matching trigger above; maintain each rule in one place. Avoid volatile project-status descriptions.

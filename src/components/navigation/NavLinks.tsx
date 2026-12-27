@@ -6,14 +6,16 @@ import { useActiveNavigation } from "./useActiveNavigation";
 
 type NavLinksProps = {
   links: readonly NavbarLink[];
-  className: string;
+  className?: string;
 };
 
-export function NavLinks({ links, className }: NavLinksProps) {
+export function NavLinks({ links, className = "" }: NavLinksProps) {
   const { isActive, handleNavigation } = useActiveNavigation();
 
   return (
-    <ul className={`m-0 flex list-none items-center gap-7.5 p-0 ${className}`}>
+    <ul
+      className={`m-0 flex list-none items-center gap-4 lg:gap-7.5 p-0 ${className}`}
+    >
       {links.map(({ label, href }) => {
         const active = isActive(href);
         return (

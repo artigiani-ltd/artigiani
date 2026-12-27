@@ -1,13 +1,11 @@
 "use client";
 
 import { type ReactNode, useRef } from "react";
-import { scenes, type HeroScene } from "../constants/hero-scenes";
+import { getScenes, type HeroScene } from "../constants/hero-scenes";
 
-type HeroPlaybackProps = {
-  children: ReactNode;
-};
+type HeroPlaybackProps = { it: boolean; children: ReactNode };
 
-export function HeroPlayback({ children }: HeroPlaybackProps) {
+export function HeroPlayback({ it, children }: HeroPlaybackProps) {
   const heroRef = useRef<HTMLElement>(null);
 
   function selectScene({ id, seekTime }: HeroScene) {
@@ -31,14 +29,14 @@ export function HeroPlayback({ children }: HeroPlaybackProps) {
         <div
           className="hero-progress flex items-center text-xs tracking-widest tabular-nums"
           role="group"
-          aria-label="Artwork scenes"
+          aria-label={it ? "Immagini delle opere" : "Artwork scenes"}
         >
-          {scenes.map((scene, index) => (
+          {getScenes(it).map((scene, index) => (
             <button
               key={scene.id}
               type="button"
               className="grid size-11 cursor-pointer place-items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2"
-              aria-label={`Show image ${index + 1}: ${scene.lines.join(" ")}`}
+              aria-label={`${it ? "Mostra immagine" : "Show image"} ${index + 1}: ${scene.lines.join(" ")}`}
               onClick={() => selectScene(scene)}
             >
               <span className="hero-scene-number" data-scene={scene.id}>

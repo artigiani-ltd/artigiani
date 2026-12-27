@@ -9,7 +9,13 @@ type HeroFamily = Pick<
   "slug" | "name" | "inspiration" | "description" | "count" | "heroImage"
 >;
 
-export function ProductHero({ families }: { families: HeroFamily[] }) {
+export function ProductHero({
+  it,
+  families,
+}: {
+  it: boolean;
+  families: HeroFamily[];
+}) {
   const [activeSlug, setActiveSlug] = useState<HeroFamily["slug"]>("flower");
   const activeIndex = families.findIndex(({ slug }) => slug === activeSlug);
   const lastPointerPosition = useRef<{ x: number; y: number } | null>(null);
@@ -105,7 +111,7 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <span className="font-(family-name:--font-editorial) text-[clamp(1.5rem,2.8vw,2.75rem)] leading-none italic">
-                    {designName} Design
+                    {it ? `Serie ${family.name}` : `${designName} Design`}
                   </span>
                   <span
                     aria-hidden="true"
@@ -128,14 +134,18 @@ export function ProductHero({ families }: { families: HeroFamily[] }) {
                     {family.inspiration}
                   </p>
                   <p className="mt-3 max-w-md text-body">
-                    {family.description} The design family includes{" "}
-                    {family.count} modular&nbsp;compositions.
+                    {family.description}{" "}
+                    {it ? "La serie comprende" : "The design family includes"}{" "}
+                    {family.count}{" "}
+                    {it ? "composizioni modulari." : "modular compositions."}
                   </p>
                   <a
                     href={`#${family.slug}`}
                     className="mt-4 mb-3 inline-flex min-h-11 items-center bg-background px-4 text-[0.625rem] font-semibold tracking-[0.08em] text-foreground uppercase hover:bg-[#7c5f2d] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground md:mb-5 md:group-last/family:mb-0"
                   >
-                    View {designName} compositions
+                    {it
+                      ? `Scopri le composizioni ${family.name}`
+                      : `View ${designName} compositions`}
                   </a>
                 </div>
               </div>

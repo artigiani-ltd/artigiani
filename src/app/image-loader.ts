@@ -1,8 +1,11 @@
 "use client";
 
 import type { ImageLoaderProps } from "next/image";
-import { pagesImagePath } from "./pages-image-path.mjs";
+import { maxDrawingWidth, pagesImagePath } from "./pages-image-path.mjs";
 
 export default function imageLoader({ src, width }: ImageLoaderProps) {
-  return `${pagesImagePath}${src}/${width}.webp`;
+  const size = src.startsWith("/images/Artissimo_asset_library/")
+    ? Math.min(width, maxDrawingWidth)
+    : width;
+  return `${pagesImagePath}${src}/${size}.webp`;
 }

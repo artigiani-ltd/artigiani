@@ -2,11 +2,13 @@ import { ArtworkImage } from "../../_components/ArtworkImage";
 import type { ArchitecturalView } from "../constants/design-details";
 
 type ArchitecturalDetailsProps = {
+  it: boolean;
   views: readonly ArchitecturalView[];
   description: string;
 };
 
 export function ArchitecturalDetails({
+  it,
   views,
   description,
 }: ArchitecturalDetailsProps) {
@@ -20,9 +22,9 @@ export function ArchitecturalDetails({
           id="details-title"
           className="collection-heading text-[clamp(1.75rem,2.8vw,2.75rem)] leading-[1.1]"
         >
-          Architectural Details
+          {it ? "Dettagli architettonici" : "Architectural Details"}
           <br />
-          &amp; Perspectives
+          {it ? "e prospettive" : "& Perspectives"}
         </h2>
         <p className="max-w-sm text-body md:max-w-none">{description}</p>
       </div>
