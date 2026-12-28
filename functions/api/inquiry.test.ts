@@ -147,6 +147,14 @@ describe("inquiry endpoint", () => {
 
   it.each([
     { email: "not-an-email" },
+    { email: "user@example" },
+    { email: "visitor@-example.com" },
+    { email: "two..dots@example.com" },
+    { phone: "phone123456" },
+    { phone: "12345" },
+    { phone: "1234567890123456" },
+    { subject: "   " },
+    { description: "  \n " },
     { email: "name,second@example.com" },
     { email: "name;second@example.com" },
     { name: " " },
@@ -159,6 +167,15 @@ describe("inquiry endpoint", () => {
   ])("rejects invalid fields before contacting Resend: %j", async (invalid) => {
     expect((await submit({ ...fields, ...invalid })).status).toBe(400);
     expect(provider).not.toHaveBeenCalled();
+  });
+
+  it("accepts formatted international numbers and multiline inquiries", async () => {
+    const response = await submit({
+      ...fields,
+      phone: "+39 (0445) 123-456",
+      description: "Line one\nLine two",
+    });
+    expect(response.status).toBe(200);
   });
 
   it("rejects cross-origin submissions", async () => {

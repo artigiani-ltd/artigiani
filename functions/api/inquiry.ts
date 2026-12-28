@@ -1,5 +1,9 @@
 import { renderInquiryEmail } from "../_lib/inquiry-email";
 import { verifyInquiryChallenge } from "../_lib/verify-inquiry-challenge";
+import {
+  inquiryFieldError,
+  inquiryFields,
+} from "../../src/app/contact/constants/inquiry-validation";
 
 interface Env {
   RESEND_API_KEY: string;
@@ -8,13 +12,6 @@ interface Env {
   TURNSTILE_SECRET_KEY: string;
 }
 
-const limits = {
-  name: 120,
-  email: 254,
-  phone: 50,
-  subject: 200,
-  description: 10_000,
-};
 const securityHeaders = {
   "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
   "Cache-Control": "no-store",
@@ -91,23 +88,11 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     return reply(400, "Please refresh the page and try again.");
   }
   const fields: Record<string, string> = {};
-  for (const [key, limit] of Object.entries(limits)) {
+  for (const key of inquiryFields) {
     const value = input[key];
-    if (
-      typeof value !== "string" ||
-      !value.trim() ||
-      value.trim().length > limit ||
-      (key !== "description" && /\p{Cc}/u.test(value))
-    ) {
-      return reply(
-        400,
-        `Please enter a valid ${key} (up to ${limit} characters).`,
-      );
-    }
-    fields[key] = value.trim();
-  }
-  if (!/^[^\s<>@,;:"]+@[^\s<>@,;:"]+\.[^\s<>@,;:"]+$/.test(fields.email)) {
-    return reply(400, "Please enter a valid email address.");
+    const error = inquiryFieldError(key, value);
+    if (error) return reply(400, error);
+    fields[key] = String(value).trim();
   }
   const recipient =
     url.hostname === "artigiani.design" ||
