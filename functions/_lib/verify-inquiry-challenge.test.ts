@@ -35,7 +35,7 @@ describe("inquiry challenge verification", () => {
       remoteip: "192.0.2.1",
     });
     expect(options?.signal).toBeInstanceOf(AbortSignal);
-    expect(options?.redirect).toBe("error");
+    expect(options?.redirect).toBe("manual");
   });
 
   it.each([
@@ -52,6 +52,10 @@ describe("inquiry challenge verification", () => {
   });
 
   it("fails closed on provider errors, malformed JSON, and network failures", async () => {
+    provider.mockResolvedValueOnce(Response.redirect("https://example.com"));
+    expect(await verifyInquiryChallenge(request, "token", "secret")).toBe(
+      "unavailable",
+    );
     provider.mockResolvedValueOnce(
       new Response("Unavailable", { status: 503 }),
     );

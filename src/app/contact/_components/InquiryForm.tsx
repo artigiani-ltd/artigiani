@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { InquiryChallenge } from "./InquiryChallenge";
 import { italianInquiryError } from "../constants/inquiry-errors";
+import {
+  inquiryFieldError,
+  inquiryFields,
+  inquiryLimits,
+  type InquiryField,
+} from "../constants/inquiry-validation";
 
 const fieldClassName =
   "mt-2 w-full rounded-none border-b border-background/30 bg-transparent px-0 py-4 text-base text-background placeholder:text-background/55 disabled:cursor-not-allowed disabled:opacity-100";
@@ -18,6 +24,31 @@ export function InquiryForm({
     "idle" | "sending" | "success" | "error"
   >("idle");
   const [message, setMessage] = useState("");
+  const [errors, setErrors] = useState<Partial<Record<InquiryField, string>>>(
+    {},
+  );
+  function fieldProps(field: InquiryField) {
+    return {
+      id: `inquiry-${field}`,
+      name: field,
+      maxLength: inquiryLimits[field],
+      "aria-invalid": !!errors[field],
+      "aria-describedby": errors[field] ? `inquiry-${field}-error` : undefined,
+      onChange(event: FormEvent<HTMLInputElement | HTMLTextAreaElement>) {
+        if (!errors[field]) return;
+        const error = inquiryFieldError(field, event.currentTarget.value);
+        setErrors((previous) => ({ ...previous, [field]: error }));
+      },
+    };
+  }
+  function fieldError(field: InquiryField) {
+    const error = errors[field];
+    return error ? (
+      <p id={`inquiry-${field}-error`} className="mt-2 text-sm text-background">
+        {it ? italianInquiryError(error) : error}
+      </p>
+    ) : null;
+  }
   const [challengeToken, setChallengeToken] = useState("");
   const [challengeAttempt, setChallengeAttempt] = useState(0);
   const attempt = useRef<{ fingerprint: string; id: string } | null>(null);
@@ -33,6 +64,21 @@ export function InquiryForm({
   async function submitInquiry(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (sending.current) return;
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    const nextErrors: Partial<Record<InquiryField, string>> = {};
+    for (const field of inquiryFields) {
+      const error = inquiryFieldError(field, fields[field]);
+      if (error) nextErrors[field] = error;
+    }
+    setErrors(nextErrors);
+    const firstError = inquiryFields.find((field) => nextErrors[field]);
+    if (firstError) {
+      setMessage("");
+      setStatus("idle");
+      form.querySelector<HTMLElement>(`#inquiry-${firstError}`)?.focus();
+      return;
+    }
     if (!challengeToken) {
       setStatus("error");
       setMessage(
@@ -42,8 +88,6 @@ export function InquiryForm({
       );
       return;
     }
-    const form = event.currentTarget;
-    const fields = Object.fromEntries(new FormData(form));
     // Challenge tokens change on retry; the email idempotency key follows only the inquiry fields.
     delete fields["cf-turnstile-response"];
     const fingerprint = JSON.stringify(fields);
@@ -138,6 +182,7 @@ export function InquiryForm({
         method="post"
         action="/api/inquiry"
         onSubmit={submitInquiry}
+        noValidate
         className="mt-10"
         aria-busy={status === "sending"}
       >
@@ -168,15 +213,14 @@ export function InquiryForm({
               {it ? "Il tuo nome" : "Your name"}
             </label>
             <input
-              id="inquiry-name"
-              name="name"
-              maxLength={120}
+              {...fieldProps("name")}
               type="text"
               autoComplete="name"
               required
               placeholder={it ? "Nome e cognome" : "Full name"}
               className={fieldClassName}
             />
+            {fieldError("name")}
           </div>
           <div>
             <label
@@ -186,15 +230,14 @@ export function InquiryForm({
               {it ? "Indirizzo email" : "Email address"}
             </label>
             <input
-              id="inquiry-email"
-              name="email"
-              maxLength={254}
+              {...fieldProps("email")}
               type="email"
               autoComplete="email"
               required
               placeholder={it ? "nome@esempio.it" : "you@example.com"}
               className={fieldClassName}
             />
+            {fieldError("email")}
           </div>
           <div>
             <label
@@ -204,9 +247,7 @@ export function InquiryForm({
               {it ? "Numero di telefono" : "Phone number"}
             </label>
             <input
-              id="inquiry-phone"
-              name="phone"
-              maxLength={50}
+              {...fieldProps("phone")}
               type="tel"
               autoComplete="tel"
               placeholder={
@@ -217,6 +258,7 @@ export function InquiryForm({
               required
               className={fieldClassName}
             />
+            {fieldError("phone")}
           </div>
           <div>
             <label
@@ -226,10 +268,10 @@ export function InquiryForm({
               {it ? "Oggetto" : "Subject"}
             </label>
             <input
-              id="inquiry-subject"
-              name="subject"
+              {...fieldProps("subject")}
+
               ref={subjectRef}
-              maxLength={200}
+
               type="text"
               placeholder={
                 it
@@ -239,6 +281,7 @@ export function InquiryForm({
               required
               className={fieldClassName}
             />
+            {fieldError("subject")}
           </div>
           <div className="sm:col-span-2">
             <label
@@ -248,9 +291,7 @@ export function InquiryForm({
               {it ? "Descrizione" : "Description"}
             </label>
             <textarea
-              id="inquiry-description"
-              name="description"
-              maxLength={10000}
+              {...fieldProps("description")}
               rows={5}
               required
               placeholder={
@@ -260,6 +301,7 @@ export function InquiryForm({
               }
               className={`${fieldClassName} resize-none`}
             />
+            {fieldError("description")}
           </div>
           <InquiryChallenge
             it={it}

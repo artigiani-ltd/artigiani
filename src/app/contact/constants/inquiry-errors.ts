@@ -1,5 +1,9 @@
 const messages = new Map<string, string>([
   [
+    "Enter a phone number with 6 to 15 digits, including the country code.",
+    "Inserisci un numero di telefono da 6 a 15 cifre, compreso il prefisso internazionale.",
+  ],
+  [
     "Use POST to submit an inquiry.",
     "Usa il metodo POST per inviare la richiesta.",
   ],
