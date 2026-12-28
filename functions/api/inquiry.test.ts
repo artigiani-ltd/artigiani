@@ -8,7 +8,7 @@ vi.mock("../_lib/verify-inquiry-challenge", () => ({
 
 const env = {
   RESEND_API_KEY: "re_test",
-  EMAIL_FROM: "Artigiani <inquiries@notifications.artigiani.design>",
+  EMAIL_FROM: "Artigiani <notifications@artigiani.design>",
   EMAIL_TO: "staging@example.com",
   TURNSTILE_SECRET_KEY: "test-secret",
 };
@@ -103,15 +103,30 @@ describe("inquiry endpoint", () => {
   });
 
   it.each([
-    ["https://www.artigiani.design", "info@artigiani.design"],
-    ["https://artigiani.pages.dev", env.EMAIL_TO],
-  ])("routes inquiries from %s to %s", async (origin, recipient) => {
-    const response = await submit(fields, {}, env, origin);
-    expect(response.status).toBe(200);
-    expect(JSON.parse(String(provider.mock.calls[0][1]?.body)).to).toEqual([
-      recipient,
-    ]);
-  });
+    ["https://www.artigiani.design", env, "info@artigiani.design"],
+    [
+      "https://artigiani.pages.dev",
+      { ...env, EMAIL_TO: "info@artigiani.design" },
+      "info@artigiani.design",
+    ],
+    [
+      "https://development.artigiani.pages.dev",
+      { ...env, EMAIL_FROM: "Artigiani <notifications@resend.dev>" },
+      env.EMAIL_TO,
+    ],
+  ] as const)(
+    "uses the expected sender and recipient on %s",
+    async (origin, bindings, recipient) => {
+      const response = await submit(fields, {}, bindings, origin);
+      expect(response.status).toBe(200);
+      expect(JSON.parse(String(provider.mock.calls[0][1]?.body))).toMatchObject(
+        {
+          from: bindings.EMAIL_FROM,
+          to: [recipient],
+        },
+      );
+    },
+  );
 
   it("sends immediately after verification and waits for provider acceptance", async () => {
     vi.useFakeTimers();

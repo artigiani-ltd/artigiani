@@ -35,15 +35,15 @@ Use the existing **artigiani** project. You can finish steps 1–6 while the dom
 2. Choose **Encrypt** for these entries. This project uses [wrangler.jsonc](../wrangler.jsonc), which can replace plain dashboard variables during a Git build. The website address and public widget key will still be visible in the built site.
 3. Save the changes. Select **Production** and repeat using the last column. Keep existing working credentials if you already have them. Never paste private keys into GitHub, screenshots or this document.
 
-| Name                             | Preview                                         | Production before launch                        |
-| -------------------------------- | ----------------------------------------------- | ----------------------------------------------- |
-| `SITE_URL`                       | `https://development.artigiani.pages.dev`       | `https://artigiani.design`                      |
-| `SITE_INDEXABLE`                 | `false`                                         | `false`                                         |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public widget key                               | Public widget key                               |
-| `TURNSTILE_SECRET_KEY`           | Matching private widget key                     | Matching private widget key                     |
-| `RESEND_API_KEY`                 | Resend sending key                              | Resend sending key                              |
-| `EMAIL_FROM`                     | `Artigiani <onboarding@resend.dev>` for testing | Same test sender until step 8                   |
-| `EMAIL_TO`                       | Resend account email                            | Resend account email for testing on `pages.dev` |
+| Name                             | Preview                                            | Production before launch                     |
+| -------------------------------- | -------------------------------------------------- | -------------------------------------------- |
+| `SITE_URL`                       | `https://development.artigiani.pages.dev`          | `https://artigiani.design`                   |
+| `SITE_INDEXABLE`                 | `false`                                            | `false`                                      |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public widget key                                  | Public widget key                            |
+| `TURNSTILE_SECRET_KEY`           | Matching private widget key                        | Matching private widget key                  |
+| `RESEND_API_KEY`                 | Resend sending key                                 | Resend sending key                           |
+| `EMAIL_FROM`                     | `Artigiani <notifications@resend.dev>` for testing | `Artigiani <notifications@artigiani.design>` |
+| `EMAIL_TO`                       | Resend account email                               | `info@artigiani.design`                      |
 
 **Where to find the keys**
 
@@ -77,7 +77,7 @@ Use the existing **artigiani** project. You can finish steps 1–6 while the dom
 1. Open the [release comparison on GitHub](https://github.com/artigiani-ltd/artigiani/compare/main...development). Verify **base** `main` and **compare** `development`. Check that all changes belong in the release.
 2. Create the pull request. Wait for checks and approval, then merge. This merge triggers the Production build.
 3. In **Deployments**, open the new **Production** entry. Match its commit ID to the latest commit on `main`. Check the build log if it failed.
-4. Visit [artigiani.pages.dev](https://artigiani.pages.dev) in a private browser window. Test the menu, images, downloads and form. The production build still uses a test recipient on this hostname.
+4. Visit [artigiani.pages.dev](https://artigiani.pages.dev) in a private browser window. Test the menu, images, downloads and form layout. The main Pages address uses **Production** settings. Verify the sender in step 8 before testing email delivery here. Use the development preview for test messages.
 
 - [ ] The correct release is visible and [robots.txt](https://artigiani.pages.dev/robots.txt) still says `Disallow: /`.
 
@@ -101,13 +101,13 @@ Save the successful release URL. Confirm you can sign in to the domain registrar
 
 ### 8. Let the form send from Artigiani
 
-1. Open [Resend > Domains](https://resend.com/domains). Add `notifications.artigiani.design` as a sending domain, or open it if already configured.
+1. Open [Resend > Domains](https://resend.com/domains). Add `artigiani.design` as a sending domain, or open it if already configured.
 2. In **Cloudflare > artigiani.design > DNS > Records > Add record**, enter each record shown by Resend. Copy the type, name, value and priority exactly. Check the resulting hostname ends in `artigiani.design` only once. Keep the mailbox's existing MX records intact. See [Resend domain verification](https://resend.com/docs/dashboard/domains/introduction).
 3. In Resend, start verification and wait for **Verified**. Confirm the production API key can send from this domain.
-4. Return to **Workers & Pages > artigiani > Settings > Variables and Secrets > Production**. Edit `EMAIL_FROM` to `Artigiani <inquiries@notifications.artigiani.design>` and save. Leave Preview on the test sender.
+4. Return to **Workers & Pages > artigiani > Settings > Variables and Secrets > Production**. Edit `EMAIL_FROM` to `Artigiani <notifications@artigiani.design>` and save. Leave Preview on the test sender.
 5. Under **Deployments**, open the latest successful `main` deployment. Use **Retry deployment** to rebuild it with the updated settings. Wait for **Success**. Repeat this rebuild process whenever you change a variable.
 
-The form selects the recipient by the address in the visitor's browser. Both `artigiani.design` and `www.artigiani.design` send to **info@artigiani.design**. On `pages.dev`, the form uses `EMAIL_TO`. Changing that test value cannot reroute public inquiries.
+Cloudflare uses Production settings for the main Pages address even before the custom domain is connected. Both `artigiani.design` and `www.artigiani.design` send to **info@artigiani.design**. For `artigiani.pages.dev`, set `EMAIL_TO` in Production to **info@artigiani.design**. Branch previews use the test inbox in Preview.
 
 - [ ] The sending domain is verified and the latest Production build uses the new settings.
 

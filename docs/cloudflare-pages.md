@@ -36,7 +36,7 @@ does not create the remote Pages project or connect its Git repository.
    | Variable         | Initial testing value                          |
    | ---------------- | ---------------------------------------------- |
    | `RESEND_API_KEY` | Your API key; configure as an encrypted secret |
-   | `EMAIL_FROM`     | `Artigiani <onboarding@resend.dev>`            |
+   | `EMAIL_FROM`     | `Artigiani <notifications@resend.dev>`         |
    | `EMAIL_TO`       | `artigiani.tech@gmail.com`                     |
 
 The shared `resend.dev` sender is for testing and only sends to the address
@@ -93,7 +93,7 @@ inquiries. Without credentials, the endpoint returns a clear unavailable error.
 
 ## Verify an Artigiani sender before launch
 
-1. Add `notifications.artigiani.design` as a sending domain in Resend. Choose
+1. Add `artigiani.design` as a sending domain in Resend. Choose
    a sending region appropriate for your audience.
 2. Copy Resend's exact DKIM and sending SPF/MX records into Cloudflare DNS.
    Keep mail-related records DNS-only. Do not replace your existing root-domain
@@ -104,7 +104,7 @@ inquiries. Without credentials, the endpoint returns a clear unavailable error.
    domain, starting with monitoring where needed. Preserve existing mail-provider
    records. Use Resend's domain instructions as the source of record values.
 5. Change `EMAIL_FROM` to
-   `Artigiani <inquiries@notifications.artigiani.design>` and redeploy.
+   `Artigiani <notifications@artigiani.design>` and redeploy.
 
 See [Resend domain setup](https://resend.com/docs/dashboard/domains/introduction)
 and [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/).
@@ -114,7 +114,7 @@ and [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functio
 The endpoint validates all fields, rejects cross-origin requests and filled
 honeypots, and limits bodies to 32 KiB. The sender comes from `EMAIL_FROM`. Inquiries on
 `artigiani.design` and `www.artigiani.design` go to `info@artigiani.design`.
-Other hosts use `EMAIL_TO` for testing. It returns success only when Resend supplies a
+Set Production `EMAIL_TO` to `info@artigiani.design` for `artigiani.pages.dev`. Branch previews use the test inbox configured in Preview. It returns success only when Resend supplies a
 message ID. It does not send an acknowledgment to the visitor.
 
 Resend requests have a 10-second deadline. The browser stops waiting after
