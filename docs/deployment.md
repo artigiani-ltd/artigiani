@@ -35,15 +35,15 @@ Use the existing **artigiani** project. You can finish steps 1–6 while the dom
 2. Choose **Encrypt** for these entries. This project uses [wrangler.jsonc](../wrangler.jsonc), which can replace plain dashboard variables during a Git build. The website address and public widget key will still be visible in the built site.
 3. Save the changes. Select **Production** and repeat using the last column. Keep existing working credentials if you already have them. Never paste private keys into GitHub, screenshots or this document.
 
-| Name                             | Preview                                            | Production before launch                     |
-| -------------------------------- | -------------------------------------------------- | -------------------------------------------- |
-| `SITE_URL`                       | `https://development.artigiani.pages.dev`          | `https://artigiani.design`                   |
-| `SITE_INDEXABLE`                 | `false`                                            | `false`                                      |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public widget key                                  | Public widget key                            |
-| `TURNSTILE_SECRET_KEY`           | Matching private widget key                        | Matching private widget key                  |
-| `RESEND_API_KEY`                 | Resend sending key                                 | Resend sending key                           |
-| `EMAIL_FROM`                     | `Artigiani <notifications@resend.dev>` for testing | `Artigiani <notifications@artigiani.design>` |
-| `EMAIL_TO`                       | Resend account email                               | `info@artigiani.design`                      |
+| Name                             | Preview                                            | Production before launch                             |
+| -------------------------------- | -------------------------------------------------- | ---------------------------------------------------- |
+| `SITE_URL`                       | `https://development.artigiani.pages.dev`          | `https://artigiani.design`                           |
+| `SITE_INDEXABLE`                 | `false`                                            | `false`                                              |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Public widget key                                  | Public widget key                                    |
+| `TURNSTILE_SECRET_KEY`           | Matching private widget key                        | Matching private widget key                          |
+| `RESEND_API_KEY`                 | Resend sending key                                 | Resend sending key                                   |
+| `EMAIL_FROM`                     | `Artigiani <notifications@resend.dev>` for testing | `Artigiani <notifications@resend.dev>` until step 10 |
+| `EMAIL_TO`                       | Resend account email                               | `info@artigiani.design`                              |
 
 **Where to find the keys**
 
@@ -77,7 +77,7 @@ Use the existing **artigiani** project. You can finish steps 1–6 while the dom
 1. Open the [release comparison on GitHub](https://github.com/artigiani-ltd/artigiani/compare/main...development). Verify **base** `main` and **compare** `development`. Check that all changes belong in the release.
 2. Create the pull request. Wait for checks and approval, then merge. This merge triggers the Production build.
 3. In **Deployments**, open the new **Production** entry. Match its commit ID to the latest commit on `main`. Check the build log if it failed.
-4. Visit [artigiani.pages.dev](https://artigiani.pages.dev) in a private browser window. Test the menu, images, downloads and form layout. The main Pages address uses **Production** settings. Verify the sender in step 8 before testing email delivery here. Use the development preview for test messages.
+4. Visit [artigiani.pages.dev](https://artigiani.pages.dev) in a private browser window. Test the menu, images, downloads and form layout. The main Pages address uses **Production** settings. Use the development preview for test messages until the sender switch in step 10.
 
 - [ ] The correct release is visible and [robots.txt](https://artigiani.pages.dev/robots.txt) still says `Disallow: /`.
 
@@ -99,17 +99,15 @@ Save the successful release URL. Confirm you can sign in to the domain registrar
 
 - [ ] Cloudflare shows **Active** and ordinary email works in both directions. Resolve any mail problem before continuing.
 
-### 8. Let the form send from Artigiani
+### 8. Verify the sending domain before launch
 
 1. Open [Resend > Domains](https://resend.com/domains). Add `artigiani.design` as a sending domain, or open it if already configured.
 2. In **Cloudflare > artigiani.design > DNS > Records > Add record**, enter each record shown by Resend. Copy the type, name, value and priority exactly. Check the resulting hostname ends in `artigiani.design` only once. Keep the mailbox's existing MX records intact. See [Resend domain verification](https://resend.com/docs/dashboard/domains/introduction).
 3. In Resend, start verification and wait for **Verified**. Confirm the production API key can send from this domain.
-4. Return to **Workers & Pages > artigiani > Settings > Variables and Secrets > Production**. Edit `EMAIL_FROM` to `Artigiani <notifications@artigiani.design>` and save. Leave Preview on the test sender.
-5. Under **Deployments**, open the latest successful `main` deployment. Use **Retry deployment** to rebuild it with the updated settings. Wait for **Success**. Repeat this rebuild process whenever you change a variable.
 
 Cloudflare uses Production settings for the main Pages address even before the custom domain is connected. Both `artigiani.design` and `www.artigiani.design` send to **info@artigiani.design**. For `artigiani.pages.dev`, set `EMAIL_TO` in Production to **info@artigiani.design**. Branch previews use the test inbox in Preview.
 
-- [ ] The sending domain is verified and the latest Production build uses the new settings.
+- [ ] Resend shows **Verified**. Keep the temporary sender until the official deployment. It can only deliver to the registered Resend account address.
 
 ### 9. Point visitors to the new site
 
@@ -129,7 +127,10 @@ Cloudflare uses Production settings for the main Pages address even before the c
 
 - [ ] Both addresses work and visitors land on the secure website without losing the page they requested.
 
-### 10. Test a real inquiry
+### 10. Switch the sender after the official deployment and test replies
+
+- [ ] Once `artigiani.design` is live and Resend shows **Verified**, open **Workers & Pages > artigiani > Settings > Variables and Secrets > Production**. Change `EMAIL_FROM` from `Artigiani <notifications@resend.dev>` to `Artigiani <notifications@artigiani.design>`. Save and leave Preview unchanged.
+- [ ] Under **Deployments**, open the latest successful `main` deployment. Select **Retry deployment** and wait for **Success** before testing.
 
 1. With the inbox owner's approval, open [the public contact form](https://artigiani.design/contact). Use an email you control and a unique subject such as `Launch test 01`.
 2. Note the time, submit once and wait for confirmation. The success message means Resend accepted the inquiry. Check the actual inbox to measure arrival time.
@@ -139,7 +140,7 @@ Cloudflare uses Production settings for the main Pages address even before the c
 
 ### 11. Allow Google to index the public site
 
-1. In the Pages project's **Settings > Variables and Secrets**, select **Production**. Confirm `SITE_URL=https://artigiani.design`. Change `SITE_INDEXABLE` to `true`, save and rebuild the latest `main` deployment as in step 8. Leave Preview set to `false`.
+1. In the Pages project's **Settings > Variables and Secrets**, select **Production**. Confirm `SITE_URL=https://artigiani.design`. Change `SITE_INDEXABLE` to `true`, save and rebuild the latest `main` deployment as in step 10. Leave Preview set to `false`.
 2. Open [production robots.txt](https://artigiani.design/robots.txt). Expect `Allow: /` and a link to [sitemap.xml](https://artigiani.design/sitemap.xml). Check the sitemap lists English and Italian pages on `https://artigiani.design`. Recheck that the preview still says `Disallow: /`.
 3. In [Google Search Console](https://search.google.com/search-console), choose the `artigiani.design` property. If missing, add a Domain property and follow the DNS verification instructions. Open **Sitemaps**, submit `https://artigiani.design/sitemap.xml` and complete the [SEO checklist](seo-todo.md).
 

@@ -103,8 +103,9 @@ inquiries. Without credentials, the endpoint returns a clear unavailable error.
 4. Review existing DMARC and configure an appropriate policy for the sending
    domain, starting with monitoring where needed. Preserve existing mail-provider
    records. Use Resend's domain instructions as the source of record values.
-5. Change `EMAIL_FROM` to
-   `Artigiani <notifications@artigiani.design>` and redeploy.
+5. Keep `Artigiani <notifications@resend.dev>` until the official launch.
+   Then follow [step 10](deployment.md#10-switch-the-sender-after-the-official-deployment-and-test-replies)
+   to change Production `EMAIL_FROM` to `Artigiani <notifications@artigiani.design>` and redeploy.
 
 See [Resend domain setup](https://resend.com/docs/dashboard/domains/introduction)
 and [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/).
