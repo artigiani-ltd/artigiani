@@ -4,7 +4,7 @@ import { verifyInquiryChallenge } from "../_lib/verify-inquiry-challenge";
 interface Env {
   RESEND_API_KEY: string;
   EMAIL_FROM: string;
-  EMAIL_TO: string;
+  EMAIL_TO?: string;
   TURNSTILE_SECRET_KEY: string;
 }
 
@@ -57,7 +57,8 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
     response.headers.set("Allow", "POST");
     return response;
   }
-  if (request.headers.get("Origin") !== new URL(request.url).origin) {
+  const url = new URL(request.url);
+  if (request.headers.get("Origin") !== url.origin) {
     return reply(403, "Please submit the form from this website.");
   }
   if (
@@ -108,10 +109,15 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   if (!/^[^\s<>@,;:"]+@[^\s<>@,;:"]+\.[^\s<>@,;:"]+$/.test(fields.email)) {
     return reply(400, "Please enter a valid email address.");
   }
+  const recipient =
+    url.hostname === "artigiani.design" ||
+    url.hostname === "www.artigiani.design"
+      ? "info@artigiani.design"
+      : env.EMAIL_TO;
   if (
     !env.RESEND_API_KEY ||
     !env.EMAIL_FROM ||
-    !env.EMAIL_TO ||
+    !recipient ||
     !env.TURNSTILE_SECRET_KEY
   ) {
     console.error("inquiry_configuration_missing");
@@ -154,7 +160,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
       },
       body: JSON.stringify({
         from: env.EMAIL_FROM,
-        to: [env.EMAIL_TO],
+        to: [recipient],
         reply_to: fields.email,
         subject: `Artigiani inquiry: ${fields.subject}`,
         html: renderInquiryEmail({

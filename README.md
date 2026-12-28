@@ -44,8 +44,8 @@ the merge gate. This repository configuration does not enable that GitHub settin
 These checks include automated email-endpoint tests and both deployment builds.
 Browser checks remain manual.
 
-Merges into `development` deploy to Cloudflare Pages staging. See
-[Deployments](docs/deployment.md) for branch restrictions and staging configuration,
+See the [deployment TODO](docs/deployment.md) for the transition to `development`
+previews and `main` production builds on one Cloudflare Pages project,
 and [Pages and Resend setup](docs/cloudflare-pages.md) for hosting and email setup.
 
 For Cloudflare Pages production, use `pnpm build:pages` and follow
@@ -57,8 +57,7 @@ optimization for local production checks. The production URL defaults to `https:
 For preview and staging deployments, set `SITE_INDEXABLE=false` **before building**.
 This emits `noindex, nofollow`, blocks robots, and omits sitemap entries. Also use
 hosting-level access protection for private previews; robots rules are not access
-control. Production deployments should leave this variable unset or set it to
-`true`.
+control. At launch, explicitly set `SITE_INDEXABLE=true` in Production and rebuild.
 
 The host must configure HTTPS, DNS, and permanent redirects from HTTP and `www`
 to `https://artigiani.design`. Submit `/sitemap.xml` in Google Search Console once

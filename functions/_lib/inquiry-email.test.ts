@@ -31,8 +31,8 @@ describe("inquiry email", () => {
       description: "Please send details.",
     });
     expect(html).toContain(
-      'href="mailto:visitor%2Bart%40example.com?subject=Re%3A%20Wall%20art%20%26%20Bcc%3A%20another%40example.com"',
+      'href="mailto:visitor%2Bart@example.com?subject=Re%3A%20Wall%20art%20%26%20Bcc%3A%20another%40example.com"',
     );
-    expect(html).toContain('href="mailto:visitor%2Bart%40example.com"');
+    expect(html).toContain('href="mailto:visitor%2Bart@example.com"');
   });
 });
