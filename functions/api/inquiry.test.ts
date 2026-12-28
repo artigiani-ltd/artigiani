@@ -8,8 +8,8 @@ vi.mock("../_lib/verify-inquiry-challenge", () => ({
 
 const env = {
   RESEND_API_KEY: "re_test",
-  EMAIL_FROM: "Artigiani <onboarding@resend.dev>",
-  EMAIL_TO: "artigiani.tech@gmail.com",
+  EMAIL_FROM: "Artigiani <inquiries@notifications.artigiani.design>",
+  EMAIL_TO: "staging@example.com",
   TURNSTILE_SECRET_KEY: "test-secret",
 };
 const fields = {
@@ -27,11 +27,12 @@ function submit(
   body: unknown = fields,
   overrides: RequestInit = {},
   bindings = env,
+  origin = "https://artigiani.design",
 ) {
-  const request = new Request("https://artigiani.design/api/inquiry", {
+  const request = new Request(`${origin}/api/inquiry`, {
     method: "POST",
     headers: {
-      Origin: "https://artigiani.design",
+      Origin: origin,
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
@@ -57,7 +58,7 @@ describe("inquiry endpoint", () => {
     provider.mockReset();
   });
 
-  it("sends to the configured recipient and uses the visitor as reply-to", async () => {
+  it("sends production inquiries to Artigiani and replies to the visitor", async () => {
     const response = await submit({
       ...fields,
       to: "attacker@example.com",
@@ -73,12 +74,63 @@ describe("inquiry endpoint", () => {
     );
     expect(JSON.parse(String(options?.body))).toMatchObject({
       from: env.EMAIL_FROM,
-      to: [env.EMAIL_TO],
+      to: ["info@artigiani.design"],
       reply_to: fields.email,
       html: expect.stringContaining("New website inquiry"),
       text: expect.stringContaining("Name: Test Visitor\n"),
     });
     expect(response.headers.get("Cache-Control")).toBe("no-store");
+  });
+
+  it("addresses both reply actions to the submitted visitor email", async () => {
+    const email = "maria+studio@example.org";
+    await submit({
+      ...fields,
+      email: `  ${email}  `,
+      reply_to: "other@example.com",
+    });
+    const message = JSON.parse(String(provider.mock.calls[0][1]?.body));
+    expect(message.reply_to).toBe(email);
+    const link = message.html.match(
+      /href="(mailto:[^"]+)"[^>]*>Reply to inquiry/,
+    );
+    expect(link).toBeTruthy();
+    const draft = new URL(link[1]);
+    expect(decodeURIComponent(draft.pathname)).toBe(email);
+    expect([...draft.searchParams]).toEqual([
+      ["subject", `Re: ${fields.subject}`],
+    ]);
+  });
+
+  it.each([
+    ["https://www.artigiani.design", "info@artigiani.design"],
+    ["https://artigiani.pages.dev", env.EMAIL_TO],
+  ])("routes inquiries from %s to %s", async (origin, recipient) => {
+    const response = await submit(fields, {}, env, origin);
+    expect(response.status).toBe(200);
+    expect(JSON.parse(String(provider.mock.calls[0][1]?.body)).to).toEqual([
+      recipient,
+    ]);
+  });
+
+  it("sends immediately after verification and waits for provider acceptance", async () => {
+    vi.useFakeTimers();
+    try {
+      const acceptance = Promise.withResolvers<Response>();
+      provider.mockReturnValueOnce(acceptance.promise);
+      const completed = vi.fn();
+      const pending = Promise.resolve(submit()).then(completed);
+      await vi.advanceTimersByTimeAsync(0);
+      expect(provider).toHaveBeenCalledTimes(1);
+      expect(completed).not.toHaveBeenCalled();
+      acceptance.resolve(Response.json({ id: "accepted" }));
+      await pending;
+      expect(completed).toHaveBeenCalledWith(
+        expect.objectContaining({ status: 200 }),
+      );
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("reuses the provider idempotency key on an unchanged retry", async () => {

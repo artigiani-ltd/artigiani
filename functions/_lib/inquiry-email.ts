@@ -28,9 +28,10 @@ export function renderInquiryEmail(fields: InquiryEmailFields) {
     /\r\n|\r|\n/g,
     "<br>",
   );
-  const replyUrl = escapeHtml(
-    `mailto:${encodeURIComponent(fields.email)}?subject=${encodeURIComponent(`Re: ${fields.subject}`)}`,
+  const mailto = escapeHtml(
+    `mailto:${encodeURIComponent(fields.email).replace("%40", "@")}`,
   );
+  const replyUrl = `${mailto}?subject=${escapeHtml(encodeURIComponent(`Re: ${fields.subject}`))}`;
 
   // Inline styles and presentation tables preserve the layout in email clients.
   return `<!DOCTYPE html>
@@ -62,7 +63,7 @@ export function renderInquiryEmail(fields: InquiryEmailFields) {
             </td></tr>
             <tr><td style="padding:0 0 12px;">
               <p style="margin:0 0 6px;color:#555047;font-size:10px;line-height:1.5;letter-spacing:1.5px;text-transform:uppercase;">Email</p>
-              <a href="mailto:${escapeHtml(encodeURIComponent(fields.email))}" style="color:#101010;font-size:15px;line-height:1.6;text-decoration:underline;overflow-wrap:anywhere;word-wrap:break-word;">${email}</a>
+              <a href="${mailto}" style="color:#101010;font-size:15px;line-height:1.6;text-decoration:underline;overflow-wrap:anywhere;word-wrap:break-word;">${email}</a>
             </td></tr>
             <tr><td style="padding:0 0 20px;">
               <p style="margin:0 0 6px;color:#555047;font-size:10px;line-height:1.5;letter-spacing:1.5px;text-transform:uppercase;">Phone</p>
