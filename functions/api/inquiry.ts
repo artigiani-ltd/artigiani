@@ -151,7 +151,7 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(10_000),
       headers: {
         Authorization: `Bearer ${env.RESEND_API_KEY}`,

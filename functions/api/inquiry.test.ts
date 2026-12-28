@@ -68,7 +68,7 @@ describe("inquiry endpoint", () => {
     expect(await response.json()).toEqual({ messageId: "email-123" });
     const [url, options] = provider.mock.calls[0];
     expect(url).toBe("https://api.resend.com/emails");
-    expect(options?.redirect).toBe("error");
+    expect(options?.redirect).toBe("manual");
     expect(response.headers.get("Server-Timing")).toMatch(
       /^verification;dur=\d+, resend;dur=\d+$/,
     );
@@ -232,7 +232,7 @@ describe("inquiry endpoint", () => {
     expect(provider).not.toHaveBeenCalled();
   });
 
-  it.each([403, 429, 500])(
+  it.each([302, 403, 429, 500])(
     "does not report success for provider status %i",
     async (status) => {
       provider.mockResolvedValue(
