@@ -6,31 +6,17 @@ The standard `pnpm build` remains available for local production checks.
 
 ## Git-connected project
 
-Create an `artigiani` Pages project in the Cloudflare account registered
-with `artigiani.tech@gmail.com` and connect it to `artigiani-ltd/artigiani`.
-The `artigiani` project is staging, even though Cloudflare calls its stable
-deployment environment **Production**:
-
-- Set its production branch to `development`, served at
-  `https://artigiani.pages.dev`, with search indexing disabled.
-- Automatic previews are disabled. Work and test on feature
-  branches, merge into `development` for staging, then promote reviewed changes
-  to `main` for production in a separate Pages project before launch.
-- Reserve `artigiani.design` for that separate production project tracking `main`.
-  Attaching it to the staging project would expose staging updates to visitors.
-
-Configure `RESEND_API_KEY`, `EMAIL_FROM`, and `EMAIL_TO` in staging's Cloudflare
-Production environment. Store the API key as an encrypted secret and verify an Artigiani
-sender before launch. Never upload `.dev.vars` as a static asset.
+Use the existing `artigiani` project connected to `artigiani-ltd/artigiani`.
+Follow the [deployment TODO](deployment.md) for the branch switch, environment
+settings and launch checks. Keep the API key encrypted and never publish `.dev.vars`.
 
 Cloudflare runs `pnpm check:pages` at the repository root and publishes `out`
 only after formatting, lint, both typechecks, endpoint tests, and the Pages build
 succeed.
-Both environments use Node.js 22 and pnpm 11.24.0. Staging sets
-`SITE_URL=https://artigiani.pages.dev` and `SITE_INDEXABLE=false`;
-production sets `SITE_URL=https://artigiani.design` and `SITE_INDEXABLE=true`.
+Both environments use Node.js 22 and pnpm 11.24.0.
 
-For an explicitly requested manual staging deployment, build with staging's
+Only use this manual preview command after confirming that `main` is the
+production branch. Otherwise it could publish to production. Build with Preview's
 `SITE_URL` and `SITE_INDEXABLE=false`, then run:
 
 ```sh
@@ -45,7 +31,7 @@ does not create the remote Pages project or connect its Git repository.
 1. Create and verify a Resend account using `artigiani.tech@gmail.com`.
 2. Create a **sending access** API key in Resend. Keep the key server-side.
 3. Configure these runtime variables in Cloudflare Pages under Settings →
-   Variables and Secrets, in the staging project's Production environment:
+   Variables and Secrets, in the Preview environment:
 
    | Variable         | Initial testing value                          |
    | ---------------- | ---------------------------------------------- |
@@ -64,21 +50,13 @@ these variables with `NEXT_PUBLIC_` or place keys in the Wrangler configuration.
 
 ## Git integration settings
 
-1. Create a new Pages project connected to `artigiani-ltd/artigiani`. Authorize
-   Cloudflare with your personal GitHub user and install its GitHub App on the
-   `artigiani-ltd` organization, selecting only this repository. The Cloudflare
-   account remains registered with `artigiani.tech@gmail.com`; the login emails
-   do not need to match.
-2. Set the production branch to `development` and disable preview deployments.
-   This serves staging at `artigiani.pages.dev`. Set up a separate project tracking
-   `main` for `artigiani.design` before launch. Continue working on feature branches and merge through
-   review instead of pushing directly to `development`.
+1. Confirm the existing project is connected to `artigiani-ltd/artigiani`.
+2. Follow the [deployment TODO](deployment.md) for production and preview branches.
 3. Use framework preset **None**, build command `pnpm check:pages`, repository root
    as the root directory, and output directory `out`. Install with
    `pnpm install --frozen-lockfile`, using Node.js 22 and the pnpm version in
    `package.json`. Enable Corepack in the build environment if needed.
-4. In the staging project's Production environment, store
-   `SITE_URL=https://artigiani.pages.dev`, `SITE_INDEXABLE=false` and
+4. In each environment, store `SITE_URL`, `SITE_INDEXABLE` and
    `NEXT_PUBLIC_TURNSTILE_SITE_KEY` as encrypted variables. The Git build
    replaces dashboard plaintext variables with the variables in `wrangler.jsonc`.
    These three values are public in the generated site. Rebuild after changes
@@ -89,7 +67,7 @@ these variables with `NEXT_PUBLIC_` or place keys in the Wrangler configuration.
    Cloudflare. No production DNS, account, or deployment changes are made by
    installing or building this repository.
 
-Both staging and production can use the Free plan. Their builds share the
+Both preview and production can use the Free plan. Their builds share the
 account's 500-build monthly allowance and single concurrent build slot. Both
 environments also share account-level Function quotas; Resend has its own email
 quota. See [Pages limits](https://developers.cloudflare.com/pages/platform/limits/).
@@ -100,7 +78,7 @@ review and merge flow before those branches can build this export. A configured
 Git connection does not mean the current local changes have been published.
 
 Pages Git integration includes the root `functions/` directory. For CLI
-deployment, authenticate Wrangler and use the explicit staging command above after building;
+deployment, authenticate Wrangler and use the explicit preview command above after building;
 if your Pages project name differs, pass `--project-name=<name>`. Avoid the
 dashboard's drag-and-drop static upload: it does not deploy this Function.
 
@@ -126,8 +104,7 @@ inquiries. Without credentials, the endpoint returns a clear unavailable error.
    domain, starting with monitoring where needed. Preserve existing mail-provider
    records. Use Resend's domain instructions as the source of record values.
 5. Change `EMAIL_FROM` to
-   `Artigiani <inquiries@notifications.artigiani.design>` and redeploy. Keep
-   `EMAIL_TO=artigiani.tech@gmail.com` until a production recipient is chosen.
+   `Artigiani <inquiries@notifications.artigiani.design>` and redeploy.
 
 See [Resend domain setup](https://resend.com/docs/dashboard/domains/introduction)
 and [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/).
@@ -135,8 +112,9 @@ and [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functio
 ## Sending behavior and troubleshooting
 
 The endpoint validates all fields, rejects cross-origin requests and filled
-honeypots, and limits bodies to 32 KiB. The recipient and sender come exclusively
-from runtime configuration. It returns success only when Resend supplies a
+honeypots, and limits bodies to 32 KiB. The sender comes from `EMAIL_FROM`. Inquiries on
+`artigiani.design` and `www.artigiani.design` go to `info@artigiani.design`.
+Other hosts use `EMAIL_TO` for testing. It returns success only when Resend supplies a
 message ID. It does not send an acknowledgment to the visitor.
 
 Resend requests have a 10-second deadline. The browser stops waiting after
@@ -189,7 +167,7 @@ production launch, add the Free plan's rate-limit rule for `/api/inquiry` and
 `/api/inquiry/` on the active custom domain; Turnstile also protects submissions
 made directly to Pages URLs. Keep normal static browsing outside the rule.
 
-`artigiani.design` being **Pending Nameserver Update** does not affect staging.
+`artigiani.design` being **Pending Nameserver Update** does not affect preview.
 The zone's proxy/security configuration only becomes effective after activation.
 A Free zone that remains pending for 28 days can be automatically deleted. Keep
 the existing authoritative DNS and website working until the planned launch;
@@ -200,91 +178,54 @@ References: [Turnstile](https://developers.cloudflare.com/turnstile/),
 [rate limiting](https://developers.cloudflare.com/waf/rate-limiting-rules/), and
 [zone status](https://developers.cloudflare.com/dns/zone-setups/reference/domain-status/).
 
-## Move artigiani.design to this app
+## Connect artigiani.design to Cloudflare Pages
 
-This checklist replaces the old website with this app. It does not import or
-optimize the WordPress application, transfer the domain registration, or change
-DNS automatically. Schedule the actual switch separately after staging and
-production are ready.
+This app runs independently on Cloudflare Pages. Only the domain is reused.
+Keep the existing email service and its DNS records intact.
 
-1. **Back up the old website and DNS.** Ask the current site owner or hosting
-   provider for an offline content/database and uploads backup, plus a complete
-   export of authoritative DNS records. Keep backups outside this repository.
-   Keep old hosting and email services running through the transition. Collect
-   public URLs from the old sitemap and navigation before replacing the site.
-2. **Review content and URL mapping.** Compare old text, images, downloads, and
-   pages with this app. Mark each URL as already represented, needing approved
-   content copied into an existing page, redirecting to an equivalent page, or
-   intentionally retired. Have the owner approve missing content and confirm
-   requirements before adding pages or models. Use original media files when
-   available and confirm permission to reuse them.
-3. **Implement approved redirects.** Add exact legacy path mappings to
-   `public/_redirects` using `301` redirects to equivalent app paths. The Pages
-   build copies that file into `out`. Keep existing paths that still work; do
-   not redirect every missing page to the homepage. Check for loops, unnecessary
-   chains, and collisions with current pages or `/api/inquiry`. Retired content
-   without an equivalent page should continue to return a real 404. Query-based
-   legacy URLs need separate handling because `_redirects` cannot match query
-   parameters; record any such URLs for an explicit zone Redirect Rule.
-4. **Make production ready before changing website DNS.** Follow the feature
-   branch review, `development` staging, and `main` production merge flow. At
-   launch, create the separate production Pages project tracking `main`; a
+1. **Make production ready before changing website DNS.** Follow the feature
+   branch review, `development` preview, and `main` production merge flow. A
    successful production deployment and a working homepage are prerequisites. Check
    direct entry and navigation across all exported pages. Confirm production
-   `SITE_URL=https://artigiani.design`, `SITE_INDEXABLE=true`, canonical metadata,
+   `SITE_URL=https://artigiani.design`, indexing disabled until launch, canonical metadata,
    sitemap URLs, and working 404 responses. Configure and test production
-   inquiry variables with a verified sender. Keep staging non-indexable.
-5. **Prepare DNS without disrupting email.** Compare the imported Cloudflare
+   inquiry variables with a verified sender. Keep preview non-indexable.
+2. **Prepare DNS without disrupting email.** Compare the imported Cloudflare
    records with the authoritative DNS export, including A/AAAA, CNAME, MX, TXT,
    CAA, and service records. Preserve mail-provider MX, SPF, DKIM, DMARC, and
    verification records. SMTP/IMAP/POP hostnames and MX targets must be DNS-only;
    several imported mail hostnames were proxied during the review. If an MX
    target uses the website's apex hostname, coordinate a separate mail hostname
-   with the mail provider before replacing the apex website record. Do not
-   assume that moving the website also moves mailboxes or cancels old hosting.
-6. **Plan DNSSEC and rollback.** Save the old website record values and TTLs.
-   Where possible, lower the existing website-record TTL at least one old TTL
-   before cutover. If DNSSEC is enabled, follow the registrar/provider's migration
-   procedure: remove the old DS delegation and allow its TTL to expire before
-   changing nameservers, then enable Cloudflare DNSSEC and publish its new DS
-   after the new delegation works. Never leave the old DS pointing to a new
-   signing provider. Keep access to both DNS providers and the old origin.
-7. **Activate the Cloudflare zone at the scheduled launch.** The setup review
+   with the mail provider before replacing the apex website record.
+3. **Prepare DNS changes.** Save the current zone records and TTLs. If switching
+   nameservers, coordinate DNSSEC with the registrar and Cloudflare. Confirm
+   access to the registrar and DNS accounts before making changes.
+4. **Activate the Cloudflare zone at the scheduled launch.** The setup review
    found the zone pending, with the old provider still authoritative. Confirm
    the nameservers currently assigned by Cloudflare and set those exact values
    at the existing registrar. The apex Pages domain must use Cloudflare DNS in
    the same account as this Pages project; transferring registrars is unnecessary.
-   Wait for the zone to become active and check resolution using independent
-   resolvers. Existing website records can continue serving the old site until
-   the Pages cutover; preserve those records until ready to replace them.
-8. **Attach apex and www through Pages.** In Workers & Pages > the production project >
+   Wait for activation and verify DNS resolution before attaching the domains.
+5. **Attach apex and www through Pages.** In Workers & Pages > `artigiani` >
    Custom domains, set up `artigiani.design` and `www.artigiani.design`. Resolve
    conflicting website A/AAAA/CNAME records when replacing them with the Pages
    targets; leave email records intact. Do not only create a CNAME without
    associating the hostname in Pages. Wait for domain activation and valid HTTPS
    on both hostnames; check restrictive CAA records if certificate issuance fails.
-9. **Apply canonical redirects.** Use a zone Redirect Rule for GET/HEAD requests
+6. **Apply canonical redirects.** Use a zone Redirect Rule for GET/HEAD requests
    on HTTP or `www`, with a permanent redirect to `https://artigiani.design`,
    preserving the path and query string in a single hop. Do not depend on Pages
    `_redirects` for host-based redirects. All app links and form submissions must
    already use the canonical HTTPS origin; do not redirect inquiry POST requests.
-   Avoid overlapping redirect rules. Leave the staging hostname separate and
+   Avoid overlapping redirect rules. Leave the preview hostname separate and
    non-indexable. Check that zone rules do not override Pages' cache policy.
-10. **Verify launch and retain rollback.** Test apex/www and HTTP/HTTPS, every
-    mapped legacy URL, all app pages, image magnification, downloads, mobile
-    navigation, sitemap, robots, and real 404s. Submit an owner-approved inquiry
-    and verify receipt and Reply-To. Test existing mailbox sending and receiving
-    separately. Check DNSSEC validation if enabled, certificates, cache headers,
-    and Function errors. Keep old hosting until DNS caches have expired and
-    post-launch checks pass. If needed, remove new website redirect rules and
-    restore saved website DNS records to the old origin while retaining mail
-    records; DNS caches mean rollback is not instantaneous. Verify the old origin
-    certificate and compatible proxy settings as part of rollback preparation.
+7. **Verify launch.** Test both hostnames, HTTPS, all app pages, mobile
+   navigation, downloads, sitemap, robots and 404s. Check certificates,
+   DNSSEC, mail delivery and Function errors. Verify the production inbox
+   and Reply-To with an approved inquiry. Identify a tested Pages deployment
+   for rollback.
 
-After launch, submit the canonical sitemap through the site's existing search
-console account and monitor indexing and missing URLs. The domain is unchanged,
-so a search-engine domain-change request is unnecessary. Only retire old hosting
-after confirming no mailboxes, downloads, or other services still depend on it.
+Submit the canonical sitemap through Search Console and monitor indexing.
 
 References: [Pages custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/),
 [Pages redirects](https://developers.cloudflare.com/pages/configuration/redirects/),
@@ -396,7 +337,7 @@ revalidating public derivatives.
 1. Run the production and Pages builds below sequentially. Record the Pages
    build duration and its image-cache reuse/encoding counts, then repeat the
    Pages build with unchanged images. Confirm the second build reuses variants.
-   Repeat this comparison on staging to confirm Cloudflare actually restores
+   Repeat this comparison on preview to confirm Cloudflare actually restores
    `.next/cache`; local reuse alone does not verify remote restoration.
 2. In Wrangler preview, inspect CSS, JavaScript, fonts, and hashed image
    derivatives for the one-year immutable header. Confirm HTML and unversioned
@@ -407,13 +348,13 @@ revalidating public derivatives.
    Do not interpret browser revalidation headers as an edge-cache miss.
 4. Check every exported page by direct entry and internal navigation, including
    valid design URLs. Check images, downloads, the 404 page, sitemap, and robots.
-   After deployment, repeat the header and navigation checks on staging and
+   After deployment, repeat the header and navigation checks on preview and
    verify that changing content produces fresh HTML and changed hashed URLs.
 
 Run `pnpm check` for formatting, lint, both typechecks, endpoint tests, and both
 builds. In Wrangler preview, verify direct visits to `/contact` and design pages,
 the 404 page, sitemap/robots, mobile and desktop image sharpness, magnification,
 keyboard submission, pending state, and recoverable failures. After credentials
-are configured, send a real inquiry, record API and Gmail arrival times, and
+are configured, send a real inquiry, record API and inbox arrival times, and
 confirm that replying addresses the visitor. Local automated tests mock Resend
 and never send mail.
